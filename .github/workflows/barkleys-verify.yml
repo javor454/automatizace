@@ -19,8 +19,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run verify
-      - uses: actions/upload-artifact@v5
+      - run: npm run verify -w app
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: verify-report
