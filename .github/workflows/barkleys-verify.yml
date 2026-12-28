@@ -25,3 +25,4 @@ jobs:
         with:
           name: verify-report
           path: .data/verify-*.json
+          include-hidden-files: true

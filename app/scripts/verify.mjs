@@ -24,7 +24,13 @@ const bugRows = existsSync(resolve(DATA, 'verify-bugs-result.json'))
 
 // Collect AC test results: id -> list of statuses across projects.
 const results = new Map();
+if (!existsSync(acJson)) {
+  console.error(`::error title=verify::Playwright nevytvořil ${acJson}`);
+  process.exit(1);
+}
 const report = JSON.parse(readFileSync(acJson, 'utf8'));
+for (const e of report.errors ?? []) console.error(`::error title=playwright::${String(e.message ?? '').slice(0, 400).replace(/\n/g, ' ')}`);
+const failures = [];
 const walk = (suite) => {
   for (const spec of suite.specs ?? []) {
     const id = spec.title.split(' ')[0];
@@ -32,6 +38,7 @@ const walk = (suite) => {
     for (const t of spec.tests) for (const r of t.results) {
       if (!results.has(id)) results.set(id, []);
       results.get(id).push({ project: t.projectName, status: r.status });
+      if (r.status !== 'passed') failures.push(`${id} [${t.projectName}] ${(r.error?.message ?? r.status).replace(/\u001b\[[0-9;]*m/g, '').slice(0, 400)}`);
     }
   }
   for (const c of suite.suites ?? []) walk(c);
@@ -74,4 +81,9 @@ for (const r of rows) console.log(`${r.ok ? '✅' : '❌'} ${r.id.padEnd(11)} ${
 const failed = rows.filter((r) => !r.ok);
 console.log(`\n${rows.length - failed.length}/${rows.length} splněno.`);
 writeFileSync(resolve(DATA, 'verify-app-report.json'), JSON.stringify(rows, null, 2));
+// In CI, surface failures as annotations (readable without downloading logs).
+if (process.env.GITHUB_ACTIONS) {
+  for (const f of failures.slice(0, 8)) console.log(`::error title=AC::${f.replace(/\n/g, ' ')}`);
+  for (const r of bugRows.filter((x) => !x.ok).slice(0, 2)) console.log(`::error title=${r.id}::${JSON.stringify(r)}`);
+}
 process.exit(everything ? 0 : 1);
