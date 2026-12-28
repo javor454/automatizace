@@ -1,0 +1,135 @@
+[
+  {
+    "id": 0, "title": "Proč?", "destination": "Pelíšek", "emoji": "🧭",
+    "goal": "Pochopit, k čemu je automatizace a jak souvisí s tím, co už umíš.",
+    "badge": { "id": "zvedavy-cumak", "name": "Zvědavý čumák" },
+    "lessons": [
+      { "id": "0.1", "title": "Co je automatický test", "minutes": 30 },
+      { "id": "0.2", "title": "Co automatizovat a co ne", "minutes": 30 }
+    ],
+    "mission": "M0"
+  },
+  {
+    "id": 1, "title": "Dílna", "destination": "Dílna pod sopkou", "emoji": "🛠️",
+    "goal": "Mít připravené prostředí a spustit první test jedním klikem.",
+    "badge": { "id": "mistr-dilny", "name": "Mistr dílny" },
+    "lessons": [
+      { "id": "1.1", "title": "Prohlídka dílny", "minutes": 20 },
+      { "id": "1.2", "title": "Terminál bez strachu", "minutes": 30 },
+      { "id": "1.3", "title": "GitHub a tvůj fork", "minutes": 40 },
+      { "id": "1.4", "title": "Ukládání pozice: commit a push", "minutes": 35 },
+      { "id": "1.5", "title": "Žofré v tvém editoru", "minutes": 30 },
+      { "id": "1.6", "title": "První zelený test", "minutes": 25 }
+    ],
+    "mission": "M1"
+  },
+  {
+    "id": 2, "title": "Nahrávání", "destination": "Filmové studio", "emoji": "🎬",
+    "goal": "Vytvořit první vlastní test bez psaní kódu.",
+    "badge": { "id": "reziserka", "name": "Režisérka" },
+    "lessons": [
+      { "id": "2.1", "title": "Codegen: klikám a Playwright píše", "minutes": 35 },
+      { "id": "2.2", "title": "UI mode: vidím každý krok", "minutes": 30 },
+      { "id": "2.3", "title": "Trace viewer: záznam ze hry", "minutes": 30 }
+    ],
+    "mission": "M2"
+  },
+  {
+    "id": 3, "title": "Čtení kódu", "destination": "Knihovna u přístavu", "emoji": "📖",
+    "goal": "Rozumět tomu, co jsi nahrála. Jen nutné minimum TypeScriptu.",
+    "badge": { "id": "lustitelka", "name": "Luštitelka" },
+    "lessons": [
+      { "id": "3.1", "title": "Krabičky se štítkem", "minutes": 30 },
+      { "id": "3.2", "title": "Recepty (funkce)", "minutes": 30 },
+      { "id": "3.3", "title": "Počkej, až to doběhne (await)", "minutes": 25 },
+      { "id": "3.4", "title": "Anatomie testu", "minutes": 40 }
+    ],
+    "mission": "M3"
+  },
+  {
+    "id": 4, "title": "Lokátory", "destination": "Stopařský les", "emoji": "🔍",
+    "goal": "Umět spolehlivě najít jakýkoliv prvek na stránce.",
+    "badge": { "id": "stoparka", "name": "Stopařka" },
+    "lessons": [
+      { "id": "4.1", "title": "Adresa prvku na stránce", "minutes": 25 },
+      { "id": "4.2", "title": "getByRole a jeho kamarádi", "minutes": 40 },
+      { "id": "4.3", "title": "Pick locator a DevTools", "minutes": 30 },
+      { "id": "4.4", "title": "Zúžení a filtr", "minutes": 35 }
+    ],
+    "mission": "M4"
+  },
+  {
+    "id": 5, "title": "Ověřování", "destination": "Strážní věž", "emoji": "✅",
+    "goal": "Test, který opravdu něco ověřuje. Bez ověření není test.",
+    "badge": { "id": "strazkyne", "name": "Strážkyně" },
+    "lessons": [
+      { "id": "5.1", "title": "expect: co má platit", "minutes": 35 },
+      { "id": "5.2", "title": "Auto-waiting: proč se nečeká natvrdo", "minutes": 30 },
+      { "id": "5.3", "title": "Negativní testy", "minutes": 40 },
+      { "id": "5.4", "title": "Čitelné chyby a soft asserce", "minutes": 25 }
+    ],
+    "mission": "M5"
+  },
+  {
+    "id": 6, "title": "Detektivka", "destination": "Detektivní kancelář", "emoji": "🕵️",
+    "goal": "Neztratit se, když test zčervená.",
+    "badge": { "id": "detektivka", "name": "Detektivka" },
+    "lessons": [
+      { "id": "6.1", "title": "Jak číst chybovou hlášku", "minutes": 30 },
+      { "id": "6.2", "title": "Trace, screenshoty a video", "minutes": 30 },
+      { "id": "6.3", "title": "Debug a krokování", "minutes": 30 },
+      { "id": "6.4", "title": "Flaky testy", "minutes": 35 }
+    ],
+    "mission": "M6"
+  },
+  {
+    "id": 7, "title": "Pořádek", "destination": "Archiv v horách", "emoji": "🗂️",
+    "goal": "Testy, které se dají udržovat.",
+    "badge": { "id": "architektka", "name": "Architektka" },
+    "lessons": [
+      { "id": "7.1", "title": "describe a beforeEach", "minutes": 30 },
+      { "id": "7.2", "title": "Testovací data", "minutes": 35 },
+      { "id": "7.3", "title": "Jeden test, mnoho případů", "minutes": 30 },
+      { "id": "7.4", "title": "Page Object: ovladač ke stránce", "minutes": 45 }
+    ],
+    "mission": "M7"
+  },
+  {
+    "id": 8, "title": "Pokročilé mise", "destination": "Raketová základna", "emoji": "🚀",
+    "goal": "Pokrýt reálné scénáře z bankovní aplikace.",
+    "badge": { "id": "elitni-trenerka", "name": "Elitní trenérka" },
+    "lessons": [
+      { "id": "8.1", "title": "Role a oprávnění", "minutes": 45 },
+      { "id": "8.2", "title": "Podpisový tablet v iframe", "minutes": 40 },
+      { "id": "8.3", "title": "Mockování sítě", "minutes": 40 },
+      { "id": "8.4", "title": "Stažení smlouvy", "minutes": 30 },
+      { "id": "8.5", "title": "API testy", "minutes": 45 },
+      { "id": "8.6", "title": "Vizuální porovnání", "minutes": 35 },
+      { "id": "8.7", "title": "Velká závěrečná mise", "minutes": 45 }
+    ],
+    "mission": "M8"
+  },
+  {
+    "id": 9, "title": "Portfolio", "destination": "Galerie", "emoji": "🏆",
+    "goal": "Testy běží samy a je co ukázat zaměstnavateli.",
+    "badge": { "id": "profesionalka", "name": "Profesionálka" },
+    "lessons": [
+      { "id": "9.1", "title": "Git workflow", "minutes": 35 },
+      { "id": "9.2", "title": "GitHub Actions", "minutes": 40 },
+      { "id": "9.3", "title": "Report na GitHub Pages", "minutes": 30 },
+      { "id": "9.4", "title": "README portfolia", "minutes": 30 }
+    ],
+    "mission": "M9"
+  },
+  {
+    "id": 10, "title": "AI parťák", "destination": "Laboratoř AI", "emoji": "🤖",
+    "goal": "Používat AI jako pomocníka a umět kontrolovat, co vytvoří.",
+    "badge": { "id": "krotitelka-ai", "name": "Krotitelka AI" },
+    "lessons": [
+      { "id": "10.1", "title": "Jak zadat AI úkol", "minutes": 30 },
+      { "id": "10.2", "title": "Code review AI výstupu", "minutes": 35 },
+      { "id": "10.3", "title": "Playwright MCP a test agenti", "minutes": 35 }
+    ],
+    "mission": "M10"
+  }
+]

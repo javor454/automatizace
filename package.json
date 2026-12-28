@@ -2,13 +2,19 @@
   "name": "akademie-automatizace",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "workspaces": ["app"],
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "app",
+    "akademie"
+  ],
   "scripts": {
+    "start": "npm run start -w akademie",
     "app": "npm run start -w app",
-    "start": "npm run start -w app",
     "reset": "npm run reset -w app",
-    "verify": "npm run verify -w app",
+    "setup:mac": "node scripts/setup-mac.mjs",
+    "verify": "npm run verify -w app && npm run verify -w akademie",
     "test": "playwright test"
   },
   "devDependencies": {

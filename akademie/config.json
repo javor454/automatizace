@@ -1,0 +1,30 @@
+{
+  "upstream": {
+    "owner": "javor454",
+    "repo": "automatizace",
+    "sshUrl": "git@github.com:javor454/automatizace.git",
+    "httpsUrl": "https://github.com/javor454/automatizace.git"
+  },
+  "jirkaPin": "4564",
+  "xp": {
+    "lesson": 20,
+    "quizPerfect": 10,
+    "missionEarly": 50,
+    "missionMid": 75,
+    "missionLate": 100,
+    "report": 10,
+    "bugCaught": 100,
+    "badge": 150,
+    "regression": 50
+  },
+  "levels": [
+    { "title": "Štěňátko", "xp": 0 },
+    { "title": "Čmuchálek", "xp": 150 },
+    { "title": "Stopařka", "xp": 400 },
+    { "title": "Hlídačka", "xp": 800 },
+    { "title": "Detektivka", "xp": 1300 },
+    { "title": "Lovkyně bugů", "xp": 2000 },
+    { "title": "Mistryně testů", "xp": 2900 },
+    { "title": "Senior QA jako Žofré", "xp": 4000 }
+  ]
+}
