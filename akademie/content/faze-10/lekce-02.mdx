@@ -1,0 +1,138 @@
+export const meta = { sections: 4 }
+
+export const aiTest = `
+import { test, expect } from '@playwright/test';
+
+// Vygenerovala AI na zadání: „Napiš test na hledání klienta“
+test('hledání klienta', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await page.goto('/klienti');
+  await expect(page.getByText('Zobrazeno 1–10 z 27')).toBeVisible();
+  await page.locator('input.search-input').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  await page.waitForTimeout(3000);
+  const pocet = await page.getByTestId('client-row').count();
+  console.log('Nalezeno klientů: ' + pocet);
+});
+`
+
+export const opravenyTest = `
+import { test, expect } from '@playwright/test';
+
+test('poradce najde klientku podle příjmení', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await page.goto('/klienti');
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  await expect(page.getByTestId('client-row')).toHaveCount(1);
+  await expect(page.getByTestId('client-row')).toContainText('Jana');
+});
+`
+
+<Section n={1} title="Výklad: AI se plete sebejistě">
+
+<Zofre mood="varuje">
+Kód od AI vypadá vždycky skvěle. Je úhledný, má hezké názvy a AI ti k němu napíše „Tady je funkční test!“. A právě proto ho musíš zkontrolovat. Sebejistý tón není důkaz. 🐾
+</Zofre>
+
+Kontrole cizího kódu se říká <Term id="code-review">code review</Term>. Ty to vlastně znáš: je to jako revize test casů od kolegyně. Nečteš je, jestli jsou hezky napsané, ale jestli **opravdu testují, co mají**.
+
+Z fází 4 až 7 už víš, jak vypadá dobrý test. Z toho vznikne checklist, podle kterého zkontroluješ každý test od AI:
+
+1. **Ověřuje test něco?** Bez `expect` není test. AI ráda napíše `console.log` nebo test prostě skončí kliknutím.
+2. **Žádné pevné čekání.** `page.waitForTimeout(3000)` je jako vařit těstoviny podle budíku, místo abys ochutnala. Někdy jsou syrové, jindy rozvařené.
+3. **Stabilní lokátory.** AI často sáhne po CSS selektoru (`page.locator('.btn-primary')`). Ten se rozbije, jakmile vývojář změní vzhled. Lepší je `getByRole` a `getByLabel`.
+4. **Žádná data natvrdo, která se mění.** Počet klientů, dnešní datum, číslo objednávky. Dnes sedí, zítra ne.
+5. **Existuje to vůbec?** AI si občas vymyslí tlačítko nebo label (halucinace z lekce 10.1). Ověř v appce nebo přes Pick locator.
+
+<Shot src="barkleys-klienti" alt="Seznam klientů s polem Hledat klienta" caption="Seznam klientů. Pole pro hledání má label Hledat klienta." />
+
+</Section>
+
+<Section n={2} title="Zkus si: review testu od AI">
+
+Tenhle test napsala AI na zadání „Napiš test na hledání klienta“. Projdi ho podle checklistu.
+
+<CodeExplorer
+  id="1"
+  code={aiTest}
+  task={{ prompt: 'Najdi řádek s pevným čekáním.', answer: 13, hint: 'Hledej waitForTimeout.' }}
+/>
+
+<CodeExplorer
+  id="2"
+  code={aiTest}
+  task={{ prompt: 'Najdi řádek s CSS selektorem.', answer: 11, hint: 'Hledej page.locator a text s tečkou.' }}
+/>
+
+<CodeExplorer
+  id="3"
+  code={aiTest}
+  task={{ prompt: 'Najdi řádek s daty natvrdo, který spadne, jakmile přibude nový klient.', answer: 10, hint: 'Kolik klientů má Praha dnes? A kolik zítra, když nějakého založíš?' }}
+/>
+
+<CodeExplorer
+  id="4"
+  code={aiTest}
+  task={{ prompt: 'Najdi řádek, který vypadá jako kontrola výsledku hledání, ale nic neověří.', answer: 15, hint: 'Vypsat číslo do konzole není totéž co ho ověřit.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Představ si, že test od AI po spuštění zezelená. Znamená to, že je dobrý?"
+  options={[
+    { text: 'Ne. Projde, i když hledání nenajde nic, protože výsledek vůbec neověřuje', correct: true, why: 'Přesně. Zelený test bez ověření je jako hlídací pes, který neštěká.' },
+    { text: 'Ano, zelený test je vždycky v pořádku', why: 'Kdepak. Test bez expect projde skoro vždycky, i když je appka rozbitá.' },
+    { text: 'Ano, AI se v testech neplete', why: 'Plete, a to sebejistě. Proto děláš review.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Výklad: opravená verze">
+
+Takhle vypadá stejný test po review. Najeď myší na bod checklistu a uvidíš, kde je v kódu splněný.
+
+<Compare
+  title="Checklist vs. opravený test"
+  steps={[
+    { text: 'Název testu říká, co se ověřuje', lines: [3] },
+    { text: 'Stabilní lokátor přes label místo CSS', lines: [9] },
+    { text: 'Žádné pevné čekání: expect počká sám', lines: [11] },
+    { text: 'Test ověřuje výsledek hledání', lines: [11, 12] },
+    { text: 'Žádný počet klientů natvrdo', lines: [8] },
+  ]}
+  code={opravenyTest}
+/>
+
+Všimni si, že oprava je často **kratší** než originál. Dobrý test nepotřebuje vypisovat do konzole ani čekat na budík.
+
+</Section>
+
+<Section n={4} title="Mise M10, část 1: test od AI">
+
+Teď je řada na tobě. V misi **M10** klikni na tlačítko **Připravit test od AI**. Do složky **`tests/faze-10/review`** se nakopíruje test, který napsala AI. Má tři chyby.
+
+<OpenInVSCode path="tests/faze-10" />
+
+1. Projdi test podle checklistu a najdi všechny tři chyby.
+2. Oprav ho tak, aby prošel a opravdu něco ověřoval.
+3. Spusť ho a ověř, že je zelený. Pak commitni.
+
+Akademie zkontroluje, že test projde, že v něm nezůstalo pevné čekání ani CSS selektor a že každý test něco ověřuje.
+
+<Summary>
+
+- **Code review** = kontrola, jestli test opravdu testuje, co má. Sebejistý tón AI není důkaz.
+- Checklist: ověřuje něco (`expect`)? Žádný `waitForTimeout`? Žádné CSS selektory? Žádná data natvrdo? Existuje to v appce?
+- Zelený test bez ověření je k ničemu.
+
+</Summary>
+
+</Section>

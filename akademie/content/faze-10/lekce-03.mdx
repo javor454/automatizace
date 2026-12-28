@@ -1,0 +1,226 @@
+export const meta = { sections: 5 }
+
+export const snapshot = `
+- heading "Přihlášení" [level=1]
+- textbox "Uživatelské jméno"
+- textbox "Heslo"
+- button "Přihlásit se"
+`
+
+export const plan = `
+# Barkleys: přihlášení a odhlášení
+
+## 1. Odhlášení
+
+Seed: tests/seed.spec.ts
+
+### 1.1 Poradce se odhlásí
+
+Kroky:
+1. Přihlas se jako poradce
+2. Klikni na Odhlásit se
+
+Očekávaný výsledek:
+- Zobrazí se přihlašovací stránka s tlačítkem Přihlásit se
+`
+
+export const vygenerovanyTest = `
+// spec: specs/prihlaseni.md
+// seed: tests/seed.spec.ts
+import { test, expect } from '@playwright/test';
+
+test('poradce se odhlásí', async ({ page }) => {
+  // 1. Přihlas se jako poradce
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  // 2. Klikni na Odhlásit se
+  await page.getByRole('button', { name: 'Odhlásit se' }).click();
+  // Očekávaný výsledek: přihlašovací stránka
+  await expect(page).toHaveURL(/prihlaseni/);
+  await expect(page.getByRole('button', { name: 'Přihlásit se' })).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: AI dostane prohlížeč">
+
+<Zofre mood="vysvetluje">
+Až dosud jsem znal Barkleys jen z toho, co mi napíšeš. Jako kdybych testoval appku po telefonu. Dnes mi dáš do tlapek prohlížeč. 🐾
+</Zofre>
+
+Když cestuješ do zahraničí, potřebuješ do zásuvky adaptér. Každá země má jinou zásuvku, ale s adaptérem nabiješ telefon kdekoli. <Term id="mcp">MCP</Term> (Model Context Protocol) je takový adaptér pro AI: jednotný způsob, jak k AI připojit nástroje.
+
+**Playwright MCP** je nástroj, který AI připojí k prohlížeči. AI pak umí stránku otevřít, kliknout, vyplnit pole a přečíst, co na ní je. Nástroje se jmenují třeba `browser_navigate`, `browser_click`, `browser_type` nebo `browser_snapshot`.
+
+Zajímavé je, **jak** AI stránku vidí. Nekouká na obrázek. Dostane <Term id="accessibility-snapshot">snapshot přístupnosti</Term>: seznam prvků s jejich rolí a názvem. Přesně ty informace, které používá `getByRole`:
+
+<CodeExplorer
+  id="1"
+  code={snapshot}
+  notes={{
+    1: 'Role heading (nadpis) s názvem Přihlášení. V testu: getByRole("heading", { name: "Přihlášení" }).',
+    4: 'Role button s názvem Přihlásit se. Odtud AI ví, jak tlačítko v testu najít.',
+  }}
+/>
+
+Proto AI s prohlížečem píše lepší lokátory a méně si vymýšlí. Tlačítko „Vyhledat“ si nevymyslí, když na vlastní oči „vidí“, že se jmenuje „Hledat“.
+
+<Tip title="Jak připojit Playwright MCP k Žofrému">
+
+V terminálu ve VS Code spusť `claude mcp add playwright npx @playwright/mcp@latest`. Pak můžeš Žofrého požádat třeba: „Otevři v prohlížeči http://localhost:3000, přihlas se jako poradce a popiš mi, co je na přehledu.“ Potřebuješ Node.js 20 nebo novější. Ten máš.
+
+</Tip>
+
+</Section>
+
+<Section n={2} title="Výklad: tři agenti z Playwrightu">
+
+Playwright má od verze 1.56 tři připravené <Term id="ai-agent">AI agenty</Term> pro testy. Agent je AI s přesným úkolem a nástroji. Funguje to jako kuchyně:
+
+- 🎭 **planner** (šéfkuchař) prozkoumá appku a napíše **plán testů** v Markdownu do složky `specs`.
+- 🎭 **generator** (kuchař) podle plánu napíše **testy**. Lokátory a ověření si během psaní zkouší naživo v prohlížeči.
+- 🎭 **healer** (ochutnávač) spustí test, který padá, podívá se na stránku a navrhne opravu. Zkouší to, dokud test neprojde, nebo dokud ho nezastaví vestavěné pojistky.
+
+Připravíš je jedním příkazem v terminálu:
+
+`npx playwright init-agents --loop=claude`
+
+Vzniknou tyhle soubory:
+
+- `.claude/agents` s popisem tří agentů pro Claude Code,
+- `.mcp.json`, který Claude Code připojí k Playwrightu,
+- složka `specs` na plány,
+- <Term id="seed-test">seed test</Term> `tests/seed.spec.ts`. To je výchozí bod: co se má udělat před každým scénářem, třeba přihlášení. Planner ho spustí jako první a bere ho i jako vzor pro nové testy.
+
+Když aktualizuješ Playwright, příkaz spusť znovu, ať mají agenti nejnovější instrukce.
+
+Planner z jednoduchého požadavku udělá plán, který vypadá jako tvoje test casy:
+
+<CodeExplorer id="2" code={plan} notes={{ 5: 'Odkaz na seed test, ze kterého scénář vychází.', 9: 'Kroky. Úplně jako v test casu.', 13: 'Očekávaný výsledek.' }} />
+
+Generator z něj pak udělá test:
+
+<Compare
+  title="Plán od planneru vs. test od generátoru"
+  steps={[
+    { text: '1. Přihlas se jako poradce', lines: [6, 7, 8, 9, 10] },
+    { text: '2. Klikni na Odhlásit se', lines: [11, 12] },
+    { text: 'Očekávaný výsledek: přihlašovací stránka s tlačítkem Přihlásit se', lines: [13, 14, 15] },
+  ]}
+  code={vygenerovanyTest}
+/>
+
+<Warning title="Agent není hotová práce">
+
+Podle dokumentace Playwrightu může vygenerovaný test obsahovat chyby. Healer je umí opravit, ale když usoudí, že je **rozbitá appka**, test místo opravy **přeskočí** (skip). A to je chvíle pro tebe: přeskočený test může znamenat bug. Ověř si to ručně a nikdy nenech test přeskočený jen proto, že to navrhla AI. Každý výsledek agentů projdi checklistem z lekce 10.2.
+
+</Warning>
+
+<Tip title="Pro zvídavé">
+
+Kromě MCP nabízí Microsoft i Playwright CLI se „skilly“. Podle dokumentace je pro kódovací agenty úspornější. Princip je stejný: AI ovládá prohlížeč a ty kontroluješ výsledek.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: kdo co dělá">
+
+<Sort
+  id="1"
+  categories={['planner', 'generator', 'healer']}
+  items={[
+    { text: 'Prozkoumá appku a napíše plán testů do specs', category: 'planner' },
+    { text: 'Z plánu napíše soubory s testy', category: 'generator' },
+    { text: 'Spustí padající test a navrhne opravu lokátoru', category: 'healer' },
+    { text: 'Během psaní si ověřuje lokátory naživo v prohlížeči', category: 'generator' },
+    { text: 'Může test přeskočit, když usoudí, že je rozbitá appka', category: 'healer' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Jak AI s Playwright MCP „vidí“ stránku?"
+  options={[
+    { text: 'Jako snapshot přístupnosti: prvky s rolí a názvem', correct: true, why: 'Ano. Stejné informace, ze kterých staví getByRole.' },
+    { text: 'Jako screenshot, na kterém hledá tlačítka podle barvy', why: 'Kdepak. Playwright MCP pracuje se strukturou stránky, ne s pixely.' },
+    { text: 'Čte zdrojový kód aplikace', why: 'Ne. AI se na appku dívá zvenku, jako uživatelka. Přesně jako ty.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Healer označil tvůj test jako přeskočený s poznámkou, že funkce asi nefunguje. Co uděláš?"
+  options={[
+    { text: 'Ověřím ručně, jestli appka funguje podle zadání. Když ne, je to možná bug a test nechám padat', correct: true, why: 'Přesně. Rozhoduješ ty, ne AI. Padající test, který ukazuje bug, je cenný.' },
+    { text: 'Nechám test přeskočený, AI to ví nejlíp', why: 'Přeskočený test nic nehlídá. A AI se plete, i když zní sebejistě.' },
+    { text: 'Test smažu', why: 'Tím bys zahodila možná nejcennější test v sadě.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Mise M10, část 2: Poznámky ke klientovi">
+
+<Zofre mood="vita">
+Vývojáři právě nasadili novinku: **Poznámky ke klientovi**. Nikdo ji ještě netestoval. Jsi první! 🎉
+</Zofre>
+
+V detailu klienta přibyla záložka **Poznámky**. Co má umět, najdeš v Akademii v **Zadání** v sekci **Poznámky ke klientovi (novinka)**. Tvůj úkol: napsat aspoň **3 testy** do složky **`tests/faze-10/poznamky`**. Klidně s pomocí AI, ale každý test zkontroluješ ty.
+
+<Steps id="1">
+<Step title="Prozkoumej novinku ručně">
+
+Přihlas se jako poradce, otevři detail libovolného klienta a záložku Poznámky. Přidej poznámku, smaž ji. Nejdřív ručně, pak automaticky.
+
+</Step>
+<Step title="Naplánuj testy">
+
+Projdi zadání bod po bodu a ke každému bodu si napiš aspoň jeden test case. Můžeš to udělat sama, nebo požádat agenta planner. Když použiješ planner, plán si přečti a doplň, co chybí.
+
+</Step>
+<Step title="Zadej AI úkol">
+
+Napiš zadání podle lekce 10.1: kontext, cíl, kritéria, ukázka. Přidej, že testy patří do `tests/faze-10/poznamky`.
+
+</Step>
+<Step title="Udělej review">
+
+Každý test od AI projdi checklistem z lekce 10.2. Ověřuje něco? Žádné pevné čekání? Žádné CSS? Žádná data natvrdo? Existují ty prvky opravdu?
+
+</Step>
+<Step title="Spusť, oprav a commitni">
+
+Pusť testy, oprav, co je potřeba, a ověř, že jsou zelené. Pak ulož postup přes Source Control.
+
+</Step>
+</Steps>
+
+<Tip title="Poznámka od někoho jiného">
+
+Část zadání mluví o poznámkách jiného autora. Na to potřebuješ dva uživatele z pobočky Praha, třeba poradce a manažera. Vzpomeň si na dva kontexty z lekcí 8.1 a 8.7.
+
+</Tip>
+
+Teď tě čeká **mise M10: Krotitelka AI**. Je to poslední mise celé cesty.
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **MCP** je adaptér, který k AI připojí nástroje. **Playwright MCP** jí dá prohlížeč.
+- AI vidí stránku jako **snapshot přístupnosti**: role a názvy, stejně jako `getByRole`.
+- Agenti Playwrightu: **planner** píše plán, **generator** testy, **healer** opravuje padající testy.
+- Připravíš je přes `npx playwright init-agents --loop=claude`. Vznikne `.claude/agents`, `.mcp.json`, `specs` a seed test.
+- AI je pomocník, ne rozhodčí. Každý výsledek projdi review a přeskočené testy si ověř ručně.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf, haf, haf! 🎓 Prošla jsi celou cestu: od prvního nahraného testu přes lokátory, detektivku a raketovou základnu až po galerii a laboratoř AI. Jsem starý pes, ale tohle mě dojalo. Na zaměstnavatele čeká skvělá testerka. 🐾
+</Zofre>
+
+</Section>

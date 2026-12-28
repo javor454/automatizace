@@ -1,0 +1,184 @@
+export const meta = { sections: 5 }
+
+export const anatomie = `
+import { test, expect } from '@playwright/test';
+
+test('poradce založí klienta', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await page.getByRole('link', { name: 'Nový klient' }).click();
+  await page.getByLabel('Jméno', { exact: true }).fill('Klára');
+  await page.getByLabel('Příjmení').fill('Malinová');
+  await page.getByLabel('Rodné číslo').fill('925301/1240');
+  await page.getByLabel('E-mail').fill('klara.malinova@example.cz');
+  await page.getByLabel('Telefon').fill('777 123 456');
+  await page.getByLabel('Ulice a č. p.').fill('Mostecká 12');
+  await page.getByLabel('Město').fill('Praha');
+  await page.getByLabel('PSČ').fill('118 00');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+  await expect(page.getByRole('status')).toHaveText('Klient Klára Malinová byl založen.');
+});
+`
+
+export const komentare = `
+import { test, expect } from '@playwright/test';
+
+test('poradce se přihlásí', async ({ page }) => {
+  // Otevřu přihlašovací stránku.
+  await page.goto('/prihlaseni');
+  // Do pole Uživatelské jméno napíšu poradce.
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!'); // Vyplním heslo.
+  // Kliknu na tlačítko Přihlásit se.
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  // Ověřím, že se ukázal pozdrav pro Petru.
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: test na součástky">
+
+<Zofre mood="vysvetluje">
+Dneska test rozebereme jako hodinář hodinky. Každá součástka má svůj úkol. A když víš, co dělá která, umíš test i opravit. 🔧
+</Zofre>
+
+Tohle je test na založení klienta, podobný tomu, který jsi nahrála ve fázi 2. Klikej na řádky a čti vysvětlení:
+
+<CodeExplorer
+  id="1"
+  code={anatomie}
+  notes={{
+    1: 'Import: z krabice @playwright/test si vytáhnu dva nástroje, test a expect.',
+    3: 'Začátek testu. V uvozovkách je název, který uvidíš v panelu Testing. { page } je okno prohlížeče, které test dostane do tlapky.',
+    4: 'Akce goto: otevři stránku. Adresa je krátká, začátek (localhost:3000) doplní konfigurace.',
+    5: 'Lokátor getByLabel najde pole podle popisku. Akce fill do něj napíše text.',
+    6: 'Totéž pro heslo.',
+    7: 'Lokátor najde tlačítko Přihlásit se. Akce click na něj klikne.',
+    8: 'Na přehledu klikne na odkaz Nový klient.',
+    9: 'exact: true znamená „přesně Jméno“. Bez toho by lokátor mohl najít i jiné pole, které má slovo jméno v popisku.',
+    13: 'Telefon je text, proto uvozovky.',
+    17: 'Odešle formulář tlačítkem Uložit.',
+    18: 'Ověření (expect): hláška po uložení musí mít přesně tenhle text. Když nemá, test zčervená.',
+    19: 'Konec testu. Závorky se zavírají v opačném pořadí, než se otevřely.',
+  }}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: kdo, co a jak to má dopadnout">
+
+Každý krok testu má stejný tvar jako příkaz pro psa: **koho** a **co má udělat**.
+
+- <Term id="import">import</Term>: na začátku souboru si vezmeš nástroje (`test`, `expect`). Jako když si před výletem sbalíš batoh.
+- `test('název', async ({ page }) => { … })`: obal testu. Uvnitř jsou kroky.
+- <Term id="page">page</Term>: okno prohlížeče, ve kterém test kliká. Každý test dostane své čisté okno.
+- <Term id="lokator">lokátor</Term>: **kde** je prvek. Třeba `page.getByLabel('Heslo')`.
+- <Term id="akce">akce</Term>: **co** s ním udělat. Třeba `.fill('Barkleys123!')` nebo `.click()`.
+- <Term id="aserce">aserce</Term> (`expect`): **jak to má dopadnout**. To je očekávaný výsledek z tvého test casu.
+
+<Shot src="barkleys-novy-klient-chyby" alt="Formulář Nový klient v Barkleys" caption="Každé pole ve formuláři má popisek. Podle něj ho najde getByLabel." />
+
+<CodeExplorer
+  id="2"
+  code={anatomie}
+  task={{ prompt: 'Klikni na řádek, který ověřuje očekávaný výsledek.', answer: 18, hint: 'Ověření začíná slovem expect.' }}
+/>
+
+<CodeExplorer
+  id="3"
+  code={anatomie}
+  task={{ prompt: 'Klikni na řádek, kde test vyplňuje rodné číslo.', answer: 11, hint: 'Hledej lokátor s popiskem Rodné číslo.' }}
+/>
+
+</Section>
+
+<Section n={3} title="Zkus si: poskládej test">
+
+<Blocks
+  id="1"
+  task="Poskládej test podle test casu: otevři přihlášení, vyplň uživatelské jméno, pak heslo, klikni na Přihlásit se a ověř pozdrav. Nezapomeň na import na začátku a uzavření testu na konci."
+  lines={[
+    "import { test, expect } from '@playwright/test';",
+    "test('poradce se přihlásí', async ({ page }) => {",
+    "  await page.goto('/prihlaseni');",
+    "  await page.getByLabel('Uživatelské jméno').fill('poradce');",
+    "  await page.getByLabel('Heslo').fill('Barkleys123!');",
+    "  await page.getByRole('button', { name: 'Přihlásit se' }).click();",
+    "  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();",
+    "});",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Co je na řádku await page.getByLabel('Příjmení').fill('Malinová'); lokátor?"
+  options={[
+    { text: "page.getByLabel('Příjmení')", correct: true, why: 'Ano. Lokátor říká, kde je prvek: pole s popiskem Příjmení.' },
+    { text: ".fill('Malinová')", why: 'Tohle je akce, tedy co se s polem udělá.' },
+    { text: 'await', why: 'await jen říká „počkej, až krok doběhne“.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Výklad: komentáře a tvoje mise">
+
+Do kódu si můžeš psát poznámky pro lidi. Říká se jim <Term id="komentar">komentář</Term> a začínají dvěma lomítky `//`. Počítač je přeskočí. Je to jako lepík na stránce v kuchařce: „sem dej míň soli“.
+
+Komentář můžeš napsat na řádek **nad** krok, nebo na **konec** stejného řádku:
+
+<CodeExplorer
+  id="4"
+  code={komentare}
+  notes={{
+    4: 'Komentář nad krokem. Popisuje česky, co udělá řádek pod ním.',
+    8: 'Komentář na konci řádku. Funguje stejně.',
+  }}
+/>
+
+<Zofre mood="vita">
+Teď tě čeká **mise M3: Luštitelka**. Ukaž mi, že kódu rozumíš!
+</Zofre>
+
+Co uděláš:
+
+1. Zkopíruj svůj test na založení klienta ze složky `tests/faze-02` do nové složky `tests/faze-03`.
+2. Změň jméno, příjmení a ostatní údaje klienta na nové.
+3. Nad každý řádek s `await` napiš komentář `//`, co dělá.
+4. Uprav i text v `expect`, aby seděl na nové jméno: „Klient Jméno Příjmení byl založen.“
+5. Pusť test a v Akademii zkontroluj misi.
+
+<OpenInVSCode path="tests" />
+
+<Tip title="Platné rodné číslo">
+
+Rodné číslo musí být platné a v Barkleys ho nesmí mít nikdo jiný. Platné je, když má deset číslic, obsahuje skutečné datum (u žen je měsíc +50) a celé číslo je dělitelné 11. Můžeš použít třeba `925301/1240` nebo `935807/1008`.
+
+</Tip>
+
+<Tip title="Pouštíš test podruhé?">
+
+Klient už po prvním běhu v Barkleys existuje, takže druhé uložení se stejným rodným číslem neprojde. Klikni v hlavičce Akademie na **Resetovat data** a Barkleys bude zase jako nová.
+
+</Tip>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- Test má import, obal `test(…)`, okno `page` a kroky uvnitř.
+- Krok = lokátor (kde) + akce (co). `expect` ověří, jak to má dopadnout.
+- Komentář začíná `//` a počítač ho přeskočí.
+- Platné rodné číslo má 10 číslic, skutečné datum a je dělitelné 11.
+
+</Summary>
+
+<Zofre mood="slavi">
+Gratuluju, Luštitelko! Kód už pro tebe není hieroglyfy. Až splníš misi, vyrazíme do Stopařského lesa hledat prvky na stránce. 🔍
+</Zofre>
+
+</Section>

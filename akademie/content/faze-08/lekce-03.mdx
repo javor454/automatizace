@@ -1,0 +1,174 @@
+export const meta = { sections: 5 }
+
+export const mockTest = `
+import { test, expect, type Page } from '@playwright/test';
+
+// Kroky 1–3 průvodce (klidně jako metoda tvého Page Objectu)
+async function dojdiKPodpisu(page: Page) {
+  await page.goto('/objednavky/nova?klient=1');
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Běžný účet').check();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Klient souhlasí s obchodními podmínkami').check();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+}
+
+test.beforeEach(async ({ page }) => {
+  // Přihlášení jako v lekci 8.2 (nebo tvůj LoginPage)
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+
+test('tablet je offline', async ({ page }) => {
+  // Podstrčená odpověď: tablet není online
+  await page.route('**/api/tablet/status', (route) => route.fulfill({ json: { online: false } }));
+
+  await dojdiKPodpisu(page);
+  const tablet = page.frameLocator('iframe[title="Podpisový tablet"]');
+  await tablet.getByRole('button', { name: 'Připojit tablet' }).click();
+
+  await expect(tablet.getByText('Tablet není dostupný.')).toBeVisible();
+  await expect(tablet.getByRole('button', { name: 'Zkusit znovu' })).toBeVisible();
+});
+`
+
+export const chybaServeru = `
+test('tablet hlásí chybu serveru a pak se vzpamatuje', async ({ page }) => {
+  // Server tabletu odpoví chybou 500
+  await page.route('**/api/tablet/status', (route) => route.fulfill({ status: 500 }));
+
+  await dojdiKPodpisu(page);
+  const tablet = page.frameLocator('iframe[title="Podpisový tablet"]');
+  await tablet.getByRole('button', { name: 'Připojit tablet' }).click();
+  await expect(tablet.getByText('Tablet není dostupný.')).toBeVisible();
+
+  // Chybu „opravíme“: zrušíme podstrčenou odpověď a zkusíme to znovu
+  await page.unroute('**/api/tablet/status');
+  await tablet.getByRole('button', { name: 'Zkusit znovu' }).click();
+  await expect(tablet.getByLabel('Plocha pro podpis')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: když tablet nejde">
+
+<Zofre mood="premysli">
+Jak bys ručně otestovala, co se stane, když tablet nefunguje? Vytáhla bys kabel? Zavolala adminům, ať vypnou server? Hmm… V testu to jde mnohem elegantněji.
+</Zofre>
+
+Když klikneš na **Připojit tablet**, stránka tabletu se potichu zeptá serveru: „Je tablet online?“ Server odpoví `{ online: true }` a tablet ukáže plochu pro podpis. Takový dotaz jsi viděla v trace vieweru na záložce Network.
+
+Playwright umí tenhle dotaz **zachytit a odpovědět místo serveru**. Tomu se říká <Term id="mock">mock</Term> (mockování). Je to jako kaskadér ve filmu: místo skutečného herce skočí z mostu někdo, koho si režisér připravil, a scéna vypadá úplně stejně.
+
+Zachytávání zařídí `page.route(adresa, co_udělat)`:
+
+- `'**/api/tablet/status'` je adresa. Hvězdičky znamenají „cokoli před tím“, takže nezáleží na serveru ani portu.
+- `route.fulfill({ json: { online: false } })` je podstrčená odpověď: „tablet není online“.
+
+<Compare
+  steps={[
+    { text: 'Nastav, že tablet není online', lines: [24] },
+    { text: 'Projdi objednávku až ke kroku Podpis', lines: [26] },
+    { text: 'Na tabletu klikni na Připojit tablet', lines: [27, 28] },
+    { text: 'Očekávaný výsledek: „Tablet není dostupný.“', lines: [30] },
+    { text: 'Očekávaný výsledek: tlačítko „Zkusit znovu“', lines: [31] },
+  ]}
+  code={mockTest}
+/>
+
+<Warning title="Pořadí je důležité">
+
+`page.route` musí být **před** akcí, která dotaz spustí. Kaskadéra musíš připravit, než se začne točit, ne až po skoku.
+
+</Warning>
+
+</Section>
+
+<Section n={2} title="Výklad: chyba serveru">
+
+Tablet nemusí jen hlásit „offline“. Server může i spadnout. Pak odpoví <Term id="http-status">stavovým kódem</Term> 500. Stavový kód je trojciferné číslo, kterým server říká, jak to dopadlo. Jako semafor: 200 je zelená (v pořádku), 4xx znamená chybu na tvé straně (třeba 404 „nenalezeno“), 5xx chybu na straně serveru.
+
+Podle zadání má uživatel i v takové situaci dostat srozumitelnou hlášku a možnost to zkusit znovu. A to se dá krásně otestovat:
+
+<CodeExplorer
+  id="1"
+  code={chybaServeru}
+  notes={{
+    3: 'Místo dat vrátíme jen stavový kód 500 = chyba serveru.',
+    8: 'I při chybě serveru čekáme stejnou srozumitelnou hlášku.',
+    11: 'page.unroute zruší podstrčenou odpověď. Další dotaz už jde ke skutečnému serveru.',
+    12: 'Teď ověřujeme, že tlačítko Zkusit znovu opravdu znovu zkusí připojení.',
+    13: 'Server je v pořádku, takže se ukáže plocha pro podpis.',
+  }}
+/>
+
+<Tip title="Další možnost: úplně bez odpovědi">
+
+`route.abort()` dotaz rovnou zahodí, jako by vypadl internet. I to je scénář, který stojí za otestování.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: co mockovat">
+
+<Sort
+  id="1"
+  categories={['Snadno otestuju ručně', 'Lepší namockovat']}
+  items={[
+    { text: 'Poradce vyplní formulář klienta', category: 'Snadno otestuju ručně' },
+    { text: 'Server tabletu odpoví chybou 500', category: 'Lepší namockovat' },
+    { text: 'Tablet je offline', category: 'Lepší namockovat' },
+    { text: 'Uživatel klikne na Odhlásit se', category: 'Snadno otestuju ručně' },
+    { text: 'Připojení k tabletu vypadne uprostřed', category: 'Lepší namockovat' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Kterým řádkem nasimuluješ, že tablet není online?"
+  options={[
+    { text: "await page.route('**/api/tablet/status', (route) => route.fulfill({ json: { online: false } }));", correct: true, why: 'Ano. Zachytíš dotaz na stav tabletu a odpovíš „není online“.' },
+    { text: "await page.goto('/api/tablet/status?online=false');", why: 'Tím jen otevřeš adresu v prohlížeči. Stránka tabletu se ale ptá sama a dostala by pravdivou odpověď.' },
+    { text: "await page.waitForTimeout(5000);", why: 'Čekáním tablet neodpojíš. A pevné čekání už přece nepoužíváme. 😉' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Dílčí mise 8.3: Mockování sítě">
+
+Testy ukládej do složky **`tests/faze-08/mock`**. Akademie ověří, že testy projdou, že používáš `page.route` a že hlídáš **přesný text** hlášky ze zadání.
+
+<OpenInVSCode path="tests/faze-08" />
+
+Tipy na testy:
+
+1. Tablet odpoví `{ online: false }`. Ověř hlášku a tlačítko Zkusit znovu.
+2. Server tabletu odpoví stavem 500.
+3. Zkusit znovu po „opravě“ opravdu znovu připojí tablet.
+
+<Zofre mood="varuje">
+Hlášky ověřuj přesně podle zadání, včetně tečky na konci. Kdyby jednou vývojář hlášku přepsal na „Něco se pokazilo“, chci, aby si toho tvůj test všiml dřív než klient. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **Mock** = podstrčená odpověď serveru. Testuješ situace, které ručně těžko vyvoláš.
+- `page.route('**/api/tablet/status', (route) => route.fulfill({ json: { online: false } }))` nasimuluje offline tablet.
+- `route.fulfill({ status: 500 })` nasimuluje chybu serveru, `route.abort()` výpadek spojení.
+- `page.route` patří **před** akci, která dotaz spustí. `page.unroute` ho zase zruší.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně! Právě jsi otestovala výpadek, aniž bys komukoli vypnula server. Adminové ti posílají pamlsek. 🦴
+</Zofre>
+
+</Section>

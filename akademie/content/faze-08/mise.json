@@ -187,7 +187,7 @@
           "fail": "Chybí referenční screenshot. Pusť test poprvé s --update-snapshots."
         }
       ],
-      "onComplete": "b21"
+      "onComplete": "deploy-visual"
     },
     {
       "id": "8.7",

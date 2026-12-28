@@ -1,0 +1,58 @@
+[
+  {
+    "id": "codegen",
+    "term": "codegen",
+    "explain": "Nahrávání testu: klikáš v prohlížeči a Playwright ke každému kroku napíše řádek kódu.",
+    "analogy": "Jako kameraman, který natáčí, co děláš, a rovnou píše scénář.",
+    "lesson": "2.1"
+  },
+  {
+    "id": "overeni",
+    "term": "ověření (assert)",
+    "explain": "Krok testu, který zkontroluje očekávaný výsledek. Bez něj test jen kliká a nic nehlídá.",
+    "analogy": "Jako když po uvaření ochutnáš, jestli jídlo chutná, jak má.",
+    "lesson": "2.1"
+  },
+  {
+    "id": "ui-mode",
+    "term": "UI mode",
+    "explain": "Okno Playwrightu, kde spouštíš testy a vidíš každý krok, včetně toho, jak stránka v tu chvíli vypadala.",
+    "analogy": "Jako režisérský pult: vidíš každý záběr a můžeš ho přehrát znovu.",
+    "lesson": "2.2"
+  },
+  {
+    "id": "casova-osa",
+    "term": "časová osa",
+    "explain": "Pruh s malými obrázky stránky v pořadí, jak test běžel.",
+    "analogy": "Jako filmový pás: políčko po políčku.",
+    "lesson": "2.2"
+  },
+  {
+    "id": "trace",
+    "term": "trace",
+    "explain": "Podrobný záznam jednoho běhu testu: kroky, obrázky stránky, komunikace se serverem i chyby.",
+    "analogy": "Jako záznam ze hry nebo černá skříňka v letadle.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "snapshot",
+    "term": "snapshot",
+    "explain": "Momentka stránky v určitém kroku testu. V trace si ji můžeš prohlédnout a proklikat.",
+    "analogy": "Jako fotka z dovolené: přesně tak to tam v tu chvíli vypadalo.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "sitovy-pozadavek",
+    "term": "síťový požadavek",
+    "explain": "Zpráva, kterou prohlížeč pošle serveru (a odpověď, která přijde zpátky), třeba při uložení formuláře.",
+    "analogy": "Jako objednávka, kterou číšník nese do kuchyně, a talíř, který přinese zpátky.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "cmuchani",
+    "term": "chycený bug",
+    "explain": "Bug, na který existuje test: se schovaným bugem zčervená a po opravě zezelená. Akademie to ověří čmucháním.",
+    "analogy": "Jako chycený Pokémon v Pokédexu: máš důkaz, že jsi ho opravdu potkala.",
+    "lesson": "2.3"
+  }
+]

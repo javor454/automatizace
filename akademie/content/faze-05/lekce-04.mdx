@@ -1,0 +1,196 @@
+export const meta = { sections: 5 }
+
+export const zprava = `
+await expect(page.getByText('Neplatný e-mail.'), 'Hláška u e-mailu se neukázala').toBeVisible();
+`
+
+export const chybaSeZpravou = `
+Error: Hláška u e-mailu se neukázala
+
+expect(locator).toBeVisible() failed
+
+Locator: getByText('Neplatný e-mail.')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+`
+
+export const soft = `
+test('formulář ukáže všechny chyby najednou', async ({ page }) => {
+  // … přihlášení poradce …
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Rodné číslo').fill('123');
+  await page.getByLabel('E-mail').fill('klara @example.cz');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+
+  await expect.soft(page.getByText('Neplatné rodné číslo.'), 'hláška u rodného čísla').toBeVisible();
+  await expect.soft(page.getByText('Neplatný e-mail.'), 'hláška u e-mailu').toBeVisible();
+  await expect.soft(page.getByText('Toto pole je povinné.'), 'hlášky u 6 prázdných polí').toHaveCount(6);
+});
+`
+
+export const mezera = `
+// ✅ Projde: toHaveText si mezery srovná
+await expect(page.getByLabel('Očekávaný roční úrok')).toHaveText('4 000 Kč');
+
+// ❌ Spadne: textContent vrátí text tak, jak je, i s nezlomitelnou mezerou
+const text = await page.getByLabel('Očekávaný roční úrok').textContent();
+expect(text).toBe('4 000 Kč');
+`
+
+export const zahada = `
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: "4 000 Kč"
+Received: "4 000 Kč"
+`
+
+<Section n={1} title="Výklad: test, který mluví srozumitelně">
+
+<Zofre mood="vysvetluje">
+Když v noci zaštěkám, majitel neví, jestli je to zloděj, nebo kočka. Kdyby můj štěkot zněl „u branky stojí pošťák“, bylo by hned jasno. Testy taky mohou říct, co přesně se stalo. 📯
+</Zofre>
+
+Když test spadne, Playwright vypíše chybu. Ta je technická. Do `expect` ale můžeš jako druhou věc napsat <Term id="vlastni-zprava">vlastní zprávu</Term>, česky a lidsky:
+
+<CodeExplorer id="1" code={zprava} />
+
+Když hláška chybí, uvidíš v reportu nahoře **svou větu**:
+
+<CodeExplorer
+  id="2"
+  code={chybaSeZpravou}
+  notes={{
+    1: 'Tvoje zpráva. Hned víš, co se pokazilo.',
+    5: 'Jaký lokátor Playwright hledal.',
+    6: 'Co čekal: že bude vidět.',
+    8: 'Co se stalo: nic takového nenašel.',
+  }}
+  task={{ prompt: 'Klikni na řádek, který ti česky řekne, co se pokazilo.', answer: 1, hint: 'Je to věta, kterou jsi do expect napsala sama.' }}
+/>
+
+Zpráva je jako jmenovka na krabičce s obědem v kancelářské lednici. Nemusíš otevírat všechny, abys poznala tu svou.
+
+</Section>
+
+<Section n={2} title="Výklad: soft asserce">
+
+Běžný `expect` funguje jako přísný inspektor v restauraci: najde první špinavý talíř a odejde. Zbytek kuchyně nezkontroluje.
+
+<Term id="soft-aserce">Soft asserce</Term> (`expect.soft`) je pečlivý inspektor. Zapíše si chybu, **pokračuje dál** a na konci odevzdá celý seznam. Test je pak červený, ale ty vidíš **všechny** problémy najednou.
+
+<CodeExplorer
+  id="3"
+  code={soft}
+  notes={{
+    4: 'Nesmyslné rodné číslo.',
+    5: 'E-mail s mezerou. Podle Zadání nesmí obsahovat mezery.',
+    8: 'expect.soft: když tahle hláška chybí, test si to zapíše a jde na další řádek.',
+    10: 'Šest polí zůstalo prázdných (všechna kromě rodného čísla a e-mailu).',
+  }}
+/>
+
+Kdy soft asserce ano a kdy ne?
+
+- **Ano**: víc nezávislých kontrol na jedné stránce. Třeba všechny hlášky formuláře.
+- **Ne**: když další krok závisí na předchozím. Když se nepovede přihlášení, nemá smysl zkoušet formulář. Tam patří obyčejný `expect`, který test zastaví hned.
+
+</Section>
+
+<Section n={3} title="Výklad: záhada dvou stejných textů">
+
+Peníze Barkleys píše takhle: `4 000 Kč`. Mezera mezi tisíci a před „Kč“ ale není obyčejná. Je to <Term id="nezlomitelna-mezera">nezlomitelná mezera</Term>. Vypadá úplně stejně, jen zajistí, že se částka nerozdělí na dva řádky.
+
+<Shot src="barkleys-objednavka-produkt" alt="Krok Produkt v průvodci objednávkou s očekávaným ročním úrokem" caption="Očekávaný roční úrok u spořicího účtu. Mezery v částce jsou nezlomitelné." />
+
+Pro počítač jsou to ale dva různé znaky. Podívej se na úrok spořicího účtu při vkladu 100 000 Kč:
+
+<CodeExplorer
+  id="4"
+  code={mezera}
+  notes={{
+    2: 'Web-first aserce toHaveText bere všechny druhy mezer jako obyčejnou mezeru. Navíc počká, než se úrok spočítá.',
+    5: 'textContent vezme text přesně tak, jak je, a jen jednou. Nečeká.',
+    6: 'Porovnání znak po znaku. Nezlomitelná mezera není obyčejná mezera, takže to nesedí.',
+  }}
+/>
+
+A chyba pak vypadá jako vtip:
+
+<CodeExplorer id="5" code={zahada} />
+
+Čeká „4 000 Kč“, dostal „4 000 Kč“, a stejně je to špatně. Teď už víš proč. Ponaučení: **na stránku se ptej přes web-first aserce** (`await expect(lokátor).toHaveText(…)`). Srovnají mezery a ještě počkají.
+
+<Quiz
+  id="1"
+  question="Úrok se na stránce zobrazí jako 4 000 Kč s nezlomitelnou mezerou. Které ověření projde?"
+  options={[
+    { text: "await expect(page.getByLabel('Očekávaný roční úrok')).toHaveText('4 000 Kč');", correct: true, why: 'Ano. toHaveText si mezery srovná.' },
+    { text: "expect(await page.getByLabel('Očekávaný roční úrok').textContent()).toBe('4 000 Kč');", why: 'Tohle spadne. textContent vrátí nezlomitelnou mezeru a toBe porovná znak po znaku.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Zkus si: inspektorka">
+
+<Quiz
+  id="2"
+  question="Kdy se hodí expect.soft? Vyber všechny správné odpovědi."
+  options={[
+    { text: 'Když chci na jedné stránce zkontrolovat několik hlášek a vidět všechny chyby najednou', correct: true, why: 'Přesně na tohle je.' },
+    { text: 'Když kontroluju víc údajů, které na sobě nezávisí', correct: true, why: 'Ano. Jedna chyba nebrání zkontrolovat ostatní.' },
+    { text: 'Po přihlášení, na kterém závisí celý zbytek testu', why: 'Tady ne. Když přihlášení selže, další kroky nemají smysl. Patří sem obyčejný expect.' },
+  ]}
+/>
+
+<Quiz
+  id="3"
+  question="Kam se v expect píše vlastní zpráva?"
+  options={[
+    { text: "expect(lokátor, 'zpráva').toBeVisible()", correct: true, why: 'Ano, jako druhá věc do závorky za expect.' },
+    { text: "expect(lokátor).toBeVisible('zpráva')", why: 'Ne. Do závorky matcheru patří očekávaná hodnota, ne zpráva.' },
+    { text: "// zpráva nad řádkem s expect", why: 'Komentář je užitečný pro čtení kódu, ale v chybovém výpisu se neukáže.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={5} title="Mise a shrnutí">
+
+<Zofre mood="vita">
+Teď tě čeká **mise M5: Strážkyně**. Postav hlídku u formuláře klienta, aby do Barkleys neprošla špatná data!
+</Zofre>
+
+Do složky `tests/faze-05` napiš **aspoň 5 testů** na validace při zakládání klienta. Každý test musí obsahovat `expect`. Inspirace:
+
+1. prázdný formulář (povinná pole),
+2. e-mail bez zavináče,
+3. e-mail s mezerou,
+4. nesmyslné rodné číslo,
+5. devítimístné rodné číslo,
+6. prázdné město,
+7. další pravidla ze Zadání si vymysli sama.
+
+Hlášky kopíruj ze Zadání. Testy, které nic neukládají, můžeš pouštět kolikrát chceš.
+
+<Tip title="Test zčervenal?">
+Nejdřív zkontroluj svůj test: lokátor, hlášku, překlepy. Pak to samé zkus v Barkleys ručně. Když aplikace opravdu dělá něco jiného, než slibuje Zadání, možná jsi na stopě. Zapiš ji do Bugdexu a pusť Žofrého čmuchat. Tvůj test možná bug rovnou chytil.
+</Tip>
+
+<OpenInVSCode path="tests" />
+
+<Summary>
+
+- Vlastní zpráva: `expect(lokátor, 'zpráva')`. V chybě ji uvidíš první.
+- `expect.soft` zapíše chybu a pokračuje. Hodí se na víc nezávislých kontrol.
+- Částky mají nezlomitelnou mezeru. `toHaveText` ji zvládne, `textContent` s `toBe` ne.
+- Na stránku se ptej přes web-first aserce.
+
+</Summary>
+
+<Zofre mood="slavi">
+Strážní věž je v dobrých tlapkách. Hodně štěstí na misi! 🛡️
+</Zofre>
+
+</Section>

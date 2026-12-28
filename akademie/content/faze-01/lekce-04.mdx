@@ -1,0 +1,129 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: ukládání pozice ve hře">
+
+<Zofre mood="vysvetluje">
+Hraješ hru, dojdeš k ohništi a uložíš pozici. Kdyby tě pak sežral drak, začneš od ohniště, ne od začátku. Přesně tohle dnes uděláš se svou prací.
+</Zofre>
+
+Historii změn v projektu hlídá <Term id="git">git</Term>. Je to systém ukládání, který si pamatuje každou pozici. Ve VS Code ho ovládáš klikáním, žádné příkazy psát nemusíš.
+
+Ukládání má dva kroky:
+
+1. **<Term id="commit">Commit</Term> = uložení pozice.** Změny zabalíš do krabičky a napíšeš na ni popisek, co se změnilo. Zatím je uložená jen ve tvém počítači.
+2. **<Term id="push">Push</Term> = nahrání do cloudu.** Krabičky pošleš na GitHub do svého forku. Tam jsou v bezpečí a vidí je i ostatní (tvoje portfolio).
+
+<Animation name="git-push" />
+
+**Popisek commitu** je jako název uložené pozice. Má říct, co se změnilo, aby ses za měsíc vyznala:
+
+- dobře: „Přidán cestovní deník“, „Test přihlášení poradce“,
+- špatně: „změny“, „asdf“, „opraveno snad“.
+
+</Section>
+
+<Section n={2} title="Zkus si: dobrý popisek a správné pořadí">
+
+<Quiz
+  id="1"
+  question="Který popisek commitu je nejlepší?"
+  options={[
+    { text: 'Test založení klienta s ověřením hlášky', correct: true, why: 'Ano. Za měsíc přesně víš, co v té krabičce je.' },
+    { text: 'úpravy', why: 'Úpravy čeho? Za týden už nebudeš vědět.' },
+    { text: 'commit 7', why: 'Číslo nic neříká. Popisek má říct, co se změnilo.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Udělala jsi commit, ale ne push. Kde je tvoje práce?"
+  options={[
+    { text: 'Jen v mém počítači. Na GitHubu ještě není', correct: true, why: 'Přesně. Pozice je uložená, ale ještě není v cloudu. Na to je push.' },
+    { text: 'Na GitHubu', why: 'Ještě ne. Na GitHub ji pošle až push (ve VS Code tlačítko Sync Changes).' },
+    { text: 'Nikde, commit se bez pushe zahodí', why: 'Nezahodí. Commit je uložený v počítači a počká, až ho pošleš.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Návod: první commit a push">
+
+Jako první uloženou pozici si založíš **cestovní deník**: krátký soubor, kam si budeš zapisovat, co jsi v kurzu zvládla.
+
+<Steps id="1">
+<Step title="Vytvoř soubor s deníkem">
+
+Ve VS Code otevři **Explorer** (ikona dvou listů vlevo nahoře). Klikni pravým tlačítkem na složku `tests` a vyber **New File…**. Pojmenuj ho `denik.md` a stiskni Enter.
+
+Do souboru napiš pár řádků, třeba:
+
+„Fáze 1: Dílna. Umím terminál, mám fork na GitHubu.“
+
+Ulož soubor: **⌘ + S**.
+
+</Step>
+<Step title="Otevři panel Source Control">
+
+Na liště vlevo klikni na ikonu **Source Control** (tři kolečka spojená čárou). Pod nadpisem **Changes** uvidíš `denik.md`. Písmeno **U** vedle znamená nový soubor, **M** změněný.
+
+Možná tam uvidíš i jiné soubory, třeba s tvým postupem v Akademii. To je v pořádku, klidně je ulož s deníkem.
+
+</Step>
+<Step title="Přihlas VS Code ke GitHubu">
+
+VS Code potřebuje tvé svolení, aby mohl posílat práci na GitHub.
+
+- Klikni na ikonu **panáčka** vlevo dole na liště (Accounts). Pokud vidíš nabídku s **Sign in with GitHub**, klikni na ni.
+- Pokud tam nic takového není, nevadí. VS Code se zeptá sám v posledním kroku hláškou *„The extension GitHub wants to sign in using GitHub“*.
+
+V obou případech klikni na **Allow**. Otevře se prohlížeč: přihlas se na GitHub a potvrď **Continue** nebo **Authorize**. Prohlížeč se pak zeptá, jestli otevřít VS Code. Potvrď.
+
+</Step>
+<Step title="Napiš popisek">
+
+Nahoře v panelu Source Control je políčko **Message**. Napiš do něj popisek, třeba „Přidán cestovní deník“.
+
+</Step>
+<Step title="Ulož pozici: Commit">
+
+Klikni na modré tlačítko **Commit**.
+
+VS Code se možná zeptá, jestli má zabalit všechny změny (*There are no staged changes…*). Klikni na **Yes**. Krabička je zabalená a soubory zmizí ze seznamu změn.
+
+</Step>
+<Step title="Pošli na GitHub: Sync Changes">
+
+Tlačítko se změní na **Sync Changes** se šipkou a číslem 1. Klikni na něj. Když se VS Code zeptá, jestli má práci poslat a stáhnout (*pull and push*), potvrď **OK**.
+
+Pokud ses ještě nepřihlásila, teď vyskočí přihlášení z kroku 3.
+
+</Step>
+</Steps>
+
+Hotovo? Akademie se podívá na GitHub, jestli tam tvoje uložená pozice dorazila.
+
+<SystemCheck id="1" check="pushed-commit" label="Zkontrolovat můj commit na GitHubu" />
+
+<Tip>
+
+Svůj commit uvidíš i na webu: otevři svůj fork na GitHubu a nahoře u seznamu souborů najdeš svůj popisek.
+
+</Tip>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Commit** = uložení pozice s popiskem, **push** = nahrání na GitHub.
+- Ve VS Code: **Source Control** → popisek → **Commit** → **Sync Changes**.
+- Dobrý popisek říká, co se změnilo.
+
+</Summary>
+
+<Zofre mood="slavi">
+První pozice je v cloudu! Ukládej po každé splněné misi a tvoje portfolio poroste samo. Příště se nastěhuju k tobě do VS Code. 🐾
+</Zofre>
+
+</Section>

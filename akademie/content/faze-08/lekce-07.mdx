@@ -1,0 +1,222 @@
+export const meta = { sections: 5 }
+
+export const e2eTest = `
+import { test, expect } from '@playwright/test';
+import { podepis } from './pomocnici';
+
+const klient = {
+  firstName: 'Ondřej',
+  lastName: 'Kosmonaut',
+  rc: '880405/1234',
+  email: 'ondrej.kosmonaut@example.cz',
+  phone: '777 555 111',
+  street: 'Raketová 1',
+  city: 'Praha',
+  psc: '110 00',
+};
+
+test('od nového klienta po schválenou kreditní kartu', async ({ page, browser }) => {
+  // 1. Čistá data, poradkyně přihlášená přes API
+  await page.request.post('/api/test/reset');
+  await page.request.post('/api/auth/login', { data: { login: 'poradce', password: 'Barkleys123!' } });
+
+  // 2. Klient přes API
+  const odpoved = await page.request.post('/api/clients', { data: klient });
+  expect(odpoved.status()).toBe(201);
+  const { client } = await odpoved.json();
+
+  // 3. Objednávka kreditní karty v UI
+  await page.goto('/objednavky/nova?klient=' + client.id);
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Kreditní karta').check();
+  await page.getByLabel('Úvěrový limit (Kč)').fill('100000');
+  await page.getByLabel('Čistý měsíční příjem (Kč)').fill('50000');
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Klient souhlasí s obchodními podmínkami').check();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+
+  // 4. Podpis na tabletu
+  await podepis(page);
+  await page.getByRole('button', { name: 'Dokončit objednávku' }).click();
+  await expect(page.getByTestId('order-status')).toHaveText('Ke schválení');
+
+  // 5. Manažerka ve vlastním okně
+  const manazerContext = await browser.newContext();
+  const manazerka = await manazerContext.newPage();
+  await manazerka.request.post('/api/auth/login', { data: { login: 'manazer', password: 'Barkleys123!' } });
+  await manazerka.goto('/schvalovani');
+  const radek = manazerka.getByRole('row').filter({ hasText: 'Ondřej Kosmonaut' });
+  await radek.getByRole('button', { name: 'Schválit' }).click();
+  await expect(manazerka.getByRole('status')).toContainText('byla schválena');
+  await manazerContext.close();
+
+  // 6. Poradkyně vidí výsledek
+  await page.reload();
+  await expect(page.getByTestId('order-status')).toHaveText('Dokončeno');
+});
+`
+
+export const pomocnici = `
+import { expect, type Page } from '@playwright/test';
+
+// Připojí tablet, nakreslí podpis a potvrdí ho (z lekce 8.2)
+export async function podepis(page: Page) {
+  const tablet = page.frameLocator('iframe[title="Podpisový tablet"]');
+  await tablet.getByRole('button', { name: 'Připojit tablet' }).click();
+  const platno = tablet.getByLabel('Plocha pro podpis');
+  await expect(platno).toBeVisible();
+  const box = await platno.boundingBox();
+  if (!box) throw new Error('Plocha pro podpis není vidět');
+  await page.mouse.move(box.x + 40, box.y + 100);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 160, box.y + 40, { steps: 5 });
+  await page.mouse.move(box.x + 280, box.y + 150, { steps: 5 });
+  await page.mouse.move(box.x + 400, box.y + 60, { steps: 5 });
+  await page.mouse.up();
+  await tablet.getByRole('button', { name: 'Potvrdit podpis' }).click();
+  await expect(page.getByText('Dokument byl podepsán.')).toBeVisible();
+}
+`
+
+<Section n={1} title="Výklad: celá cesta najednou">
+
+<Zofre mood="vita">
+Haf, odpočítávání začalo! 🚀 Všechno, co ses na Raketové základně naučila, teď spojíš do jednoho velkého testu. Takového, jaký bys v práci nazvala „happy path od A do Z“.
+</Zofre>
+
+Dosud jsi testovala kousky: přihlášení, podpis, API. Skutečný uživatel ale prochází <Term id="uzivatelska-cesta">uživatelskou cestu</Term> celou. U nás vypadá takhle:
+
+1. Poradkyně má nového klienta.
+2. Založí mu objednávku kreditní karty s limitem **100 000 Kč** (čistý měsíční příjem 50 000 Kč).
+3. Klient se podepíše na tabletu.
+4. Limit je nad 50 000 Kč, takže objednávka čeká na **schválení manažerem**.
+5. Manažerka ji schválí a objednávka je **Dokončená**.
+
+Tohle je <Term id="e2e-test">end-to-end test</Term> v plné kráse: od prvního kroku po poslední, přes víc rolí.
+
+<Compare
+  steps={[
+    { text: 'Vrať data do výchozího stavu a přihlas poradce', lines: [17, 18] },
+    { text: 'Založ klienta Ondřej Kosmonaut (přes API)', lines: [21, 22, 23] },
+    { text: 'Založ objednávku: Kreditní karta, limit 100 000, příjem 50 000', lines: [26, 27, 28, 29, 30, 31] },
+    { text: 'Odsouhlas podmínky a pokračuj k podpisu', lines: [32, 33] },
+    { text: 'Klient se podepíše, dokonči objednávku', lines: [36, 37] },
+    { text: 'Očekávaný výsledek: stav Ke schválení', lines: [38] },
+    { text: 'Přihlas se jako manažer a otevři Ke schválení', lines: [41, 42, 43, 44] },
+    { text: 'U objednávky klienta klikni na Schválit', lines: [45, 46, 47] },
+    { text: 'Očekávaný výsledek: objednávka je Dokončeno', lines: [51, 52] },
+  ]}
+  code={e2eTest}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: dva lidé, dvě okna">
+
+V bance sedí poradkyně a manažerka každá u svého počítače. V testu jsou to dva **kontexty prohlížeče**, jak je znáš z lekce 8.1:
+
+- `page` patří poradkyni Petře.
+- `manazerContext` je úplně nové okno pro manažerku Marii. Přihlásíme ji přes `manazerka.request`, protože sdílí cookies se svým oknem (trik z lekce 8.5).
+
+Po schválení se vrátíme k poradkyni a `page.reload()` obnoví stránku objednávky. Stav se musí změnit na **Dokončeno**.
+
+Podpis je dlouhý, tak jsme ho přestěhovali do pomocné funkce v souboru `pomocnici.ts` ve stejné složce. Test ji pak jen zavolá: `await podepis(page)`. Klidně ji místo toho dej do svého Page Objectu.
+
+<CodeExplorer
+  id="1"
+  code={pomocnici}
+  notes={{
+    4: 'export znamená, že funkci můžeš použít i v jiném souboru přes import.',
+    5: 'Všechno uvnitř tabletu hledáme přes frameLocator.',
+    18: 'Funkce končí ověřením. Kdo ji zavolá, ví, že podpis opravdu prošel.',
+  }}
+/>
+
+<Tip title="Proč klient přes API?">
+
+Založení klienta tady není předmět testu. Jen ho potřebujeme mít. Přes API je to rychlejší a test nespadne kvůli formuláři, který testuješ jinde.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: najdi a poskládej">
+
+<CodeExplorer
+  id="2"
+  code={e2eTest}
+  task={{ prompt: 'Na kterém řádku se otevírá okno pro manažerku?', answer: 41, hint: 'Hledej browser.newContext().' }}
+/>
+
+<Blocks
+  id="1"
+  task="Seřaď části E2E testu ve správném pořadí."
+  lines={[
+    "await page.request.post('/api/auth/login', { data: { login: 'poradce', password: 'Barkleys123!' } });",
+    "const odpoved = await page.request.post('/api/clients', { data: klient });",
+    "await page.getByLabel('Kreditní karta').check();",
+    "await podepis(page);",
+    "await radek.getByRole('button', { name: 'Schválit' }).click();",
+    "await expect(page.getByTestId('order-status')).toHaveText('Dokončeno');",
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Velká závěrečná mise 8.7">
+
+Teď tě čeká **velká závěrečná mise** fáze 8. Test ukládej do složky **`tests/faze-08/e2e`**. Akademie ověří, že test projde a že si všimne, když schválení nezmění stav objednávky.
+
+<Steps id="1">
+<Step title="Otevři složku">
+
+<OpenInVSCode path="tests/faze-08" />
+
+Vytvoř podsložku `e2e` a v ní soubor, třeba `schvaleni.spec.ts`.
+
+</Step>
+<Step title="Napiš test krok po kroku">
+
+Začni prvními dvěma kroky (reset a klient přes API), spusť a ověř, že je zelený. Pak přidávej další kroky. Malé kroky, časté spouštění.
+
+</Step>
+<Step title="Přidej podpis a manažerku">
+
+Použij pomocnou funkci pro podpis nebo svůj Page Object. Pro manažerku vytvoř druhý kontext.
+
+</Step>
+<Step title="Pusť ho třikrát po sobě">
+
+Spolehlivý E2E test projde pokaždé. Když jednou projde a jednou ne, vzpomeň si na fázi 6 a flaky testy.
+
+</Step>
+<Step title="Commitni">
+
+Ulož postup přes Source Control ve VS Code. Fáze 8 je tvoje!
+
+</Step>
+</Steps>
+
+<Zofre mood="varuje">
+Neověřuj jen, že tlačítko Schválit šlo zmáčknout. Klik projde i tehdy, když se nic nestane. Ověř **výsledek**: stav objednávky Dokončeno. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **End-to-end test** projde celou uživatelskou cestu: klient, objednávka, podpis, schválení.
+- Každá role má svůj kontext: `browser.newContext()` a přihlášení přes `request`.
+- Data, která nejsou předmětem testu, připrav rychle přes API.
+- Dlouhé kroky (podpis) dej do pomocné funkce nebo Page Objectu.
+- Vždy ověř **výsledek**, ne jen to, že šlo kliknout.
+
+</Summary>
+
+<Zofre mood="slavi">
+Start! 🚀 Zvládla jsi role, iframe, mockování, stahování, API, vizuální testy i celou cestu od klienta po schválení. To už je práce seniorní testerky. Já jsem na tebe pyšný, až se mi zamlžily brýle. 🐾
+</Zofre>
+
+</Section>

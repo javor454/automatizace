@@ -1,0 +1,148 @@
+export const meta = { sections: 4 }
+
+export const krabicky = `
+const jmeno = 'Klára';
+const prijmeni = 'Malinová';
+const vek = 34;
+const telefon = '777 123 456';
+`
+
+export const textCislo = `
+const mesto = 'Praha';
+const psc = '118 00';
+const pocetKlientu = 27;
+const rodneCislo = '925301/1240';
+const vklad = 100000;
+const heslo = 'Barkleys123!';
+`
+
+export const pouziti = `
+const login = 'poradce';
+const heslo = 'Barkleys123!';
+
+await page.getByLabel('Uživatelské jméno').fill(login);
+await page.getByLabel('Heslo').fill(heslo);
+`
+
+<Section n={1} title="Výklad: krabička se štítkem">
+
+<Zofre mood="vita">
+Haf, vítej v Knihovně u přístavu! Ve fázi 2 jsi testy nahrála. Teď se je naučíš **číst**. Neboj, žádné programování do hloubky. Jen tolik, abys věděla, co který řádek dělá.
+</Zofre>
+
+Představ si krabičku, na které je nalepený štítek s nápisem. Do krabičky něco vložíš a příště už jen řekneš „podej mi krabičku *jmeno*“. Nemusíš si pamatovat, co je uvnitř.
+
+V kódu se taková krabička jmenuje <Term id="promenna">proměnná</Term>. Zakládá se slovíčkem `const`:
+
+<Compare
+  title="Krabička vs. kód"
+  steps={[
+    { text: 'Vezmi krabičku, nalep na ni štítek „jmeno“ a vlož do ní Klára', lines: [1] },
+    { text: 'Krabička „prijmeni“ s obsahem Malinová', lines: [2] },
+    { text: 'Krabička „vek“ s číslem 34', lines: [3] },
+    { text: 'Krabička „telefon“ s textem 777 123 456', lines: [4] },
+  ]}
+  code={krabicky}
+/>
+
+Každý řádek čti zleva doprava:
+
+- `const` = „zakládám novou krabičku“,
+- `jmeno` = štítek (název krabičky),
+- `=` = „vlož do ní“,
+- `'Klára'` = obsah,
+- `;` = tečka za větou.
+
+Je to jako Pokéball: venku je jméno, uvnitř Pokémon. Když zavoláš jméno, vyskočí ten správný.
+
+<Tip title="Proč štítky bez diakritiky?">
+Názvy krabiček se píšou bez háčků, čárek a mezer: `prijmeni`, `rodneCislo`. Obsah krabičky ale háčky mít může: `'Malinová'`.
+</Tip>
+
+</Section>
+
+<Section n={2} title="Výklad: text, nebo číslo?">
+
+Do krabiček budeme dávat hlavně dvě věci:
+
+- <Term id="string">text (string)</Term> je vždycky v **uvozovkách**: `'Praha'`, `'Barkleys123!'`.
+- <Term id="cislo">číslo (number)</Term> je **bez uvozovek**: `27`, `100000`.
+
+<CodeExplorer
+  id="1"
+  code={textCislo}
+  notes={{
+    1: 'Text v uvozovkách. Název města.',
+    2: 'PSČ je sice z číslic, ale má mezeru a do formuláře se píše jako text. Proto uvozovky.',
+    3: 'Číslo bez uvozovek. S čísly se dá počítat.',
+    4: 'Rodné číslo má lomítko, takže je to text.',
+    5: 'Číslo bez uvozovek. V kódu se píše bez mezer: 100000, ne 100 000.',
+    6: 'Heslo je text, i když v něm je vykřičník a čísla.',
+  }}
+/>
+
+Pozor na záludnost: **telefon, rodné číslo a PSČ jsou v testech text**, i když vypadají jako čísla. Do formuláře je totiž vyplňuješ stejně jako jméno. Pravidlo pro tebe: *co píšeš do políčka ve formuláři, dej do uvozovek.*
+
+<Zofre mood="varuje">
+Uvozovky jsou jako vodítko. Bez nich se ti text rozuteče a počítač ho začne hledat jako název krabičky. A takovou krabičku nenajde. 🐕
+</Zofre>
+
+</Section>
+
+<Section n={3} title="Zkus si: krabičky v testu">
+
+Krabičky se v testech hodí, když stejnou hodnotu potřebuješ víckrát. Do políčka pak místo textu napíšeš **název krabičky bez uvozovek** a Playwright si obsah vytáhne sám:
+
+<CodeExplorer
+  id="2"
+  code={pouziti}
+  notes={{
+    1: 'Krabička login s textem poradce.',
+    2: 'Krabička heslo s textem Barkleys123!.',
+    4: 'Do pole Uživatelské jméno se vyplní obsah krabičky login, tedy poradce.',
+    5: 'Do pole Heslo se vyplní obsah krabičky heslo.',
+  }}
+  task={{ prompt: 'Klikni na řádek, kde se do krabičky ukládá heslo.', answer: 2, hint: 'Hledej řádek, který začíná const a štítek se jmenuje heslo.' }}
+/>
+
+Co znamená `await` a tečky na začátku řádků 4 a 5, se dozvíš v dalších lekcích. Teď se soustřeď jen na krabičky.
+
+<Quiz
+  id="1"
+  question="Co se vyplní do pole Heslo, když v kódu stojí .fill(heslo) bez uvozovek?"
+  options={[
+    { text: 'Obsah krabičky heslo, tedy Barkleys123!', correct: true, why: 'Přesně. Bez uvozovek je to název krabičky a Playwright vezme, co je uvnitř.' },
+    { text: 'Slovo „heslo“', why: 'To by platilo pro .fill(\'heslo\') s uvozovkami. Bez nich jde o štítek krabičky.' },
+    { text: 'Nic, test spadne', why: 'Nespadne. Krabička heslo existuje, tak si z ní Playwright obsah vezme.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Které hodnoty jsou text (string)? Vyber všechny."
+  options={[
+    { text: "'Malinová'", correct: true, why: 'Ano, je v uvozovkách.' },
+    { text: "'118 00'", correct: true, why: 'Ano. PSČ s mezerou píšeme jako text.' },
+    { text: '27', why: 'Tohle je číslo, nemá uvozovky.' },
+    { text: "'925301/1240'", correct: true, why: 'Ano, rodné číslo s lomítkem je text.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Proměnná je krabička se štítkem: `const jmeno = 'Klára';`.
+- Text (string) je v uvozovkách, číslo je bez nich.
+- Telefon, rodné číslo a PSČ jsou v testech text.
+- Název krabičky bez uvozovek znamená „vezmi, co je uvnitř“.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně! Krabičky máš v tlapce. Příště se podíváme na recepty, kterým se v kódu říká funkce. 🦴
+</Zofre>
+
+</Section>

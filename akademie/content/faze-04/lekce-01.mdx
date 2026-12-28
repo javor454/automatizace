@@ -1,0 +1,100 @@
+export const meta = { sections: 4 }
+
+export const krehkyStabilni = `
+// Křehký lokátor: závisí na vzhledu a pořadí
+await page.locator('div.form-actions > button.btn-primary').click();
+
+// Stabilní lokátor: hledá tak, jak hledá člověk
+await page.getByRole('button', { name: 'Uložit' }).click();
+`
+
+<Section n={1} title="Výklad: adresa prvku">
+
+<Zofre mood="vita">
+Vítej ve Stopařském lese! Tady se naučíš najít na stránce cokoliv. Já mám čumák, ty budeš mít lokátory. 🐾
+</Zofre>
+
+Z fáze 3 víš, že <Term id="lokator">lokátor</Term> říká, **kde** je prvek. Je to adresa, podle které Playwright dojde ke správnému tlačítku nebo poli.
+
+Představ si, že kamarádce popisuješ, kterého psa v parku má zavolat:
+
+- „Třetí pes zleva.“ Stačí, aby se jeden pes pohnul, a kamarádka volá špatného.
+- „Zlatý retrívr s červeným obojkem, jmenuje se Ben.“ Ten je správně, ať běhá kdekoliv.
+
+Lokátory fungují stejně. Některé popisují prvek podle toho, **jak vypadá a kde stojí**. Jiné podle toho, **co to je a jak se jmenuje**.
+
+<Compare
+  title="Křehký vs. stabilní lokátor"
+  steps={[
+    { text: 'Křehký: tlačítko s CSS třídou btn-primary uvnitř bloku form-actions', lines: [2] },
+    { text: 'Stabilní: tlačítko, které se jmenuje Uložit', lines: [5] },
+  ]}
+  code={krehkyStabilni}
+/>
+
+Ten první používá <Term id="css-selektor">CSS selektor</Term>, tedy technický popis vzhledu a struktury stránky. Ten druhý je <Term id="stabilni-lokator">stabilní lokátor</Term>.
+
+</Section>
+
+<Section n={2} title="Výklad: proč na stabilitě záleží">
+
+Vývojáři stránky pořád upravují. Změní barvu tlačítka, přidají obal kolem formuláře, přehodí pořadí. **Uživatelka si ničeho nevšimne**, tlačítko Uložit je pořád tlačítko Uložit.
+
+Křehký lokátor si ale všimne. Najednou nic nenajde a test zčervená, i když aplikace funguje. Takovému poplachu se říká <Term id="falesny-poplach">falešný poplach</Term> a je to pro testy to nejhorší. Když test křičí „vlk!“ moc často, přestane mu tým věřit.
+
+<Tip title="Zlaté pravidlo stopařky">
+Hledej prvky tak, jak je hledá člověk: podle toho, **co to je** (tlačítko, odkaz, pole) a **jak se to jmenuje** (text, popisek).
+</Tip>
+
+V Barkleys proto budeš používat lokátory začínající `getBy…`. V příští lekci je projdeme jeden po druhém.
+
+<Shot src="barkleys-login" alt="Přihlašovací stránka Barkleys" caption="Člověk hledá „tlačítko Přihlásit se“, ne „modrý obdélník vpravo dole“." />
+
+</Section>
+
+<Section n={3} title="Zkus si: stopy v lese">
+
+<Sort
+  id="1"
+  categories={['Stabilní', 'Křehký']}
+  items={[
+    { text: "getByRole('button', { name: 'Uložit' })", category: 'Stabilní' },
+    { text: "getByLabel('Rodné číslo')", category: 'Stabilní' },
+    { text: "getByText('Toto pole je povinné.')", category: 'Stabilní' },
+    { text: "getByTestId('client-row')", category: 'Stabilní' },
+    { text: "locator('.btn-primary')", category: 'Křehký' },
+    { text: "locator('div:nth-child(3) > input')", category: 'Křehký' },
+    { text: "locator('#root > main > section > button')", category: 'Křehký' },
+  ]}
+/>
+
+A teď první stopa naostro. Laboratoř otevře Barkleys, zkusí tvůj lokátor a ukáže, co našel.
+
+<LocatorLab
+  id="1"
+  page="/prihlaseni"
+  as=""
+  task="Najdi tlačítko Přihlásit se."
+  expectCount={1}
+  expectText="Přihlásit se"
+  placeholder="page.getByRole('button', { name: '…' })"
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Lokátor je adresa prvku na stránce.
+- Křehký lokátor závisí na vzhledu a pořadí, stabilní na tom, co prvek je a jak se jmenuje.
+- Křehké lokátory dělají falešné poplachy.
+- V Barkleys používáme lokátory `getBy…`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně, první stopa je tvoje! Příště ti představím celou smečku `getBy…`. 🐕‍🦺
+</Zofre>
+
+</Section>

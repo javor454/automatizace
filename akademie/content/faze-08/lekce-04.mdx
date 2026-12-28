@@ -1,0 +1,128 @@
+export const meta = { sections: 4 }
+
+export const smlouvaTest = `
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.request.post('/api/test/reset');
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+
+test('poradce stáhne smlouvu dokončené objednávky', async ({ page }) => {
+  await page.goto('/objednavky');
+  const radek = page.getByRole('row').filter({ hasText: 'Tomáš Svoboda' });
+  const cislo = await radek.getByRole('link').textContent();
+  await radek.getByRole('link').click();
+
+  const download = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Stáhnout smlouvu' }).click();
+  expect((await download).suggestedFilename()).toBe(\`smlouva-\${cislo}.pdf\`);
+});
+`
+
+export const spatnePoradi = `
+await page.getByRole('link', { name: 'Stáhnout smlouvu' }).click();
+const download = await page.waitForEvent('download');
+`
+
+<Section n={1} title="Výklad: čekání na balík">
+
+<Zofre mood="vysvetluje">
+Po dokončení objednávky vznikne smlouva v PDF. Poradce ji stáhne a dá klientovi. Jak ale robot pozná, že se soubor opravdu stáhl? Haf, to je dnešní téma.
+</Zofre>
+
+<Shot src="barkleys-objednavka-detail" alt="Detail dokončené objednávky s odkazem Stáhnout smlouvu" caption="Detail objednávky. U dokončené objednávky je odkaz Stáhnout smlouvu." />
+
+Stažení souboru je pro Playwright <Term id="udalost">událost</Term>: něco, co se v prohlížeči „stane“, a ty na to můžeš čekat. Jako když čekáš balík. Nejdřív řekneš kurýrovi „čekám zásilku“ a **pak** ji objednáš. Kdybys to udělala obráceně, kurýr může zazvonit dřív, než začneš poslouchat.
+
+V kódu to vypadá takhle:
+
+1. `const download = page.waitForEvent('download');` Začni poslouchat. Pozor, **bez** `await`! Nechceme tu stát a čekat, chceme jen zapnout poslech.
+2. Klikni na **Stáhnout smlouvu**.
+3. `await download` Teprve teď počkej, až balík dorazí.
+
+Hodnota v proměnné `download` je tedy „slib, že balík přijde“. Odborně se jí říká <Term id="promise">promise</Term>. `await` pak znamená „počkej, až se slib splní“.
+
+<Compare
+  steps={[
+    { text: 'V seznamu objednávek najdi objednávku klienta Tomáš Svoboda', lines: [13, 14] },
+    { text: 'Zapamatuj si číslo objednávky a otevři ji', lines: [15, 16] },
+    { text: 'Klikni na Stáhnout smlouvu', lines: [18, 19] },
+    { text: 'Očekávaný výsledek: stáhne se soubor smlouva-číslo objednávky.pdf', lines: [20] },
+  ]}
+  code={smlouvaTest}
+/>
+
+Pár poznámek:
+
+- Číslo objednávky čteme přímo ze stránky (`textContent()`), takže ho nepíšeme natvrdo.
+- `suggestedFilename()` je název, pod kterým by prohlížeč soubor uložil. Zadání říká, že má mít tvar `smlouva-OBJ-RRRR-NNNNNN.pdf`.
+- Název souboru skládáme ze dvou částí přes zpětné apostrofy a `${…}`. Do textu se tak vloží obsah proměnné `cislo`.
+- Reset dat v `beforeEach` zajistí, že v seznamu je objednávka Tomáše Svobody právě jednou.
+
+</Section>
+
+<Section n={2} title="Zkus si: kurýr, nebo zvonek?">
+
+<CodeExplorer
+  id="1"
+  code={spatnePoradi}
+  task={{ prompt: 'Tyhle dva řádky mají prohozené pořadí. Na kterém řádku by se mělo začít poslouchat?', answer: 2, hint: 'Poslouchat se má začít ještě před kliknutím. Který řádek je poslech?' }}
+/>
+
+<Blocks
+  id="1"
+  task="Seřaď řádky tak, aby test správně počkal na stažení smlouvy."
+  lines={[
+    "const download = page.waitForEvent('download');",
+    "await page.getByRole('link', { name: 'Stáhnout smlouvu' }).click();",
+    "const soubor = await download;",
+    "expect(soubor.suggestedFilename()).toBe(`smlouva-${cislo}.pdf`);",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Proč na prvním řádku (waitForEvent) není await?"
+  options={[
+    { text: 'S await by test čekal na stažení, které ještě nikdo nespustil, a zasekl by se', correct: true, why: 'Přesně. Nejdřív zapneš poslech, pak klikneš a teprve potom čekáš.' },
+    { text: 'Protože waitForEvent await nepotřebuje nikdy', why: 'Potřebuje, jen později. Vidíš ho na řádku await download.' },
+    { text: 'To je chyba, await tam patří', why: 'Kdepak. Tady je chybějící await záměr.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Dílčí mise 8.4: Stažení smlouvy">
+
+Testy ukládej do složky **`tests/faze-08/smlouva`**. Akademie ověří, že testy projdou, že čekáš na stažení přes `waitForEvent('download')` a že test pozná, když se smlouva nestáhne.
+
+<OpenInVSCode path="tests/faze-08" />
+
+Napiš test podle ukázky. Když budeš chtít víc, smlouvy dokončených objednávek jsou podle zadání i v detailu klienta na záložce **Dokumenty**.
+
+<Zofre mood="varuje">
+Neověřuj jen, že se „něco“ stáhlo. Ověř i **název** souboru. Smlouva bez správného čísla objednávky je v bance k ničemu. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Stažení je **událost**. Nejdřív začni poslouchat (`page.waitForEvent('download')` bez `await`), pak klikni, pak `await`.
+- `suggestedFilename()` vrátí název staženého souboru.
+- Číslo objednávky si přečti ze stránky přes `textContent()`, ať ho nepíšeš natvrdo.
+
+</Summary>
+
+<Zofre mood="slavi">
+Balík dorazil a má správnou adresu! 📦 Příště se podíváme pod kapotu appky: na API.
+</Zofre>
+
+</Section>

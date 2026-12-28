@@ -1,0 +1,188 @@
+export const meta = { sections: 5 }
+
+export const apiTest = `
+import { test, expect } from '@playwright/test';
+
+const klientka = {
+  firstName: 'Klára',
+  lastName: 'Rychlá',
+  rc: '925301/1240',
+  email: 'klara.rychla@example.cz',
+  phone: '777 123 456',
+  street: 'Dlouhá 5',
+  city: 'Praha',
+  psc: '110 00',
+};
+
+test.beforeEach(async ({ request }) => {
+  await request.post('/api/test/reset');
+  await request.post('/api/auth/login', { data: { login: 'poradce', password: 'Barkleys123!' } });
+});
+
+test('poradce založí klientku přes API', async ({ request }) => {
+  const odpoved = await request.post('/api/clients', { data: klientka });
+  expect(odpoved.status()).toBe(201);
+  const telo = await odpoved.json();
+  expect(telo.client.lastName).toBe('Rychlá');
+
+  const detail = await request.get('/api/clients/' + telo.client.id);
+  expect(detail.status()).toBe(200);
+  const data = await detail.json();
+  expect(data.client.email).toBe('klara.rychla@example.cz');
+});
+`
+
+export const jsonUkazka = `
+{
+  "client": {
+    "id": 40,
+    "firstName": "Klára",
+    "lastName": "Rychlá",
+    "email": "klara.rychla@example.cz",
+    "city": "Praha",
+    "status": "active"
+  },
+  "message": "Klient Klára Rychlá byl založen."
+}
+`
+
+export const pripravaDat = `
+test('klientka založená přes API má detail v UI', async ({ page }) => {
+  // Příprava dat přes API: rychlá a spolehlivá
+  await page.request.post('/api/test/reset');
+  await page.request.post('/api/auth/login', { data: { login: 'poradce', password: 'Barkleys123!' } });
+  const odpoved = await page.request.post('/api/clients', { data: klientka });
+  const { client } = await odpoved.json();
+
+  // Samotný test v UI
+  await page.goto('/klienti/' + client.id);
+  await expect(page.getByRole('heading', { name: 'Klára Rychlá' })).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: číšník mezi sálem a kuchyní">
+
+<Zofre mood="vysvetluje">
+Dosud jsi appku ovládala jako uživatelka: klikáním. Ale stránky v Barkleys samy klikat neumí. Na pozadí si povídají se serverem. A do toho rozhovoru se teď vložíme. 🐾
+</Zofre>
+
+Představ si restauraci. Ty sedíš v sále (stránka), jídlo se vaří v kuchyni (server, databáze). Mezi vámi chodí číšník a nosí objednávky tam a jídlo zpátky. Tím číšníkem je <Term id="api">API</Term>.
+
+Každý „stůl“, ke kterému číšník chodí, má svou adresu, třeba `POST /api/clients` (založ klienta) nebo `GET /api/clients/40` (dej mi klienta číslo 40). Takové adrese se říká <Term id="endpoint">endpoint</Term>. Slovo před adresou říká, co chceš: `GET` = dej mi, `POST` = vytvoř.
+
+Data se posílají ve formátu <Term id="json">JSON</Term>. Je to jako vyplněný formulář: vlevo název políčka, vpravo hodnota.
+
+<CodeExplorer
+  id="1"
+  code={jsonUkazka}
+  notes={{
+    2: 'Celý klient je zabalený pod klíčem client.',
+    4: 'Políčko firstName má hodnotu Klára. Vlevo název, vpravo hodnota.',
+    10: 'Kromě dat vrací server i hlášku, stejnou jako vidíš v toastu.',
+  }}
+/>
+
+Proč testovat přes API? Je to **rychlé** (žádné vykreslování stránky) a dá se tak ověřit i to, co v UI nevidíš. Zadání v sekci REST API říká, že API musí vynucovat stejná pravidla a oprávnění jako UI.
+
+</Section>
+
+<Section n={2} title="Výklad: první API test">
+
+Pro API testy má Playwright fixture `request`. Je to jako `page`, jen bez prohlížeče: posílá rovnou dotazy číšníkovi.
+
+<Compare
+  steps={[
+    { text: 'Přihlas se jako poradce', lines: [16] },
+    { text: 'Pošli požadavek na založení klientky Klára Rychlá', lines: [20] },
+    { text: 'Očekávaný výsledek: server odpoví 201 (vytvořeno)', lines: [21] },
+    { text: 'Očekávaný výsledek: v odpovědi je příjmení Rychlá', lines: [22, 23] },
+    { text: 'Načti detail klientky podle jejího čísla', lines: [25] },
+    { text: 'Očekávaný výsledek: 200 a správný e-mail', lines: [26, 27, 28] },
+  ]}
+  code={apiTest}
+/>
+
+Co je tu nového:
+
+- `request.post(adresa, { data })` pošle data. `request.get(adresa)` si data vyžádá.
+- `odpoved.status()` je <Term id="http-status">stavový kód</Term>: 200 = OK, 201 = vytvořeno, 400 = chybná data, 401 = nepřihlášená, 403 = zakázáno, 404 = nenalezeno.
+- `await odpoved.json()` rozbalí JSON, takže se dostaneš k políčkům: `telo.client.lastName`.
+- Přihlášení přes `/api/auth/login` platí pro další dotazy ve stejném testu, i v `beforeEach`.
+
+</Section>
+
+<Section n={3} title="Zkus si: přečti API test">
+
+<CodeExplorer
+  id="2"
+  code={apiTest}
+  task={{ prompt: 'Na kterém řádku test ověřuje, že detail klientky vrátil správný e-mail?', answer: 28, hint: 'Hledej expect, který kontroluje políčko email.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Pošleš POST /api/clients s neplatným rodným číslem. Jaký stavový kód čekáš?"
+  options={[
+    { text: '400 (chybná data)', correct: true, why: 'Ano. Server data odmítne, stejně jako formulář v UI ukáže chybu.' },
+    { text: '201 (vytvořeno)', why: 'To by znamenalo, že server klienta s neplatným RČ založil. To nechceme.' },
+    { text: '500 (chyba serveru)', why: 'Pětistovka znamená, že server spadl. Chybná data má poznat a slušně odmítnout.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Co z toho je výhoda API testu oproti testu v UI? Vyber všechny správné."
+  options={[
+    { text: 'Je mnohem rychlejší', correct: true, why: 'Ano, nevykresluje se žádná stránka.' },
+    { text: 'Ověří i data a pravidla, která v UI nevidíš', correct: true, why: 'Ano, vidíš přesně, co server vrací.' },
+    { text: 'Ověří, že tlačítka vypadají správně', why: 'To ne. API nemá tlačítka. Vzhled ověřuje UI test.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Výklad: příprava dat přes API">
+
+API nemusí být jen předmětem testu. Je to i skvělý **pomocník**. Když testuješ detail klienta, nemusíš ho pokaždé zakládat proklikáním formuláře. Založíš ho přes API za zlomek vteřiny a v UI testuješ jen to, o co ti jde.
+
+Trik: `page.request` sdílí cookies se stránkou. Když se přihlásíš přes `page.request`, je přihlášená i `page`.
+
+<CodeExplorer
+  id="3"
+  code={pripravaDat}
+  notes={{
+    3: 'Čistá data na začátku. Rodné číslo pak můžeme použít znovu.',
+    4: 'Přihlášení přes API. Platí i pro page, protože sdílí cookies.',
+    6: 'Z odpovědi si vytáhneme jen klienta. Potřebujeme jeho id.',
+    9: 'Rovnou otevřeme detail. Žádné klikání formulářem.',
+  }}
+/>
+
+<Zofre mood="premysli">
+Z testovací pyramidy si pamatuješ, že rychlých testů má být hodně a pomalých málo. API testy jsou přesně ta rychlá vrstva. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={5} title="Dílčí mise 8.5 a shrnutí">
+
+Testy ukládej do složky **`tests/faze-08/api`**. Akademie ověří, že testy projdou, že používáš fixture `request` (nebo `page.request`) a že API test hlídá **údaje klienta**, které server vrací.
+
+<OpenInVSCode path="tests/faze-08" />
+
+Tipy na testy:
+
+1. Založ klientku přes API a ověř stavový kód i vrácená data.
+2. Načti detail přes `GET /api/clients/` a číslo a ověř, že údaje sedí s tím, co jsi poslala.
+3. Připrav klientku přes API a ověř ji v UI.
+
+<Summary>
+
+- **API** je číšník mezi stránkou a serverem. **Endpoint** je adresa, **JSON** je formát dat.
+- Fixture `request`: `request.post(adresa, { data })`, `request.get(adresa)`.
+- Ověřuj `status()` i obsah `await odpoved.json()`.
+- Přes `page.request` připravíš data rychle a stránka je pak přihlášená.
+
+</Summary>
+
+</Section>

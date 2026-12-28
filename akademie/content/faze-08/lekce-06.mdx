@@ -1,0 +1,170 @@
+export const meta = { sections: 5 }
+
+export const vizualTest = `
+import { test, expect } from '@playwright/test';
+
+test('přehled vypadá jako vždycky', { tag: '@vizual' }, async ({ page }) => {
+  await page.request.post('/api/test/reset');
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByRole('heading', { name: 'Přehled' })).toBeVisible();
+
+  await expect(page).toHaveScreenshot('prehled.png', {
+    mask: [
+      page.getByText(/Dnes je/),
+      page.getByTestId('dashboard-tile-completed-month'),
+    ],
+  });
+});
+`
+
+export const chyba = `
+Error: expect(page).toHaveScreenshot(expected) failed
+
+  1520 pixels (ratio 0.01 of all image pixels) are different.
+
+  Expected: tests/faze-08/vizual/prehled.spec.ts-snapshots/prehled-chromium-darwin.png
+  Received: test-results/faze-08-vizual-prehled-přehled-vypadá-jako-vždycky-chromium/prehled-actual.png
+      Diff: test-results/faze-08-vizual-prehled-přehled-vypadá-jako-vždycky-chromium/prehled-diff.png
+`
+
+<Section n={1} title="Výklad: najdi rozdíly">
+
+<Zofre mood="vita">
+Hrála jsi někdy „Najdi 10 rozdílů“? Dva skoro stejné obrázky a ty hledáš, kde se liší. Playwright to umí taky, jen rychleji a bez mžourání. Mně už to s brýlemi stejně moc nejde. 🤓
+</Zofre>
+
+Zatím jsi ověřovala texty, stavy a hlášky. Jenže uživatel vidí i **vzhled**: barvy, zarovnání, rozložení. Posunutí o pár pixelů si ručně snadno nevšimneš, zvlášť po stém proklikání stejné stránky.
+
+<Shot src="barkleys-prehled" alt="Přehled Barkleys s dlaždicemi a tlačítky" caption="Přehled. Tohle bude náš referenční obrázek." />
+
+<Term id="vizualni-test">Vizuální test</Term> udělá screenshot stránky a porovná ho s <Term id="baseline">referenčním screenshotem</Term> (baseline), který sis uložila dřív, když všechno vypadalo správně. Když se liší víc, než je povoleno, test zčervená.
+
+Napíšeš to jedním řádkem: `await expect(page).toHaveScreenshot('prehled.png')`.
+
+</Section>
+
+<Section n={2} title="Výklad: co se mění samo">
+
+Na přehledu je text „Dnes je …“ s dnešním datem. Zítra bude jiný a test by zčervenal, i když je všechno v pořádku. Stejně tak počet dokončených objednávek tento měsíc se mění podle data.
+
+Takové věci **zamaskuješ**: Playwright je při porovnání přebarví na jednolitý obdélník, takže je nebude porovnávat.
+
+<Compare
+  steps={[
+    { text: 'Vrať data appky do výchozího stavu', lines: [4] },
+    { text: 'Přihlas se jako poradce', lines: [5, 6, 7, 8] },
+    { text: 'Počkej, až se přehled načte', lines: [9] },
+    { text: 'Porovnej přehled s referenčním screenshotem', lines: [11] },
+    { text: 'Datum a měsíční počet při porovnání ignoruj', lines: [12, 13, 14, 15] },
+  ]}
+  code={vizualTest}
+/>
+
+Všimni si dvou věcí:
+
+- `{ tag: '@vizual' }` dá testu <Term id="tag">štítek</Term>. Podle štítku pak můžeš skupinu testů spustit, nebo naopak vynechat.
+- Reset dat na začátku zajistí, že počty na dlaždicích jsou pokaždé stejné.
+
+</Section>
+
+<Section n={3} title="Postup: první běh a baseline">
+
+Při prvním spuštění žádný referenční obrázek neexistuje, takže test spadne s hláškou „A snapshot doesn't exist… writing actual“. To je v pořádku. Referenční obrázek vytvoříš takhle:
+
+<Steps id="1">
+<Step title="Napiš test">
+
+Ve složce `tests/faze-08/vizual` vytvoř soubor, třeba `prehled.spec.ts`, a napiš do něj test podle ukázky.
+
+</Step>
+<Step title="Spusť ho s --update-snapshots">
+
+V terminálu ve VS Code spusť:
+
+`npx playwright test tests/faze-08/vizual --update-snapshots`
+
+Playwright udělá screenshot a uloží ho jako referenční.
+
+</Step>
+<Step title="Najdi složku se screenshotem">
+
+Vedle testu vznikla složka `prehled.spec.ts-snapshots`. Uvnitř je `prehled-chromium-darwin.png`. Otevři si ho a zkontroluj, že na něm je správně vypadající přehled. **Tohle je teď pravda**, se kterou se bude všechno porovnávat.
+
+</Step>
+<Step title="Spusť test znovu, normálně">
+
+Teď už bez `--update-snapshots`. Test porovná stránku s referenčním obrázkem a má projít. Složku se screenshotem commitni spolu s testem.
+
+</Step>
+</Steps>
+
+<Warning title="--update-snapshots jen když změnu chceš">
+
+Tenhle přepínač přepíše referenční obrázek tím, co je zrovna na obrazovce. Když test zčervená, **nejdřív se podívej proč**. Kdybys rovnou pustila `--update-snapshots`, prohlásila bys chybu za novou pravdu.
+
+</Warning>
+
+Když vizuální test spadne, v HTML reportu (`npx playwright show-report`) uvidíš tři obrázky: očekávaný, skutečný a rozdíl, kde jsou změněná místa zvýrazněná. V terminálu to vypadá takhle:
+
+<ErrorDecoder
+  id="1"
+  error={chyba}
+  tasks={[
+    { prompt: 'Na kterém řádku je cesta k referenčnímu screenshotu?', line: 5, explain: 'Expected je očekávaný obrázek, tedy tvoje baseline ve složce -snapshots.' },
+    { prompt: 'Na kterém řádku je obrázek se zvýrazněnými rozdíly?', line: 7, explain: 'Diff ukazuje, kde přesně se obrázky liší. Začni vždycky tady.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Zkus si: proč ne na GitHubu?">
+
+Všimla sis, že screenshot se jmenuje `…-chromium-darwin.png`? Darwin je Mac. Na jiném systému (třeba Linux) se písmo vykreslí o pixel jinak a screenshot by nesouhlasil. Proto budou vizuální testy na GitHubu (ve fázi 9) **vynechané** přes `--grep-invert @vizual`. K tomu právě slouží štítek.
+
+<Quiz
+  id="1"
+  question="Proč se vizuální testy spouští jen na tvém Macu, a ne na GitHubu?"
+  options={[
+    { text: 'Screenshoty se liší podle operačního systému, takže by na Linuxu nesouhlasily', correct: true, why: 'Přesně. Baseline z Macu platí jen pro Mac.' },
+    { text: 'GitHub neumí dělat screenshoty', why: 'Umí. Jen by vypadaly o kousek jinak než ty z Macu.' },
+    { text: 'Vizuální testy jsou moc pomalé', why: 'Nejsou o moc pomalejší než jiné UI testy. Jde o rozdíly mezi systémy.' },
+  ]}
+/>
+
+<Sort
+  id="1"
+  categories={['Zamaskovat', 'Nechat porovnávat']}
+  items={[
+    { text: 'Text „Dnes je …“ s dnešním datem', category: 'Zamaskovat' },
+    { text: 'Barvy tlačítek', category: 'Nechat porovnávat' },
+    { text: 'Rozložení stránky', category: 'Nechat porovnávat' },
+    { text: 'Počet, který se mění podle data', category: 'Zamaskovat' },
+    { text: 'Logo a menu', category: 'Nechat porovnávat' },
+  ]}
+/>
+
+</Section>
+
+<Section n={5} title="Dílčí mise 8.6 a shrnutí">
+
+Testy ukládej do složky **`tests/faze-08/vizual`**. Akademie ověří, že testy projdou, že používáš `toHaveScreenshot` a že máš uložený referenční screenshot (složka `-snapshots`).
+
+<OpenInVSCode path="tests/faze-08" />
+
+<Zofre mood="premysli">
+Až vývojáři nasadí novou verzi Barkleys, tvůj vizuální test ohlídá, jestli se vzhled nezměnil. Pak už jen posoudíš, jestli je změna záměr, nebo chyba. 🐾
+</Zofre>
+
+<Summary>
+
+- `await expect(page).toHaveScreenshot('prehled.png')` porovná stránku s referenčním screenshotem.
+- Poprvé spusť `npx playwright test --update-snapshots`. Baseline se uloží do složky `*-snapshots`.
+- Co se mění samo (datum, počty), zamaskuj přes `mask: [ … ]`.
+- Štítek `{ tag: '@vizual' }` umožní vizuální testy vynechat tam, kde běží jiný systém.
+
+</Summary>
+
+</Section>

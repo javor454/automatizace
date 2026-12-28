@@ -1,0 +1,212 @@
+export const meta = { sections: 4 }
+
+export const chyba1 = `
+  1) [chromium] › tests/faze-05/objednavka.spec.ts:3:5 › poradce uloží koncept spořicího účtu
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('status')
+    Expected: "Koncept byl uložen."
+    Received: "Koncept OBJ-2026-000031 byl uložen."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" with timeout 5000ms
+      - waiting for getByRole('status')
+        9 × locator resolved to <div class="toasts" role="status" aria-live="polite">…</div>
+          - unexpected value "Koncept OBJ-2026-000031 byl uložen."
+
+
+      13 |   await page.getByRole('button', { name: 'Uložit jako koncept' }).click();
+    > 14 |   await expect(page.getByRole('status')).toHaveText('Koncept byl uložen.');
+         |                                          ^
+      15 | });
+
+        at /Users/ty/automatizace/tests/faze-05/objednavka.spec.ts:14:42
+`
+
+export const testKonceptu = `
+import { test, expect } from '@playwright/test';
+
+test('poradce uloží koncept spořicího účtu', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+  await page.goto('/objednavky/nova?klient=1');
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Spořicí účet').check();
+  await page.getByLabel('Počáteční vklad (Kč)').fill('50000');
+  await page.getByRole('button', { name: 'Uložit jako koncept' }).click();
+  await expect(page.getByRole('status')).toHaveText('Koncept byl uložen.');
+});
+`
+
+export const chyba2 = `
+  2) [chromium] › tests/faze-05/klient.spec.ts:12:5 › poradce založí klienta Karla Svobodu
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Ulozit' })
+
+
+      21 |   await page.getByLabel('PSČ').fill('110 00');
+    > 22 |   await page.getByRole('button', { name: 'Ulozit' }).click();
+         |                                                      ^
+      23 |   await expect(page.getByRole('status')).toContainText('byl založen');
+
+        at /Users/ty/automatizace/tests/faze-05/klient.spec.ts:22:54
+`
+
+export const chyba3 = `
+  3) [chromium] › tests/faze-04/menu.spec.ts:10:5 › poradce otevře klienty z menu
+
+    Error: locator.click: Error: strict mode violation: getByRole('link', { name: 'Klienti' }) resolved to 2 elements:
+        1) <a href="/klienti">Klienti</a> aka getByRole('link', { name: 'Klienti', exact: true })
+        2) <a href="/klienti" class="tile" data-testid="dashboard-tile-my-clients">…</a> aka getByTestId('dashboard-tile-my-clients')
+
+    Call log:
+      - waiting for getByRole('link', { name: 'Klienti' })
+
+
+      15 |   await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+    > 16 |   await page.getByRole('link', { name: 'Klienti' }).click();
+         |                                                     ^
+      17 |   await expect(page).toHaveURL('/klienti');
+
+        at /Users/ty/automatizace/tests/faze-04/menu.spec.ts:16:53
+`
+
+<Section n={1} title="Výklad: hláška je výpověď svědka">
+
+<Zofre mood="vita">
+Haf, vítej v Detektivní kanceláři! Červený test není prohra. Je to **nový případ**. A každý případ začíná výslechem svědka. Naším svědkem je chybová hláška.
+</Zofre>
+
+Když test spadne, Playwright napíše <Term id="chybova-hlaska">chybovou hlášku</Term>. Vypadá děsivě, je dlouhá a anglicky. Ale má pořád stejnou stavbu. Jako policejní protokol: vždycky v něm najdeš stejné kolonky.
+
+Při čtení hlášky si polož **tři otázky**:
+
+1. **Co test čekal?** Řádek `Expected`. Tohle je očekávaný výsledek z tvého test casu.
+2. **Co dostal?** Řádek `Received`. Tohle opravdu bylo na stránce.
+3. **Kde to spadlo?** Řádek se šipkou `>` a řádek `at …spec.ts:14:42`. To znamená soubor, řádek 14, znak 42.
+
+Pod tím bývá <Term id="call-log">Call log</Term>: deník, co Playwright během čekání zkoušel. Hodí se, když z prvních tří odpovědí ještě nevíš, co se stalo.
+
+<Tip title="Kde hlášku najdeš">
+
+- V terminálu po `npx playwright test`.
+- Ve VS Code: v panelu Testing klikni na červený test. Hláška se ukáže i přímo v kódu u řádku, kde test spadl.
+- V HTML reportu (o něm víc v příští lekci).
+
+</Tip>
+
+</Section>
+
+<Section n={2} title="Zkus si: první výslech">
+
+Test ukládá koncept spořicího účtu a spadl. Rozlušti hlášku krok po kroku.
+
+<ErrorDecoder
+  id="1"
+  error={chyba1}
+  tasks={[
+    { prompt: 'Co test čekal? Klikni na řádek s očekávanou hodnotou.', line: 6, explain: 'Expected je to, co jsi do testu napsala jako očekávaný výsledek: „Koncept byl uložen.“' },
+    { prompt: 'Co na stránce opravdu bylo?', line: 7, explain: 'Received je skutečnost. Hláška na stránce obsahuje navíc číslo objednávky.' },
+    { prompt: 'Jak dlouho Playwright zkoušel, než to vzdal?', line: 8, explain: 'Pět sekund. Celou dobu se díval znovu a znovu, jestli se text nezmění. Nezměnil se.' },
+    { prompt: 'Na kterém řádku testu to spadlo? Najdi řádek s cestou k souboru.', line: 22, explain: 'objednavka.spec.ts:14:42 = soubor objednavka.spec.ts, řádek 14, znak 42. Ve VS Code na cestu jde kliknout se stisknutou klávesou Cmd a skočíš přímo tam.' },
+  ]}
+/>
+
+Teď se podívej na samotný test. Najeď myší na kroky vlevo.
+
+<Compare
+  title="Hláška vs. kód"
+  steps={[
+    { text: 'Locator: getByRole("status") je toast s hláškou', lines: [14] },
+    { text: 'Expected: „Koncept byl uložen.“ napsala autorka testu', lines: [14] },
+    { text: 'Received: aplikace ukázala hlášku i s číslem objednávky', lines: [13] },
+    { text: 'Ostatní kroky proběhly v pořádku, jinak by hláška ukazovala na ně', lines: [4, 5, 6, 7, 8, 9, 10, 11, 12] },
+  ]}
+  code={testKonceptu}
+/>
+
+Každá detektivka končí otázkou **kdo to udělal?** U testu je to vždycky jedno ze dvou:
+
+- **Spletl se test.** Čekal špatnou věc, má špatný lokátor nebo špatná data. Opravíš test.
+- **Spletla se aplikace.** Chová se jinak, než říká zadání. To je bug a píšeš hlášení.
+
+Tady aplikace dělá, co má. Číslo objednávky v hlášce je v pořádku. Autorka testu jen čekala kratší text. `toHaveText` porovnává **celý** text, proto by tu stačilo `toContainText('byl uložen.')`.
+
+<Quiz
+  id="1"
+  question="Test čeká „Koncept byl uložen.“ a stránka ukáže „Koncept OBJ-2026-000031 byl uložen.“ Co uděláš?"
+  options={[
+    { text: 'Ověřím v zadání, jak má hláška vypadat, a podle toho opravím test nebo napíšu bug', correct: true, why: 'Přesně tak. Zadání rozhoduje, kdo se spletl. Tady se spletl test.' },
+    { text: 'Ověření smažu, ať test projde', why: 'To by bylo jako zahodit důkaz. Test bez ověření nic nehlídá.' },
+    { text: 'Hned napíšu bug, test má vždycky pravdu', why: 'Test píše člověk a člověk se plete. Nejdřív porovnej se zadáním.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Výklad a cvičení: dva další podezřelí">
+
+Kromě „čekal jsem něco jiného“ uvidíš nejčastěji dva typy hlášek.
+
+**1. Došel čas.** <Term id="timeout-testu">Timeout testu</Term> je časový limit pro celý test, u nás 30 sekund. Když Playwright čeká na prvek, který se nikdy neobjeví, limit vyprší. Je to jako čekat na nádraží na vlak, který v jízdním řádu vůbec není.
+
+<ErrorDecoder
+  id="2"
+  error={chyba2}
+  tasks={[
+    { prompt: 'Kolik času měl celý test?', line: 3, explain: '30 000 ms = 30 sekund. Pak to Playwright vzdal.' },
+    { prompt: 'Na co Playwright celou dobu čekal?', line: 7, explain: 'Na tlačítko se jménem „Ulozit“. Takové na stránce není, a tak čekal až do konce limitu. Jak se tlačítko jmenuje doopravdy, zjistíš přes Pick locator.' },
+    { prompt: 'Na kterém řádku kódu se test zasekl?', line: 11, explain: 'Šipka > ukazuje přímo na řádek v kódu. Zaseknutí bývá skoro vždycky u lokátoru, který nic nenajde.' },
+  ]}
+/>
+
+**2. Moc podezřelých.** Playwright má <Term id="strict-mode">strict mode</Term>: když lokátor najde víc prvků a ty chceš kliknout, Playwright odmítne hádat. Jako když v parku zavoláš „Rexi!“ a přiběhnou tři psi. Kterého si odvedeš?
+
+<ErrorDecoder
+  id="3"
+  error={chyba3}
+  tasks={[
+    { prompt: 'Kolik prvků lokátor našel?', line: 3, explain: 'resolved to 2 elements = našel dva prvky. Na kliknutí potřebuje přesně jeden.' },
+    { prompt: 'Který z nalezených prvků do menu nepatří?', line: 5, explain: 'Dlaždice „Moji klienti“ na přehledu. Její jméno obsahuje slovo „klienti“, a tak se lokátor chytil i jí.' },
+    { prompt: 'Playwright ti radí lepší lokátor pro odkaz v menu. Kde?', line: 4, explain: 'Za slovem aka je návrh: getByRole s exact: true. Ten najde jen odkaz, jehož jméno je přesně „Klienti“.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Která hláška patří ke které situaci? Vyber všechna pravdivá tvrzení."
+  options={[
+    { text: '„Test timeout … waiting for …“ obvykle znamená, že lokátor nic nenašel', correct: true, why: 'Ano. Playwright čekal na prvek, který se neobjevil.' },
+    { text: '„strict mode violation … resolved to 3 elements“ znamená, že lokátor je moc obecný', correct: true, why: 'Ano. Zpřesni ho, třeba přes exact, filter nebo jinou roli.' },
+    { text: 'Rozdílné Expected a Received znamená vždycky bug v aplikaci', why: 'Ne vždycky. Nejdřív porovnej se zadáním. Často se spletl test.' },
+    { text: 'Řádek „at …spec.ts:22:54“ říká, kde v testu to spadlo', correct: true, why: 'Ano: soubor, řádek 22, znak 54.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Chybová hláška má vždycky stejné kolonky. Ptej se: **co čekal** (`Expected`), **co dostal** (`Received`), **kde** (`>` a `at …:řádek:znak`).
+- **Timeout** při čekání na lokátor = lokátor nic nenašel.
+- **Strict mode violation** = lokátor našel víc prvků. Zpřesni ho.
+- Červený test neznamená automaticky bug. Rozhoduje zadání: spletl se test, nebo aplikace?
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně, detektivko! Výslech svědka zvládáš. Příště se podíváme na záznam z místa činu: trace, screenshoty a video. 🐾
+</Zofre>
+
+</Section>

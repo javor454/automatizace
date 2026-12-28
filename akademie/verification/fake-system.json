@@ -1,0 +1,12 @@
+{
+  "vscode-cli": { "ok": true, "detail": "1.100.0 (simulace)" },
+  "claude-code-extension": { "ok": true },
+  "github-user-exists": { "ok": true, "detail": "https://github.com/studentka (simulace)" },
+  "origin-is-fork": { "ok": true, "detail": "https://github.com/studentka/automatizace (simulace)" },
+  "pushed-commit": { "ok": true, "detail": "1 tvůj commit na GitHubu (simulace)" },
+  "workflow-file": { "ok": true },
+  "actions-green": { "ok": true },
+  "pages-report-online": { "ok": true },
+  "readme-portfolio": { "ok": true },
+  "switch-fork": { "ok": true, "detail": "https://github.com/studentka/automatizace.git (simulace)" }
+}

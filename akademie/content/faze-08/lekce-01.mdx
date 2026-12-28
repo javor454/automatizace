@@ -1,0 +1,195 @@
+export const meta = { sections: 5 }
+
+export const odepreno = `
+import { test, expect } from '@playwright/test';
+
+test('poradce nesmí na schvalování', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await page.goto('/schvalovani');
+  await expect(page.getByRole('heading', { name: 'Přístup odepřen' })).toBeVisible();
+});
+`
+
+export const roleTest = `
+import { test, expect, type Browser } from '@playwright/test';
+
+// Přihlásí uživatele a jeho přihlášení uloží do souboru
+async function ulozPrihlaseni(browser: Browser, login: string) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill(login);
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByRole('button', { name: 'Odhlásit se' })).toBeVisible();
+  await context.storageState({ path: 'playwright/.auth/' + login + '.json' });
+  await context.close();
+}
+
+test.beforeAll(async ({ browser }) => {
+  await ulozPrihlaseni(browser, 'poradce');
+  await ulozPrihlaseni(browser, 'manazer');
+  await ulozPrihlaseni(browser, 'admin');
+});
+
+test('poradce nesmí na schvalování', async ({ browser }) => {
+  const context = await browser.newContext({ storageState: 'playwright/.auth/poradce.json' });
+  const page = await context.newPage();
+  await page.goto('/schvalovani');
+  await expect(page.getByRole('heading', { name: 'Přístup odepřen' })).toBeVisible();
+  await context.close();
+});
+`
+
+export const testUse = `
+test.describe('admin', () => {
+  test.use({ storageState: 'playwright/.auth/admin.json' });
+
+  test('admin nevidí v menu Klienty', async ({ page }) => {
+    await page.goto('/prehled');
+    // ...
+  });
+});
+`
+
+<Section n={1} title="Výklad: kdo co smí">
+
+<Zofre mood="vita">
+Haf, vítej na Raketové základně! 🚀 Tady už necvičíme na trenažéru, ale na skutečných scénářích z banky. Začneme tím, co testuješ v práci každý den: **kdo smí co**.
+</Zofre>
+
+V Barkleys má každý uživatel svou <Term id="role">roli</Term>: poradce, manažer, nebo admin. Podle role má různá <Term id="opravneni">oprávnění</Term>. Zadání to říká jasně:
+
+- Poradce vidí jen klienty a objednávky **své pobočky**.
+- Manažer navíc schvaluje objednávky (stránka **Ke schválení**).
+- Admin spravuje uživatele a klienty **nevidí vůbec**.
+- Když někdo zadá adresu, kam nesmí, zobrazí se **„Přístup odepřen“**.
+
+Ručně bys to testovala tak, že se přihlásíš jako poradkyně a zkusíš do adresního řádku napsat `/schvalovani`. Přesně tohle umí i test:
+
+<Compare
+  steps={[
+    { text: 'Přihlas se jako poradce', lines: [4, 5, 6, 7] },
+    { text: 'Do adresního řádku napiš /schvalovani', lines: [8] },
+    { text: 'Očekávaný výsledek: nadpis „Přístup odepřen“', lines: [9] },
+  ]}
+  code={odepreno}
+/>
+
+Funguje to. Jenže testů na oprávnění bude hodně a v každém se znovu přihlašuješ. To jsou čtyři řádky a pár vteřin navíc pokaždé. Za chvíli to zrychlíme.
+
+</Section>
+
+<Section n={2} title="Výklad: permanentka místo pokladny">
+
+Představ si festival. První den vystojíš frontu u pokladny a dostaneš náramek. Další dny už jen ukážeš náramek a jdeš rovnou dovnitř.
+
+V Playwrightu je tím náramkem <Term id="storage-state">storageState</Term>. Jednou se přihlásíš, Playwright si uloží „náramek“ (cookies, kterými appka pozná, že jsi přihlášená) do souboru a další testy ho jen ukážou.
+
+Ještě jeden nový pojem: <Term id="kontext-prohlizece">kontext prohlížeče</Term>. Je to jako anonymní okno. Má vlastní cookies a nic nesdílí s ostatními okny. Fixture `page`, kterou znáš, žije v jednom takovém kontextu. Pro každou roli si teď uděláme vlastní kontext.
+
+<CodeExplorer
+  id="1"
+  code={roleTest}
+  notes={{
+    1: 'type Browser jen říká, že parametr funkce bude prohlížeč. Pomáhá to VS Code s napovídáním.',
+    4: 'Vlastní funkce (recept), kterou zavoláme pro každou roli zvlášť.',
+    5: 'Nový kontext = nové anonymní okno, zatím nepřihlášené.',
+    11: 'Než uložíme náramek, ověříme, že přihlášení opravdu proběhlo.',
+    12: 'Tady se ukládá „náramek“ do souboru, např. playwright/.auth/poradce.json.',
+    16: 'beforeAll proběhne jednou před všemi testy v souboru. Na rozdíl od beforeEach, které běží před každým testem.',
+    23: 'Nový kontext, který rovnou dostane náramek poradce. Je tedy přihlášený.',
+    25: 'Žádné přihlašování. Rovnou jdeme na stránku, kam poradce nesmí.',
+    27: 'Okno po sobě zavřeme, ať nezůstává viset.',
+  }}
+/>
+
+<Warning title="Náramek nepatří na GitHub">
+
+Soubory v `playwright/.auth` obsahují přihlášení. Proto jsou v repu v `.gitignore` a Git je nikam nenahraje. Kdyby ti VS Code nabízel commit těchto souborů, odmítni.
+
+</Warning>
+
+<Tip title="Reset dat odhlásí všechny">
+
+Když nějaký test zavolá reset dat (`/api/test/reset`), všechna přihlášení přestanou platit, i ta uložená v náramcích. Proto si náramky vyrábíme v `beforeAll` znovu při každém spuštění souboru a v souboru s rolemi reset po `beforeAll` nevoláme.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: najdi náramek">
+
+<CodeExplorer
+  id="2"
+  code={roleTest}
+  task={{ prompt: 'Na kterém řádku test použije uložené přihlášení poradce?', answer: 23, hint: 'Hledej řádek, kde se vytváří nový kontext a předává se mu storageState.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Proč se pro každou roli vytváří nový kontext?"
+  options={[
+    { text: 'Každý kontext má vlastní cookies, takže se role navzájem nepletou', correct: true, why: 'Přesně. Poradkyně a admin jsou jako dvě oddělená anonymní okna.' },
+    { text: 'Protože page se smí v souboru použít jen jednou', why: 'Kdepak, page můžeš používat v každém testu. Jde o oddělení přihlášení.' },
+    { text: 'Aby test běžel v jiném prohlížeči', why: 'Ne, prohlížeč je pořád stejný Chromium. Liší se jen „okno“ a jeho cookies.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Test „admin nevidí Klienty v menu“ ověří jen toBeHidden() na odkaz Klienti. V čem je háček?"
+  options={[
+    { text: 'Projde, i když se stránka ještě nenačetla, protože prázdná stránka taky „nic nevidí“', correct: true, why: 'Ano! U negativního ověření nejdřív potvrď, že stránka je načtená (např. je vidět odkaz Uživatelé), a teprve pak, že Klienti chybí.' },
+    { text: 'toBeHidden() v Playwrightu neexistuje', why: 'Existuje. Problém je jinde: co když se menu ještě nevykreslilo?' },
+    { text: 'Háček v tom není, je to dokonalý test', why: 'Skoro. Ale prázdná nenačtená stránka by taky prošla.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Dílčí mise 8.1: Role a oprávnění">
+
+Testy ukládej do složky **`tests/faze-08/role`**. Akademie zkontroluje, že testy projdou, že používáš `storageState` a že testy opravdu hlídají oprávnění.
+
+<OpenInVSCode path="tests/faze-08" />
+
+Napiš aspoň tyhle tři testy:
+
+1. **Poradce nesmí na `/schvalovani`.** Ten máš hotový výš.
+2. **Admin nevidí klienty.** V menu nesmí být odkaz `Klienti` (pamatuj na `exact: true`) a na adrese `/klienti` musí být „Přístup odepřen“.
+3. **Poradce nevidí klienta jiné pobočky.** Klienti pobočky Brno začínají v Barkleys od čísla 28 (třeba Karel Kovář na `/klienti/28`). Poradkyně Petra je z Prahy.
+
+<Tip title="Když máš víc testů za stejnou roli">
+
+Místo `browser.newContext` v každém testu můžeš dát testy jedné role do `describe` a náramek nastavit jednou přes `test.use`. Pak používáš obyčejnou fixture `page`, která je už přihlášená:
+
+<CodeExplorer id="3" code={testUse} notes={{ 2: 'Všechny testy v tomhle describe dostanou náramek admina.' }} />
+
+</Tip>
+
+<Zofre mood="varuje">
+U oprávnění se vyplatí testovat i to, co se **nemá** stát. Banka nechce, aby poradkyně z Prahy koukala do brněnských klientů. Mysli jako zvědavý uživatel, co zkouší adresy ručně. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- Role a oprávnění testuješ stejně jako ručně: přihlásíš se a zkusíš, kam smíš a kam ne.
+- `storageState` je náramek: přihlásíš se jednou v `test.beforeAll`, uložíš ho do souboru a další testy ho použijí.
+- Každá role má svůj **kontext** přes `browser.newContext({ storageState: … })`.
+- U negativních ověření (něco není vidět) nejdřív ověř, že je stránka načtená.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně! Teď máš klíče od všech dveří v bance a víš, které mají zůstat zamčené. Příště se podíváme na podpisový tablet. 🐾
+</Zofre>
+
+</Section>

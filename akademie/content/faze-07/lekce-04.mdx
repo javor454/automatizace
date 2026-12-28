@@ -1,0 +1,237 @@
+export const meta = { sections: 5 }
+
+export const loginPage = `
+import { expect, type Page } from '@playwright/test';
+
+export class LoginPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  async prihlasit(login: string, krestniJmeno: string) {
+    await this.page.goto('/prihlaseni');
+    await this.page.getByLabel('Uživatelské jméno').fill(login);
+    await this.page.getByLabel('Heslo').fill('Barkleys123!');
+    await this.page.getByRole('button', { name: 'Přihlásit se' }).click();
+    await expect(this.page.getByText('Dobrý den, ' + krestniJmeno)).toBeVisible();
+  }
+}
+`
+
+export const clientsPage = `
+import { type Page } from '@playwright/test';
+
+export class ClientsPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  radky() {
+    return this.page.getByTestId('client-row');
+  }
+
+  async vyhledat(text: string) {
+    await this.page.goto('/klienti');
+    await this.page.getByLabel('Hledat klienta').fill(text);
+    await this.page.getByRole('button', { name: 'Hledat' }).click();
+  }
+}
+`
+
+export const testSPo = `
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { ClientsPage } from '../pages/ClientsPage';
+
+test.describe('Klienti', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.request.post('/api/test/reset');
+    await new LoginPage(page).prihlasit('poradce', 'Petra');
+  });
+
+  test('hledání najde Dvořákovou', async ({ page }) => {
+    const klienti = new ClientsPage(page);
+    await klienti.vyhledat('Dvořáková');
+    await expect(klienti.radky()).toHaveCount(1);
+  });
+});
+`
+
+export const orderPage = `
+import { type Page } from '@playwright/test';
+
+export class OrderPage {
+  readonly page: Page;
+
+  constructor(page: Page) {
+    this.page = page;
+  }
+
+  async zacitProKlienta(id: number) {
+    await this.page.goto('/objednavky/nova?klient=' + id);
+    await this.page.getByRole('button', { name: 'Pokračovat' }).click();
+  }
+
+  // Doplň sama: zvolitSporici(vklad), urok() a ulozitKoncept().
+}
+`
+
+<Section n={1} title="Výklad: ovladač ke stránce">
+
+<Zofre mood="vysvetluje">
+Když hraješ na konzoli, nepřemýšlíš, jaké dráty vedou od tlačítka ke hře. Zmáčkneš „skok“ a postavička skočí. Přesně takový ovladač si teď postavíme ke stránkám Barkleys.
+</Zofre>
+
+<Term id="page-object">Page Object</Term> je ovladač k jedné stránce. Má tlačítka jako „přihlas se“ nebo „vyhledej klienta“. Test je jen mačká a nemusí vědět, kde na stránce je které pole.
+
+Proč? Představ si, že vývojáři přejmenují pole „Hledat klienta“. Bez Page Objectu opravuješ lokátor ve dvaceti testech. S ním **na jednom místě**.
+
+Ovladač se v kódu píše jako <Term id="trida">třída</Term>. Třída je plánek. Podle plánku pak test vyrobí ovladač příkazem `new LoginPage(page)`. Klikni na řádky:
+
+<CodeExplorer
+  code={loginPage}
+  notes={{
+    1: 'Page je typ: říká, že ovladač pracuje se stránkou z Playwrightu.',
+    3: 'export class = plánek ovladače, který smí použít i jiné soubory. Jméno třídy se píše s velkým písmenem.',
+    4: 'Ovladač si pamatuje, ke které stránce patří.',
+    6: 'Konstruktor proběhne ve chvíli, kdy test napíše new LoginPage(page).',
+    7: 'this znamená „tenhle ovladač“. Uloží si stránku, kterou dostal.',
+    10: 'Metoda = tlačítko ovladače. Test zavolá prihlasit(\'poradce\', \'Petra\') a o zbytek se postará ovladač.',
+    15: 'Pojistka, že přihlášení opravdu proběhlo, než test pokračuje.',
+  }}
+/>
+
+Nové pojmy na jednom místě:
+
+- <Term id="konstruktor">Konstruktor</Term>: co se stane při výrobě ovladače. Jako když si nový pejsek očichá svůj pelíšek.
+- <Term id="metoda">Metoda</Term>: funkce, která patří k ovladači. Volá se přes tečku: `login.prihlasit(…)`.
+
+</Section>
+
+<Section n={2} title="Výklad: test, který se čte jako test case">
+
+Ovladače bydlí ve vlastní složce, testy je jen načtou:
+
+- `tests/pages/LoginPage.ts`
+- `tests/pages/ClientsPage.ts`
+- `tests/pages/OrderPage.ts`
+- `tests/faze-07/klienti.spec.ts`: test, který ovladače importuje
+
+Soubory v `tests/pages` nekončí na `.spec.ts`, takže je Playwright nespouští jako testy. Jsou to jen pomocníci.
+
+Ovladač pro seznam klientů:
+
+<CodeExplorer
+  code={clientsPage}
+  notes={{
+    10: 'Metoda, která nic nedělá, jen vrací lokátor řádků. Test na něm pak ověří počet.',
+    14: 'Metoda s parametrem: text, který se má hledat.',
+  }}
+/>
+
+A takhle vypadá test, který ovladače používá. Najeď na kroky vlevo:
+
+<Compare
+  steps={[
+    { text: 'Předpoklad: data Barkleys jsou ve výchozím stavu', lines: [7] },
+    { text: 'Předpoklad: poradkyně Petra je přihlášená', lines: [8] },
+    { text: 'Vyhledej klientku Dvořáková', lines: [12, 13] },
+    { text: 'Očekávaný výsledek: v seznamu je právě jeden řádek', lines: [14] },
+  ]}
+  code={testSPo}
+/>
+
+Vidíš to? Přihlášení je **jeden řádek**. Test se čte skoro jako tvůj test case.
+
+Ovladač pro objednávku začni takhle a dopiš ho sama. Kroky znáš z lekce 7.3:
+
+<CodeExplorer
+  code={orderPage}
+  notes={{
+    10: 'Parametr id je číslo klienta. Spojí se s adresou: /objednavky/nova?klient=1.',
+    15: 'Tvoje práce: vyber Spořicí účet a zadej vklad, vrať lokátor úroku a klikni na Uložit jako koncept.',
+  }}
+/>
+
+</Section>
+
+<Section n={3} title="Zkus si: ovladač v akci">
+
+<Blocks
+  id="1"
+  task="Poskládej test, který použije ovladač ClientsPage."
+  lines={[
+    "import { ClientsPage } from '../pages/ClientsPage';",
+    "test('hledání najde Dvořákovou', async ({ page }) => {",
+    "  const klienti = new ClientsPage(page);",
+    "  await klienti.vyhledat('Dvořáková');",
+    "  await expect(klienti.radky()).toHaveCount(1);",
+    "});",
+  ]}
+/>
+
+Co patří do ovladače a co do testu? Ovladač umí **ovládat** stránku. Co se má **ověřit** a s jakými daty, rozhoduje test.
+
+<Sort
+  id="1"
+  categories={['Page Object', 'Test']}
+  items={[
+    { text: 'Lokátor pole Hledat klienta', category: 'Page Object' },
+    { text: 'Kroky vyhledání: otevřít seznam, vyplnit, kliknout', category: 'Page Object' },
+    { text: 'Kliknutí na Uložit jako koncept', category: 'Page Object' },
+    { text: 'Očekávaný počet řádků: 1', category: 'Test' },
+    { text: 'Očekávaný úrok: 4 000 Kč', category: 'Test' },
+    { text: 'Který klient se má hledat v tomhle konkrétním testu', category: 'Test' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Vývojáři přejmenují tlačítko „Hledat“ na „Vyhledat“. Máš 15 testů, které hledají klienty přes ClientsPage. Kolik míst opravíš?"
+  options={[
+    { text: 'Jedno: lokátor v metodě vyhledat v ClientsPage', correct: true, why: 'Přesně. To je hlavní kouzlo Page Objectu.' },
+    { text: '15, v každém testu jedno', why: 'To by platilo bez Page Objectu. Testy lokátor neznají, mají ho jen v ovladači.' },
+    { text: 'Žádné, Playwright si to domyslí', why: 'Bohužel ne. Lokátor hledá tlačítko „Hledat“, takže ho musíš opravit. Ale jen jednou.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Mise: Architektka">
+
+<Zofre mood="varuje">
+Teď tě čeká mise **Architektka**! Postav ovladače pro hlavní stránky Barkleys a napiš sadu testů, které je používají. Pořádný archiv má každou věc na svém místě.
+</Zofre>
+
+1. Ve VS Code klikni pravým tlačítkem na složku `tests`, vyber `New Folder` a pojmenuj ji `pages`. Vytvoř v ní **aspoň 3 třídy**, třeba `LoginPage`, `ClientsPage` a `OrderPage`. Každá s `export class`.
+2. Ve složce `tests/faze-07` napiš testy, které ovladače **importují**. Aspoň **6 testů** a všechny musí projít.
+3. Seskup je do `test.describe` a společné kroky (reset dat, přihlášení) dej do `test.beforeEach`.
+4. Napiš aspoň jeden **parametrizovaný** test, který běží pro 3 a víc případů. Třeba úrok z lekce 7.3.
+5. Ověřuj **výsledky**, ne jen kroky. U úroku přesnou částku. Po uložení konceptu stav objednávky: `getByTestId('order-status')` má ukázat „Koncept“.
+
+Když některý test zčervená a podle zadání se spletla aplikace, je to bug. Pusť Žofrého čmuchat 🐾, ať se zapíše do Bugdexu jako chycený. Kontrola mise běží na čisté kopii Barkleys, takže ti ho nezapočítá jako chybu testu.
+
+<OpenInVSCode path="tests/faze-07" />
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **Page Object** je ovladač ke stránce: lokátory a kroky na jednom místě.
+- Píše se jako `export class` v `tests/pages`. **Konstruktor** si uloží `page`, **metody** jsou tlačítka ovladače.
+- Test vyrobí ovladač přes `new ClientsPage(page)` a volá jeho metody.
+- Ovladač stránku **ovládá**, test **ověřuje**.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf haf! Archiv v horách je srovnaný a ty jsi teď opravdová architektka testů. Až misi splníš, otevře se na mapě další destinace. 🐾
+</Zofre>
+
+</Section>

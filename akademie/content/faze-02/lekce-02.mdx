@@ -1,0 +1,111 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: režisérský pult">
+
+<Zofre mood="vysvetluje">
+Když test proběhne, trvá to pár vteřin a nic moc neuvidíš. V UI mode si každý záběr přehraješ pěkně pomalu. Jako zpomalený záznam gólu.
+</Zofre>
+
+<Term id="ui-mode">UI mode</Term> je samostatné okno Playwrightu. Spouštíš v něm testy a ke každému kroku vidíš, jak stránka v tu chvíli vypadala.
+
+<Animation name="test-run" />
+
+Co v UI mode najdeš:
+
+- **Vlevo seznam testů.** Každý spustíš tlačítkem ▶.
+- **Nahoře <Term id="casova-osa">časová osa</Term>.** Pruh malých obrázků stránky, jako filmový pás. Najeď na něj myší a uvidíš, co se dělo v kterou chvíli.
+- **Seznam kroků.** Každá akce testu: otevření stránky, vyplnění pole, kliknutí, ověření. Klikneš na krok a uprostřed se ukáže stránka přesně v tu chvíli.
+- **Dole záložky.** Třeba **Errors** s chybou, když test neprojde.
+
+Je to jako replay ve hře: vrátíš se k libovolnému okamžiku a podíváš se, co se stalo.
+
+</Section>
+
+<Section n={2} title="Návod: otevři UI mode">
+
+<Steps id="1">
+<Step title="Otevři terminál ve VS Code">
+
+V horním menu klikni na **Terminal** → **New Terminal**. Dole se otevře terminál rovnou ve složce projektu. Jistota? Napiš `pwd`. Cesta má končit na `automatizace`.
+
+</Step>
+<Step title="Spusť UI mode">
+
+Napiš příkaz `npx playwright test --ui` a stiskni Enter. Po chvíli se otevře nové okno Playwrightu.
+
+</Step>
+<Step title="Spusť svůj test">
+
+Vlevo v seznamu najdi `faze-02` → `prihlaseni.spec.ts`. Najeď na test a klikni na **▶**. Test proběhne a u kroků se objeví časy.
+
+</Step>
+<Step title="Prohlédni si kroky">
+
+Klikej postupně na kroky v seznamu. Uprostřed se mění obrázek stránky. Najdi krok s kliknutím na **Přihlásit se** a podívej se, jak stránka vypadala před ním a po něm.
+
+</Step>
+<Step title="Projeď časovou osu">
+
+Najeď myší na časovou osu nahoře a pomalu s ní pohybuj zleva doprava. Uvidíš celý test jako krátký film.
+
+</Step>
+<Step title="Zavři UI mode">
+
+Zavři okno Playwrightu. Pokud v terminálu pořád něco běží, klikni do terminálu a stiskni záchrannou brzdu **Ctrl + C**.
+
+</Step>
+</Steps>
+
+<Tip title="Hlídací režim">
+
+V UI mode je u testů ikona oka (Watch). Když ji zapneš, test se spustí sám pokaždé, když soubor uložíš. Hodí se, když v testu něco ladíš.
+
+</Tip>
+
+<Warning>
+
+Test, který zakládá klienta, před dalším spuštěním potřebuje **Resetovat data** v hlavičce Akademie. Jinak klient se stejným rodným číslem už existuje.
+
+</Warning>
+
+</Section>
+
+<Section n={3} title="Zkus si: kde co najdeš?">
+
+<Quiz
+  id="1"
+  question="Chceš vidět, jak vypadala stránka hned po kliknutí na Přihlásit se. Co uděláš?"
+  options={[
+    { text: 'V UI mode kliknu na ten krok v seznamu kroků', correct: true, why: 'Přesně. Uprostřed se ukáže stránka přesně v tu chvíli.' },
+    { text: 'Spustím test znovu a budu rychle koukat', why: 'To by šlo, ale je to rychlé jako blesk. V UI mode si krok zastavíš.' },
+    { text: 'Zeptám se Barkleys', why: 'Barkleys si nic nepamatuje. Záznam má Playwright.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Jak UI mode spustíš?"
+  options={[
+    { text: 'V terminálu příkazem npx playwright test --ui', correct: true, why: 'Ano. Příkaz z obchodu npm s přepínačem --ui.' },
+    { text: 'Dvojklikem na soubor test.spec.ts', why: 'Dvojklik soubor jen otevře v editoru.' },
+    { text: 'Zkratkou Ctrl + C', why: 'Ctrl + C je záchranná brzda, ta naopak běžící příkaz zastaví.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- UI mode spustíš v terminálu: `npx playwright test --ui`.
+- Kliknutím na krok uvidíš stránku přesně v tu chvíli, časová osa ukáže celý test jako film.
+- UI mode zavřeš oknem nebo v terminálu **Ctrl + C**.
+
+</Summary>
+
+<Zofre mood="slavi">
+Režisérský pult zvládáš! Příště se podíváme na záznam ze hry. Ten se hodí hlavně tehdy, když se něco pokazí. 🐾
+</Zofre>
+
+</Section>

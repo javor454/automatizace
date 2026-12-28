@@ -1,0 +1,17 @@
+[
+  { "id": "hook", "term": "hook", "explain": "Kroky, které Playwright provede automaticky kolem testů: beforeEach před každým testem, afterEach po každém testu.", "analogy": "Předpoklady a úklid v test casu, které se dějí samy.", "lesson": "7.1" },
+  { "id": "test-describe", "term": "test.describe", "explain": "Skupina testů, které patří k sobě. V reportu se ukážou pod společným názvem.", "analogy": "Složka v test plánu nebo kapitola v Pokédexu.", "lesson": "7.1" },
+  { "id": "konstanta", "term": "konstanta", "explain": "Proměnná, která se nemění (const). Testovací data v ní máš na jednom místě.", "analogy": "Kontakt v telefonu: číslo změníš jednou a voláš správně odevšad.", "lesson": "7.2" },
+  { "id": "objekt", "term": "objekt", "explain": "Několik hodnot, které patří k sobě, každá se svým jménem. Čte se přes tečku: KLIENTKA.jmeno.", "analogy": "Krabička s přihrádkami, každá se štítkem.", "lesson": "7.2" },
+  { "id": "unikatni-data", "term": "unikátní data", "explain": "Data, která si test při každém běhu vyrobí nová, aby se nesrazil s daty z minula.", "analogy": "Pořadové číslo u přepážky: každý dostane jiné.", "lesson": "7.2" },
+  { "id": "kontrolni-cislice", "term": "kontrolní číslice", "explain": "Poslední číslice rodného čísla. Dopočítá se tak, aby celé desetimístné číslo bylo dělitelné 11.", "analogy": "Pečeť na dopise: hned poznáš, jestli je číslo pravé.", "lesson": "7.2" },
+  { "id": "export-import", "term": "export a import", "explain": "export dovolí použít funkci nebo třídu v jiném souboru, import si ji do souboru přivede.", "analogy": "Půjčovna: jeden soubor nabídne (export), druhý si půjčí (import).", "lesson": "7.2" },
+  { "id": "parametrizace", "term": "parametrizace", "explain": "Jeden test, který se spustí pro každý řádek tabulky testovacích dat.", "analogy": "Jeden recept, podle kterého upečeš bábovku čokoládovou, citronovou i makovou.", "lesson": "7.3" },
+  { "id": "pole-hodnot", "term": "pole", "explain": "Seznam hodnot v hranatých závorkách, například ['a', 'b', 'c'].", "analogy": "Seznam věcí do batohu na výlet.", "lesson": "7.3" },
+  { "id": "cyklus-for", "term": "cyklus for", "explain": "Kód, který se zopakuje pro každou položku pole: for (const x of pole) { … }.", "analogy": "Krmení psů v útulku: pro každého psa ze seznamu nasyp misku.", "lesson": "7.3" },
+  { "id": "sablonovy-text", "term": "šablonový text", "explain": "Text v obrácených apostrofech, do kterého se přes ${…} dosadí hodnota.", "analogy": "Formulář s prázdným políčkem na jméno.", "lesson": "7.3" },
+  { "id": "page-object", "term": "Page Object", "explain": "Třída, která zná lokátory a kroky jedné stránky. Testy ji jen používají.", "analogy": "Ovladač ke konzoli: zmáčkneš skok a nemusíš vědět, jak vedou dráty.", "lesson": "7.4" },
+  { "id": "trida", "term": "třída", "explain": "Plánek, podle kterého se vyrábějí objekty, třeba ovladače ke stránkám (new LoginPage(page)).", "analogy": "Šablona na perníčky: jedna forma, perníčků kolik chceš.", "lesson": "7.4" },
+  { "id": "konstruktor", "term": "konstruktor", "explain": "Část třídy, která proběhne při výrobě objektu přes new. Typicky si uloží page.", "analogy": "Nový pejsek si při příchodu domů očichá pelíšek.", "lesson": "7.4" },
+  { "id": "metoda", "term": "metoda", "explain": "Funkce, která patří ke třídě. Volá se přes tečku, například klienti.vyhledat('Dvořáková').", "analogy": "Tlačítko na ovladači.", "lesson": "7.4" }
+]

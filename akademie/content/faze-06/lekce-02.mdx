@@ -1,0 +1,150 @@
+export const meta = { sections: 4 }
+
+export const config = `
+export default defineConfig({
+  use: {
+    baseURL: 'http://localhost:3000',
+    trace: 'retain-on-failure',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+  },
+});
+`
+
+<Section n={1} title="Výklad: záznam z místa činu">
+
+<Zofre mood="vysvetluje">
+Hláška ti řekne, **co** se stalo. Ale detektivka chce vidět i místo činu. Jak stránka vypadala ve chvíli, kdy test spadl? Na to má Playwright tři nástroje.
+</Zofre>
+
+Trace viewer už znáš z fáze 2. Je to záznam ze hry: můžeš se vrátit ke kterémukoli kroku a podívat se, co se dělo. Dnes k němu přidáme dva pomocníky:
+
+- <Term id="screenshot">Screenshot</Term>: jedna fotka stránky v okamžiku chyby. Jako fotka z místa činu.
+- <Term id="video-testu">Video testu</Term>: celý průběh testu jako film. Jako záznam z bezpečnostní kamery.
+
+Co se má nahrávat, říká soubor `playwright.config.ts` v bloku `use`. Najeď myší na přání vlevo:
+
+<Compare
+  title="Co chci → co je v configu"
+  steps={[
+    { text: 'Adresa Barkleys, ať v testu stačí psát /prihlaseni', lines: [3] },
+    { text: 'Záznam ze hry (trace) jen u testů, které spadly', lines: [4] },
+    { text: 'Fotka stránky, když test spadne', lines: [5] },
+    { text: 'Video jen u testů, které spadly', lines: [6] },
+  ]}
+  code={config}
+/>
+
+Možnosti jsou jednoduché:
+
+- `trace`: `'off'` (vypnuto), `'on'` (vždycky), `'retain-on-failure'` (nech jen u chyby), `'on-first-retry'` (jen při opakování testu).
+- `screenshot`: `'off'`, `'on'`, `'only-on-failure'` (jen u chyby).
+- `video`: `'off'`, `'on'`, `'retain-on-failure'`, `'on-first-retry'`.
+
+Proč ne všechno vždycky `'on'`? Nahrávání zdržuje a zabírá místo. Jako kdybys na dovolené natáčela každou minutu. Pak to nikdo nepřehraje.
+
+<Warning title="Náš config">
+
+V našem `playwright.config.ts` řádek `trace` už je a počítá s ním Akademie. **Neměň ho.** Řádky `screenshot` a `video` si do bloku `use` klidně přidej.
+
+</Warning>
+
+</Section>
+
+<Section n={2} title="Výklad: jak se k záznamu dostaneš">
+
+**Ve VS Code:** v panelu Testing (ikona baňky) zaškrtni dole `Show trace viewer`. Po každém spuštění testu se trace otevře sám.
+
+**V terminálu:** trace si vynutíš přepínačem:
+
+`npx playwright test --trace on`
+
+**V HTML reportu:** po každém běhu v terminálu vznikne <Term id="html-report">HTML report</Term>. Otevřeš ho příkazem:
+
+`npx playwright show-report`
+
+V prohlížeči uvidíš seznam testů. Klikni na červený test a dole najdeš hlášku, screenshot, video a trace, pokud se nahrávaly.
+
+V trace vieweru se dívej hlavně sem:
+
+- **Seznam akcí vlevo**: každý řádek je jeden krok testu. Červený krok je ten, kde to spadlo.
+- **Filmový pás nahoře**: miniatury stránky v čase.
+- **Snímek uprostřed**: záložky `Before` a `After` ukazují stránku před krokem a po něm.
+- **Záložky dole**: `Errors` (hláška), `Console` (chyby z prohlížeče), `Network` (komunikace se serverem), `Source` (tvůj kód).
+
+<Tip>
+
+Ve snímku v trace vieweru jde použít i **Pick locator**. Klikneš na prvek a vidíš, jaký lokátor by na něj Playwright použil. Hodí se, když lokátor nic nenašel.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: který nástroj na kterou otázku">
+
+<Sort
+  id="1"
+  categories={['Chybová hláška', 'Trace viewer', 'Screenshot', 'Video']}
+  items={[
+    { text: 'Jaký text test čekal a jaký dostal?', category: 'Chybová hláška' },
+    { text: 'Na kterém řádku test spadl?', category: 'Chybová hláška' },
+    { text: 'Co přesně bylo na stránce těsně před kliknutím?', category: 'Trace viewer' },
+    { text: 'Jakou odpověď poslal server při ukládání?', category: 'Trace viewer' },
+    { text: 'Jak vypadala stránka v okamžiku chyby? Stačí jedna fotka do hlášení.', category: 'Screenshot' },
+    { text: 'Chci kolegovi ukázat celý průběh testu jako film.', category: 'Video' },
+  ]}
+/>
+
+A teď naostro. Vyrob si vlastní místo činu:
+
+<Steps id="1">
+<Step title="Rozbij test schválně">
+
+Otevři ve VS Code některý svůj zelený test z fáze 5. V jednom `expect` změň očekávaný text, třeba přidej na konec slovo „navíc“.
+
+</Step>
+<Step title="Spusť ho s trace">
+
+V panelu Testing zaškrtni `Show trace viewer` a spusť test zeleným trojúhelníkem. Test zčervená a otevře se trace viewer.
+
+</Step>
+<Step title="Prohlédni místo činu">
+
+V seznamu akcí najdi červený krok. Přepni `Before` a `After` a podívej se do záložky `Errors`. Sedí to s tím, co říká hláška?
+
+</Step>
+<Step title="Vrať test do původního stavu">
+
+Smaž slovo „navíc“ a ověř, že je test zase zelený. Důkazy se po vyšetřování vracejí na místo. 😉
+
+</Step>
+</Steps>
+
+<Quiz
+  id="1"
+  question="Test spadl v terminálu a ty chceš vidět trace. Co uděláš?"
+  options={[
+    { text: 'Spustím test znovu s npx playwright test --trace on', correct: true, why: 'Ano, přepínač --trace on nahraje trace u každého testu.' },
+    { text: 'Otevřu npx playwright show-report a kliknu na test', correct: true, why: 'Ano, pokud se trace při běhu nahrál, najdeš ho v reportu u testu.' },
+    { text: 'Přepíšu v configu řádek trace na on', why: 'S řádkem trace v našem configu počítá Akademie. Použij raději přepínač nebo Show trace viewer.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Trace** = záznam ze hry, **screenshot** = fotka v okamžiku chyby, **video** = celý průběh.
+- Co se nahrává, určuje blok `use` v `playwright.config.ts`. Nejčastěji jen u testů, které spadly.
+- Trace dostaneš přes `Show trace viewer` ve VS Code, přes `--trace on` nebo v HTML reportu (`npx playwright show-report`).
+- V trace vieweru hledej červený krok, porovnej `Before` a `After` a mrkni do `Errors`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Místo činu máš prohledané! Příště se naučíš test **zastavit uprostřed** a krokovat ho jako zpomalený záznam. 🐾
+</Zofre>
+
+</Section>

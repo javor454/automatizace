@@ -1,0 +1,121 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: hra s více uloženými pozicemi">
+
+<Zofre mood="vita">
+Vítej v Galerii! 🏆 Tady z tvé práce uděláme výstavu pro budoucí zaměstnavatele. Začneme tím, jak se v týmu pracuje s Gitem. Commit a push už znáš, teď přidáme pár triků navíc.
+</Zofre>
+
+Zatím jsi všechno ukládala rovnou do hlavní větve `main`. To je jako hrát hru s jedinou uloženou pozicí. Když něco pokazíš, přepíšeš si i to, co fungovalo.
+
+V týmech se proto pracuje ve <Term id="branch">větvích (branch)</Term>. Větev je samostatná kopie projektu, kde si můžeš zkoušet, co chceš. Jako nový slot pro uloženou pozici: hlavní hra zůstane netknutá, dokud se nerozhodneš, že nový postup je lepší.
+
+Když jsi s prací ve větvi spokojená, otevřeš <Term id="pull-request">pull request</Term> (zkráceně PR). Je to žádost: „Prosím, podívejte se na moje změny a přidejte je do hlavní větve.“ Kolegové změny zkontrolují, napíšou komentáře a nakonec PR **sloučí**. Sloučení se říká <Term id="merge">merge</Term>.
+
+Pro testerku je to známá věc. Je to jako review test casů: než se nové test casy dostanou do sady, někdo se na ně podívá.
+
+<Animation name="git-push" />
+
+Celý postup:
+
+1. Vytvoříš větev, třeba `faze-08-testy`.
+2. Ve větvi děláš commity jako obvykle.
+3. Větev pushneš na GitHub.
+4. Na GitHubu otevřeš pull request do `main`.
+5. Po kontrole PR sloučíš (merge).
+6. Ve VS Code se přepneš zpátky na `main` a stáhneš si sloučené změny (pull).
+
+</Section>
+
+<Section n={2} title="Zkus si: poskládej postup">
+
+<Blocks
+  id="1"
+  task="Seřaď kroky práce ve větvi od začátku do konce."
+  lines={[
+    'Vytvořím větev faze-08-testy',
+    'Udělám commit se změnami',
+    'Pushnu větev na GitHub (Publish Branch)',
+    'Na GitHubu otevřu pull request do main',
+    'Pull request sloučím (Merge)',
+    'Ve VS Code se přepnu na main a stáhnu změny (Pull)',
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="K čemu je pull request?"
+  options={[
+    { text: 'Je to žádost, aby někdo změny zkontroloval a přidal je do hlavní větve', correct: true, why: 'Přesně. PR je místo pro kontrolu a diskuzi nad změnami.' },
+    { text: 'Je to stažení změn z GitHubu do počítače', why: 'To je pull (stáhnout). Pull request je žádost o sloučení, i když se to plete. 😉' },
+    { text: 'Je to záloha celého projektu', why: 'Zálohou je spíš celé repo na GitHubu. PR je žádost o přidání konkrétních změn.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Postup: tvůj první pull request">
+
+Vyzkoušej si to na skutečné změně. Třeba na testech z fáze 8, pokud je ještě nemáš commitnuté, nebo na jakékoli drobné úpravě testu.
+
+<Steps id="1">
+<Step title="Vytvoř větev">
+
+Ve VS Code klikni vlevo dole na stavový řádek, kde je napsané `main`. Nahoře se otevře nabídka. Vyber **Create new branch…** (Vytvořit novou větev), napiš název `faze-08-testy` a potvrď Enterem.
+
+Vlevo dole teď místo `main` svítí `faze-08-testy`. Jsi v nové větvi.
+
+</Step>
+<Step title="Udělej commit">
+
+Otevři panel **Source Control** (ikona rozvětvené čáry vlevo). Změny přidej přes **+**, napiš krátkou zprávu, třeba `Testy fáze 8`, a klikni na **Commit**. Úplně stejně, jak to znáš z fáze 1.
+
+</Step>
+<Step title="Pushni větev">
+
+Místo Sync se teď ukáže tlačítko **Publish Branch**. Klikni na něj. VS Code větev pošle na GitHub do tvého forku.
+
+</Step>
+<Step title="Otevři pull request">
+
+Otevři svůj fork na GitHubu (`github.com/` a tvoje jméno `/automatizace`). Nahoře se objeví žlutý pruh s tlačítkem **Compare & pull request**. Klikni na něj.
+
+**Pozor, důležité:** u forku GitHub jako cíl nabídne původní repo kurzu. Nahoře v řádku **base repository** přepni na **svůj fork** (tvoje jméno `/automatizace`) a větev **base: main**. Pull request posíláš sama sobě.
+
+Napiš název a krátký popis, co PR obsahuje, a klikni na **Create pull request**.
+
+</Step>
+<Step title="Prohlédni si a slouč">
+
+Na záložce **Files changed** vidíš všechny změny. Takhle by je viděl kolega při kontrole. Když je vše v pořádku, vrať se na záložku **Conversation** a klikni na **Merge pull request** a pak **Confirm merge**.
+
+</Step>
+<Step title="Vrať se na main">
+
+Ve VS Code klikni vlevo dole na `faze-08-testy` a vyber `main`. Pak v panelu Source Control klikni na **…** a **Pull**. Teď máš sloučené změny i v počítači.
+
+</Step>
+</Steps>
+
+<Zofre mood="premysli">
+Na co jsou PR, když pracuješ sama? Zaměstnavatel uvidí, že víš, jak se pracuje v týmu. A od lekce 9.2 se u každého PR samy spustí testy. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Větev (branch)** je samostatná kopie projektu na zkoušení. Hlavní větev `main` zůstane v klidu.
+- **Pull request** je žádost o kontrolu a sloučení změn do `main`.
+- **Merge** změny z větve sloučí do `main`.
+- U forku vždycky zkontroluj, že PR míří do **tvého** repa.
+
+</Summary>
+
+<Zofre mood="slavi">
+Hotovo! Právě jsi prošla stejným postupem jako vývojáři a testeři v opravdových týmech. Příště zařídíme, aby se testy spouštěly samy. 🐾
+</Zofre>
+
+</Section>

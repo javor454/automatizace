@@ -1,0 +1,132 @@
+export const meta = { sections: 4 }
+
+export const html = `
+<form class="search" role="search">
+  <label for="client-search">Hledat klienta</label>
+  <input id="client-search" type="search" placeholder="Jméno, příjmení nebo rodné číslo">
+  <button class="btn btn-secondary" type="submit">Hledat</button>
+</form>
+`
+
+<Section n={1} title="Výklad: Pick locator ve VS Code">
+
+<Zofre mood="vita">
+Stopovat se dá i s pomocníkem. Playwright má nástroj, který ti lokátor najde sám. Ty jen ukážeš tlapkou. 🐾
+</Zofre>
+
+Ve VS Code v panelu Testing (ikona baňky) je nástroj <Term id="pick-locator">Pick locator</Term>. Vyzkoušej ho:
+
+<Steps id="1">
+<Step title="Otevři panel Testing">
+Ve VS Code klikni vlevo na ikonu baňky. Dole v části **Playwright** najdeš **Pick locator**.
+</Step>
+<Step title="Spusť Pick locator">
+Klikni na **Pick locator**. Otevře se okno prohlížeče. Do adresního řádku napiš `localhost:3000` a přihlas se jako `poradce`.
+</Step>
+<Step title="Ukaž na prvek">
+Jeď myší po stránce. U každého prvku se ukáže lokátor, který by Playwright použil. Klikni třeba na tlačítko **Nový klient** na přehledu.
+</Step>
+<Step title="Zkopíruj lokátor">
+Lokátor se objeví ve VS Code v políčku **Locator**. Odtud ho zkopíruješ do testu.
+</Step>
+<Step title="Zkus to obráceně">
+Do políčka **Locator** napiš vlastní lokátor, třeba `getByRole('link', { name: 'Klienti', exact: true })`. Prohlížeč prvek zvýrazní. Tak si lokátor ověříš dřív, než ho dáš do testu.
+</Step>
+</Steps>
+
+<Warning title="Pomocník, ne šéf">
+Pick locator je jako navigace v autě. Většinou poradí dobře, ale občas tě pošle polní cestou. Vždycky se zeptej: je to `getBy…`? Najde **přesně jeden** prvek? Nezávisí na pořadí nebo vzhledu?
+</Warning>
+
+</Section>
+
+<Section n={2} title="Výklad: DevTools, rentgen stránky">
+
+Někdy potřebuješ vidět, z čeho je stránka postavená. K tomu slouží <Term id="devtools">DevTools</Term>, nástroje pro vývojáře v prohlížeči. Otevři Barkleys v Chromu a:
+
+1. klikni pravým tlačítkem na prvek, třeba na pole **Hledat klienta**,
+2. vyber **Prozkoumat** (anglicky Inspect), nebo stiskni `Cmd + Option + I`,
+3. otevře se panel **Elements** s kódem stránky (HTML) a prvek v něm bude zvýrazněný.
+
+Takhle nějak vypadá kód hledání v seznamu klientů:
+
+<CodeExplorer
+  id="1"
+  code={html}
+  notes={{
+    2: 'Popisek pole. Podle tohohle textu najde pole getByLabel.',
+    3: 'Samotné pole. type="search" znamená, že jeho role je searchbox. Placeholder je šedá nápověda uvnitř.',
+    4: 'Tlačítko s textem Hledat. Role button, přístupné jméno Hledat.',
+  }}
+/>
+
+Ve stejném panelu vpravo najdi záložku **Accessibility**. V části *Computed Properties* uvidíš dvě důležité věci:
+
+- **Role**: co prvek je (`button`, `link`, `searchbox`…),
+- **Name**: přístupné jméno, které čte čtečka obrazovky pro nevidomé.
+
+Přesně tyhle dvě hodnoty používá `getByRole`. Když `getByRole` nic nenajde, mrkni sem. Třeba zjistíš, že pole hledání není `textbox`, ale `searchbox`. Nebo že odkaz s logem se nejmenuje jen „Barkleys“, ale „Barkleys – přehled“.
+
+<Shot src="barkleys-klienti" alt="Seznam klientů v Barkleys s polem pro hledání" caption="Pole Hledat klienta. V DevTools má roli searchbox." />
+
+</Section>
+
+<Section n={3} title="Zkus si: stopování s rentgenem">
+
+<LocatorLab
+  id="1"
+  page="/klienti"
+  as="poradce"
+  task="Najdi pole pro hledání přes getByRole. Jakou má roli, zjistíš v DevTools."
+  expectCount={1}
+  placeholder="page.getByRole('…', { name: '…' })"
+/>
+
+<LocatorLab
+  id="2"
+  page="/objednavky/nova?klient=1"
+  as="poradce"
+  task="Průvodce objednávkou: najdi tlačítko, které pošle průvodce na další krok."
+  expectCount={1}
+  expectText="Pokračovat"
+/>
+
+<LocatorLab
+  id="3"
+  page="/objednavky/nova?klient=1"
+  as="poradce"
+  task="Najdi nadpis aktuálního kroku průvodce (Klient)."
+  expectCount={1}
+  expectText="Klient"
+  placeholder="page.getByRole('heading', { name: '…' })"
+/>
+
+<Quiz
+  id="1"
+  question="V DevTools vidíš u pole Role: searchbox a Name: Hledat klienta. Které lokátory pole najdou? Vyber všechny."
+  options={[
+    { text: "page.getByRole('searchbox', { name: 'Hledat klienta' })", correct: true, why: 'Ano. Role i jméno sedí.' },
+    { text: "page.getByLabel('Hledat klienta')", correct: true, why: 'Ano. Popisek pole je Hledat klienta.' },
+    { text: "page.getByRole('textbox', { name: 'Hledat klienta' })", why: 'Tady nesedí role. Pole typu search má roli searchbox.' },
+    { text: "page.getByText('Hledat klienta')", why: 'Tenhle lokátor najde text popisku, ne samotné pole. Do popisku nic nenapíšeš.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Pick locator ve VS Code najde lokátor za tebe. Vždycky ho ale zkontroluj.
+- Do políčka Locator můžeš napsat vlastní lokátor a prohlížeč ho zvýrazní.
+- DevTools (pravé tlačítko → Prozkoumat) ukážou kód stránky.
+- Záložka Accessibility ukáže roli a přístupné jméno pro `getByRole`.
+
+</Summary>
+
+<Zofre mood="slavi">
+S rentgenem a pomocníkem tě v lese nic nepřekvapí. Příště se naučíš vybrat jeden konkrétní řádek z celé tabulky. 🌲
+</Zofre>
+
+</Section>

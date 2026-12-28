@@ -1,0 +1,20 @@
+[
+  { "id": "vscode", "term": "VS Code", "explain": "Program na psaní a spouštění kódu. Tvoje hlavní pracovní místo.", "analogy": "Jako batoh na výlet: všechno nářadí máš na jednom místě.", "lesson": "1.1" },
+  { "id": "nodejs", "term": "Node.js", "explain": "Program, který umí spustit kód v JavaScriptu a TypeScriptu mimo prohlížeč. Bez něj by testy neběžely.", "analogy": "Jako herní konzole: hra (tvoje testy) bez ní nepoběží.", "lesson": "1.1" },
+  { "id": "npm", "term": "npm", "explain": "Obchod s hotovými nástroji (balíčky) pro Node.js. Odtud se stahuje i Playwright.", "analogy": "Jako obchod s outdoorovým vybavením: nemusíš si stan šít sama.", "lesson": "1.1" },
+  { "id": "rozsireni", "term": "rozšíření", "explain": "Doplněk, který do VS Code přidá novou schopnost, třeba spouštění testů nebo AI parťáka.", "analogy": "Jako nový útok, který se tvůj Pokémon naučí.", "lesson": "1.1" },
+  { "id": "terminal", "term": "terminál", "explain": "Okno, kde počítač ovládáš psaním příkazů místo klikání.", "analogy": "Jako Finder, kterému píšeš vzkazy.", "lesson": "1.2" },
+  { "id": "prikaz", "term": "příkaz", "explain": "Krátké slovo (a případně upřesnění), které napíšeš do terminálu a potvrdíš Enterem.", "analogy": "Jako povel pro psa: Sedni! Lehni!", "lesson": "1.2" },
+  { "id": "cesta", "term": "cesta", "explain": "Adresa složky nebo souboru v počítači, třeba ~/automatizace/tests.", "analogy": "Jako adresa na obálce: město, ulice, číslo domu.", "lesson": "1.2" },
+  { "id": "github", "term": "GitHub", "explain": "Web, kde lidé ukládají a sdílejí své projekty. Bude tam i tvoje portfolio.", "analogy": "Jako cloud pro uložené pozice ze hry, jen pro kód.", "lesson": "1.3" },
+  { "id": "repozitar", "term": "repozitář (repo)", "explain": "Složka s projektem, která si pamatuje celou historii změn.", "analogy": "Jako kuchařka, ve které vidíš i všechny starší verze receptů.", "lesson": "1.3" },
+  { "id": "fork", "term": "fork", "explain": "Tvoje vlastní kopie cizího repozitáře na GitHubu. Můžeš v ní dělat, co chceš, originál se nezmění.", "analogy": "Jako vlastní kopie hry s tvým uloženým postupem.", "lesson": "1.3" },
+  { "id": "noreply-email", "term": "noreply e-mail", "explain": "Zástupná adresa od GitHubu, kterou podepisuješ změny, aby tvůj skutečný e-mail nebyl veřejně vidět.", "analogy": "Jako P. O. Box místo adresy bytu.", "lesson": "1.3" },
+  { "id": "git", "term": "git", "explain": "Nástroj, který hlídá historii změn v projektu a umí je posílat na GitHub.", "analogy": "Jako systém ukládání ve hře, který si pamatuje každou pozici.", "lesson": "1.4" },
+  { "id": "commit", "term": "commit", "explain": "Uložení změn v projektu s krátkým popiskem, co se změnilo.", "analogy": "Jako uložení pozice ve hře u ohniště.", "lesson": "1.4" },
+  { "id": "push", "term": "push", "explain": "Odeslání tvých commitů z počítače na GitHub.", "analogy": "Jako nahrání uložené pozice do cloudu, aby nezmizela.", "lesson": "1.4" },
+  { "id": "claude-code", "term": "Claude Code", "explain": "AI asistent, který běží ve VS Code. V Akademii vystupuje jako Žofré.", "analogy": "Jako zkušený průvodce, který jde na výlet s tebou.", "lesson": "1.5" },
+  { "id": "prompt", "term": "prompt", "explain": "Zpráva nebo otázka, kterou napíšeš AI asistentovi.", "analogy": "Jako objednávka u číšníka: čím přesnější, tím lepší jídlo dostaneš.", "lesson": "1.5" },
+  { "id": "playwright", "term": "Playwright", "explain": "Nástroj, který podle skriptu ovládá prohlížeč: kliká, píše a kontroluje výsledky.", "analogy": "Jako robot, který za tebe proklikává test case.", "lesson": "1.6" },
+  { "id": "spec-soubor", "term": "spec soubor", "explain": "Soubor s testy. Jeho jméno končí na .spec.ts, podle toho ho Playwright pozná.", "analogy": "Jako sešit s test casy, jen pro robota.", "lesson": "1.6" }
+]

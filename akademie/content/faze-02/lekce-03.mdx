@@ -1,0 +1,179 @@
+export const meta = { sections: 6 }
+
+export const prihlaseni = `
+import { test, expect } from '@playwright/test';
+
+test('poradce se přihlásí', async ({ page }) => {
+  await page.goto('http://localhost:3000/prihlaseni');
+  await page.getByRole('textbox', { name: 'Uživatelské jméno' }).fill('poradce');
+  await page.getByRole('textbox', { name: 'Heslo' }).fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: záznam ze hry">
+
+<Zofre mood="vysvetluje">
+Když letadlo přistane natvrdo, vyšetřovatelé otevřou černou skříňku. Když test zčervená, otevřeš trace. Je to tvoje černá skříňka. Ta moje je pod gaučem a je v ní hlavně ponožka.
+</Zofre>
+
+<Term id="trace">Trace</Term> je podrobný záznam jednoho běhu testu. Jako záznam ze hry: můžeš ho kdykoli pustit znovu, zastavit a prohlédnout si každý okamžik.
+
+V čem se liší od UI mode? UI mode používáš, **když test píšeš** a chceš ho hned vidět. Trace je **záznam, který zůstane** po běhu. Otevřeš ho klidně později, třeba když test zčervená při kontrole mise. Okno trace vieweru přitom vypadá skoro stejně jako UI mode, takže se v něm hned vyznáš.
+
+Co v trace najdeš:
+
+- **Akce:** seznam kroků testu. Každý odpovídá řádku v testu.
+- **<Term id="snapshot">Snapshoty</Term>:** momentky stránky ke každému kroku. Záložky **Before** a **After** ukážou stránku před krokem a po něm, **Action** přesně v okamžiku kliknutí (s červenou tečkou, kam robot klikl).
+- **Network:** <Term id="sitovy-pozadavek">síťové požadavky</Term>, tedy co si prohlížeč povídal se serverem. Jako objednávky, které číšník nese do kuchyně, a talíře, které nosí zpátky.
+- **Console a Errors:** zprávy a chyby z prohlížeče i z testu.
+
+Najeď na akce vlevo a uvidíš, který řádek testu k nim patří:
+
+<Compare
+  title="Akce v trace vs. řádky testu"
+  steps={[
+    { text: 'Navigate: otevření přihlašovací stránky', lines: [4] },
+    { text: 'Fill: vyplnění jména a hesla', lines: [5, 6] },
+    { text: 'Click: kliknutí na Přihlásit se', lines: [7] },
+    { text: 'Expect: kontrola pozdravu', lines: [8] },
+  ]}
+  code={prihlaseni}
+/>
+
+</Section>
+
+<Section n={2} title="Návod: otevři trace viewer">
+
+<Steps id="1">
+<Step title="Zapni Show trace viewer">
+
+Ve VS Code otevři panel **Testing** (baňka). Dole v sekci **Playwright** zaškrtni **Show trace viewer**.
+
+</Step>
+<Step title="Spusť test">
+
+Spusť svůj test `faze-02` → `prihlaseni.spec.ts` tlačítkem **▶**. Po doběhnutí se otevře okno trace vieweru.
+
+</Step>
+<Step title="Projdi akce">
+
+Vlevo klikej na akce jednu po druhé. Uprostřed se mění snapshot stránky. U akce **Click** přepni záložky **Before** a **After** a porovnej, jak stránka vypadala před kliknutím na Přihlásit se a po něm.
+
+</Step>
+<Step title="Podívej se do sítě">
+
+Klikni na akci s kliknutím na Přihlásit se a dole otevři záložku **Network**. Najdi požadavek, ve kterém je slovo `login`. To prohlížeč poslal serveru jméno a heslo. Klikni na něj a podívej se, co server odpověděl.
+
+</Step>
+<Step title="Najdi chybové záložky">
+
+Dole najdi záložky **Console** a **Errors**. U zeleného testu jsou prázdné nebo skoro prázdné. Až test zčervená, tady najdeš první stopu.
+
+</Step>
+</Steps>
+
+<Tip title="Trace v Akademii">
+
+Když při kontrole mise nějaký test neprojde, najdeš u něj tlačítko **🎞️ Otevřít trace**. Otevře záznam přesně toho běhu, který selhal.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: detektivní cvičení">
+
+<Quiz
+  id="1"
+  question="Test zčervenal na kroku s kliknutím na Uložit. Kde v trace začneš hledat?"
+  options={[
+    { text: 'Kliknu na tu akci a podívám se na snapshot Before a After a do záložky Errors', correct: true, why: 'Přesně. Uvidíš, jak stránka vypadala, a co přesně se nepovedlo.' },
+    { text: 'Projdu kód řádek po řádku a budu hádat', why: 'Hádání zabere dlouho. Trace ti rovnou ukáže, co se stalo.' },
+    { text: 'Smažu test a natočím ho znovu', why: 'Nejdřív zjisti proč. Třeba je chyba v aplikaci a test má pravdu!' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Co je pravda o trace? Vyber všechny správné odpovědi."
+  options={[
+    { text: 'Je to záznam běhu, který si můžu pustit i později', correct: true, why: 'Ano, jako záznam ze hry.' },
+    { text: 'Ukazuje, co si prohlížeč povídal se serverem', correct: true, why: 'Ano, v záložce Network.' },
+    { text: 'Ke každému kroku má momentku stránky', correct: true, why: 'Ano, snapshoty Before, Action a After.' },
+    { text: 'Opraví test, když zčervená', why: 'To ne. Trace ukáže, co se stalo. Opravit to musíš ty.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Výklad: když test chytí bug 🐛">
+
+V Barkleys se schovávají **bugy**. Přesně jako v opravdové aplikaci v práci. Bugdex v Akademii ti ukazuje, v jaké oblasti se který schovává.
+
+Co se stane, když tvůj test zčervená?
+
+1. Podívej se do trace a zjisti, **co test čekal a co dostal**.
+2. Porovnej to se [Zadáním](/zadani). Kdo se spletl? **Test**, nebo **aplikace**?
+3. Když se spletl test, oprav ho. Když aplikace, nejspíš jsi právě narazila na schovaný bug! 🎉
+
+Pak klikni na mapě nebo v Bugdexu na **🐾 Pustit Žofrého čmuchat**. Žofré tvoje testy očichá a zjistí, jestli některý z nich prokazatelně odhalí schovaný bug. Takovému testu se říká, že bug <Term id="cmuchani">chytil</Term>. Chycený bug se zapíše do Bugdexu a vývojáři Barkleys ho opraví, takže tvůj test zezelená.
+
+<Warning title="Pozor na nahrávání">
+Codegen nahraje to, **co aplikace zrovna ukazuje**, ne to, co ukazovat má. Když nahraješ ověření textu, porovnej ho se Zadáním. Pokud se liší, oprav v testu text podle Zadání. Robot vidí, ty víš.
+</Warning>
+
+<Tip title="Proč mise projde, i když mi test u mě svítí červeně">
+Akademie kontroluje mise na **čisté kopii Barkleys** bez schovaných bugů. Mise tak hodnotí tvůj test, ne bugy v aplikaci. Červený test u tebe a zelená kontrola mise je často znamení: pusť Žofrého čmuchat!
+</Tip>
+
+<Quiz
+  id="cmuch"
+  question="Test u tebe zčervenal. Aplikace ukazuje jinou hlášku, než říká Zadání. Co uděláš?"
+  options={[
+    { text: 'Přepíšu v testu očekávaný text podle toho, co aplikace ukazuje', why: 'Tím bys test naučila, že bug je v pořádku. Pravdu má Zadání.' },
+    { text: 'Nechám test podle Zadání a pustím Žofrého čmuchat', correct: true, why: 'Přesně tak! Test hlídá správné chování a možná právě chytil bug.' },
+    { text: 'Test smažu, ať je všechno zelené', why: 'Zelená za každou cenu není cíl. Test má hlídat, co je správně.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={5} title="Mise M2: natoč dva testy">
+
+Teď to celé zúročíš. Mise M2 chce **dva nahrané testy** ve složce `tests/faze-02`:
+
+1. **Přihlášení poradce** s ověřením pozdravu. Ten už máš z lekce 2.1.
+2. **Založení nového klienta** s ověřením hlášky po uložení. Přihlas se jako poradce, otevři formulář nového klienta, vyplň všechna pole a ulož. Pak přidej ověření hlášky (Assert text). Jaká hláška se má po uložení ukázat, najdeš v [Zadání](/zadani).
+
+Pár rad na cestu:
+
+- Rodné číslo musí být platné. Použij třeba `925301/1240`. Ostatní údaje si vymysli, jen ať odpovídají Zadání (e-mail, telefon s 9 číslicemi, PSČ).
+- Před nahráváním i před každým dalším spuštěním klikni v hlavičce Akademie na **Resetovat data**. Jinak klient s tímhle rodným číslem už existuje.
+- Oba soubory se musí jmenovat `něco.spec.ts` a ležet přímo ve složce `tests/faze-02`.
+- Akademie při kontrole zjistí, jestli tvoje testy opravdu hlídají. Tedy jestli zčervenají, když se v aplikaci něco pokazí. Bez ověření neprojdeš.
+- Když test zčervená, otevři trace nebo UI mode a podívej se, co se stalo.
+
+<Zofre mood="premysli">
+Až budeš mít oba testy zelené, nezapomeň uložit pozici: commit a push. Ať je tvoje první natočená scéna i v portfoliu.
+</Zofre>
+
+**[Na misi M2: Režisérka 🎯](/mise/M2)**
+
+</Section>
+
+<Section n={6} title="Shrnutí">
+
+<Summary>
+
+- **Trace** je záznam běhu testu: akce, snapshoty, síť, konzole a chyby.
+- Ve VS Code ho zapneš zaškrtnutím **Show trace viewer** v panelu Testing.
+- UI mode se hodí při psaní testu, trace na zkoumání, co se stalo.
+
+</Summary>
+
+<Zofre mood="slavi">
+Kamera, klapka, hotovo! Umíš natočit test, prohlédnout si ho na pultu i ve skříňce. Teď už jen mise a odznak Režisérka je tvůj. 🎬
+</Zofre>
+
+</Section>

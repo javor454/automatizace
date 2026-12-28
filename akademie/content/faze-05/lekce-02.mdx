@@ -1,0 +1,121 @@
+export const meta = { sections: 4 }
+
+export const spatneDobre = `
+// ❌ Pevné čekání: hádá, jak dlouho bude server odpovídat
+await page.getByRole('button', { name: 'Hledat' }).click();
+await page.waitForTimeout(500);
+expect(await page.getByTestId('client-row').count()).toBe(1);
+
+// ✅ Web-first aserce: počká přesně tak dlouho, jak je potřeba
+await page.getByRole('button', { name: 'Hledat' }).click();
+await expect(page.getByTestId('client-row')).toHaveCount(1);
+`
+
+export const najdiChybu = `
+test('hledání klientky', async ({ page }) => {
+  // … přihlášení poradce …
+  await page.goto('/klienti');
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  await page.waitForTimeout(2000);
+  await expect(page.getByTestId('client-row')).toHaveCount(1);
+});
+`
+
+<Section n={1} title="Výklad: Playwright umí čekat">
+
+<Zofre mood="vysvetluje">
+Když mi dáš povel „aport“ a míček ještě letí, taky nevyrazím naslepo. Počkám, až dopadne, a pak běžím. Playwright to dělá úplně stejně. 🎾
+</Zofre>
+
+Webové stránky nejsou nikdy hotové hned. Server chvíli přemýšlí, tlačítko se teprve objevuje, tabulka se načítá. Playwright to ví, a proto má <Term id="auto-waiting">auto-waiting</Term>: **před každou akcí sám počká**, až je prvek připravený.
+
+<Animation name="auto-waiting" />
+
+Před kliknutím Playwright zkontroluje, že prvek:
+
+- na stránce opravdu je,
+- je vidět,
+- je v klidu (nehýbe se, třeba kvůli animaci),
+- je povolený (tlačítko není zašedlé),
+- nic ho nepřekrývá.
+
+A web-first aserce z minulé lekce čekají taky. `toHaveCount(1)` zkouší znovu a znovu, dokud v tabulce nezůstane jeden řádek. Pokud se to do limitu nestane, test spadne. Tomu limitu se říká <Term id="timeout">timeout</Term>. U `expect` je to 5 sekund.
+
+</Section>
+
+<Section n={2} title="Výklad: proč se nečeká natvrdo">
+
+Barkleys má <Term id="latence">latenci</Term>: seznam klientů a ukládání objednávek odpovídá se zpožděním **0,3 až 1,2 sekundy**. Pokaždé jinak. Jako číšník, který jednou přinese kafe hned a podruhé za chvíli.
+
+Lákavé řešení je napsat „počkej půl vteřiny“. Tomu se říká <Term id="pevne-cekani">pevné čekání</Term> a v Playwrightu je to `waitForTimeout`:
+
+<CodeExplorer
+  id="1"
+  code={spatneDobre}
+  notes={{
+    3: 'Půl vteřiny. Když server odpoví za 1,2 s, tabulka ještě není načtená a test spadne.',
+    4: 'Tohle spočítá řádky jen jednou, hned teď. Žádné opakování, žádná trpělivost.',
+    8: 'toHaveCount zkouší znovu, dokud to nesedí. Server odpoví za 0,3 s? Hotovo za 0,3 s. Za 1,2 s? Hotovo za 1,2 s.',
+  }}
+/>
+
+Pevné čekání má vždycky jeden ze dvou problémů:
+
+- **moc krátké**: server je zrovna pomalejší a test spadne, i když aplikace funguje,
+- **moc dlouhé**: test zbytečně stojí. Sto testů × 2 sekundy navíc = přes tři minuty čekání u každého spuštění.
+
+<Warning title="Pravidlo Strážní věže">
+`waitForTimeout` do testů nepiš. Místo čekání napiš, **na co** čekáš: `await expect(…)`. Playwright pak počká přesně tak dlouho, jak je potřeba.
+</Warning>
+
+O testech, které jednou projdou a jednou ne, si víc povíme ve fázi 6.
+
+</Section>
+
+<Section n={3} title="Zkus si: hlídka proti čekání">
+
+<CodeExplorer
+  id="2"
+  code={najdiChybu}
+  task={{ prompt: 'Klikni na řádek, který dělá test zbytečně pomalým.', answer: 6, hint: 'Hledej čekání s pevným počtem milisekund.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Server odpoví na hledání za 0,4 s. Jak dlouho bude čekat await expect(page.getByTestId('client-row')).toHaveCount(1)?"
+  options={[
+    { text: 'Zhruba 0,4 s, jakmile se výsledek ukáže, jde dál', correct: true, why: 'Přesně. Web-first aserce skončí hned, jak podmínka platí.' },
+    { text: 'Vždycky 5 s', why: 'Ne. 5 s je jen horní limit. Když to sedí dřív, jde se dál dřív.' },
+    { text: 'Nečeká vůbec, zkontroluje to jen jednou', why: 'To dělá count() s toBe. Web-first aserce zkoušejí opakovaně.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Proč je waitForTimeout(1000) špatný nápad? Vyber všechny důvody."
+  options={[
+    { text: 'Když server odpoví za 1,2 s, test spadne, i když aplikace funguje', correct: true, why: 'Ano, čekání bylo krátké.' },
+    { text: 'Když server odpoví za 0,3 s, test zbytečně čeká', correct: true, why: 'Ano, a ty sekundy se sčítají.' },
+    { text: 'Playwright waitForTimeout vůbec neumí', why: 'Umí, jen ho v testech nechceme. Je to hlavně pomůcka pro ladění.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Auto-waiting: Playwright před akcí sám počká, až je prvek připravený.
+- Web-first aserce zkoušejí znovu až do timeoutu (5 s).
+- Barkleys odpovídá za 0,3–1,2 s, pokaždé jinak.
+- `waitForTimeout` nepiš. Napiš `await expect(…)` na to, na co čekáš.
+
+</Summary>
+
+<Zofre mood="slavi">
+Trpělivost je ctnost, ale chytrá trpělivost je superschopnost. Příště budeme Barkleys zkoušet nachytat na špatných datech. 🕵️
+</Zofre>
+
+</Section>

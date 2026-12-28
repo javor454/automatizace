@@ -1,0 +1,107 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: kdy se robot vyplatí">
+
+<Zofre mood="vysvetluje">
+Robot je skvělý pomocník. Ale nechat ho testovat úplně všechno je jako venčit psa autem. Jde to, ale smysl to nedává. 🐾
+</Zofre>
+
+Automatický test se vyplatí tam, kde se **stejné kroky opakují pořád dokola**. Typicky je to <Term id="regresni-test">regresní test</Term>: po každé nové verzi aplikace zkontroluješ, že se nerozbilo nic, co už fungovalo.
+
+Představ si, že Barkleys vydá novou verzi každý týden. Ručně bys pokaždé znovu proklikala přihlášení, založení klienta a objednávku. Po pátém týdnu už to budeš dělat se zavřenýma očima a snadno něco přeskočíš. Robot se nenudí a nic nepřeskočí.
+
+**Robotovi dej:**
+
+- kroky, které se opakují často (po každé verzi, každý den),
+- důležité cesty, které se nesmí rozbít (přihlášení, uložení klienta),
+- kontroly s hodně daty (stejný formulář s 20 různými hodnotami).
+
+**Sobě nech:**
+
+- <Term id="pruzkumne-testovani">průzkumné testování</Term>: první seznámení s novou funkcí, zkoušení nečekaných věcí,
+- jednorázové kontroly, které už nikdy nebudeš opakovat,
+- posouzení, jestli je něco hezké, srozumitelné a příjemné,
+- věci, kde je potřeba fyzické zařízení nebo člověk.
+
+<Tip title="Pravidlo palce">
+
+Když se ptáš „mám tohle automatizovat?“, zeptej se nejdřív: **Kolikrát to budu dělat znovu?** Jednou? Ruce. Pořád dokola? Robot.
+
+</Tip>
+
+</Section>
+
+<Section n={2} title="Zkus si: robot, nebo ty?">
+
+Roztřiď kartičky. Co dáš robotovi a co otestuješ ručně?
+
+<Sort
+  id="1"
+  categories={['🤖 Automatizovat', '🧑‍🔬 Testovat ručně']}
+  items={[
+    { text: 'Přihlášení poradce po každé nové verzi', category: '🤖 Automatizovat' },
+    { text: 'Založení klienta s platným rodným číslem, každý týden znovu', category: '🤖 Automatizovat' },
+    { text: 'Všechny chybové hlášky formuláře klienta před každým vydáním', category: '🤖 Automatizovat' },
+    { text: 'Výpočet úroku pro 20 různých vkladů', category: '🤖 Automatizovat' },
+    { text: 'První proklikání úplně nové funkce, o které skoro nic nevíš', category: '🧑‍🔬 Testovat ručně' },
+    { text: 'Jestli je nový vzhled přehledu příjemný a srozumitelný', category: '🧑‍🔬 Testovat ručně' },
+    { text: 'Jednorázová kontrola textu na stránce, která se zítra smaže', category: '🧑‍🔬 Testovat ručně' },
+    { text: 'Podpis na skutečném podpisovém tabletu na pobočce', category: '🧑‍🔬 Testovat ručně' },
+  ]}
+/>
+
+Všimni si: ruční testování **nezmizí**. Automatizace ti jen sebere tu nudnou, opakovanou část, abys měla víc času na zkoumání. A to je ta zábavnější práce.
+
+</Section>
+
+<Section n={3} title="Výklad: testovací pyramida">
+
+Testů je víc druhů. Jak je mezi sebou poskládat, ukazuje <Term id="testovaci-pyramida">testovací pyramida</Term>.
+
+<Animation name="pyramid" />
+
+Přirovnání z kuchyně:
+
+- **Dole (unit testy):** kuchař ochutná každou surovinu zvlášť. Je to rychlé a levné, a proto jich je hodně. Píšou je vývojáři.
+- **Uprostřed (API testy):** ochutná se omáčka, tedy jak spolu suroviny fungují.
+- **Nahoře (E2E testy):** zkušební večeře. Host přijde, objedná, sní a zaplatí. Tohle je <Term id="e2e-test">end-to-end test</Term> a přesně takové budeš psát ty. Projde celou cestu uživatele v prohlížeči.
+
+E2E testy jsou nejblíž tomu, co děláš ručně. Jsou ale pomalejší a víc citlivé na změny vzhledu. Proto jich má být **méně** a mají hlídat hlavně ty nejdůležitější cesty.
+
+<Quiz
+  id="1"
+  question="Proč je E2E testů v pyramidě nejméně?"
+  options={[
+    { text: 'Jsou pomalejší a víc citlivé na změny, takže se jich vyplatí mít jen pro důležité cesty', correct: true, why: 'Přesně. Projdou celou aplikací, a to chvíli trvá. Proto hlídají hlavně to nejdůležitější.' },
+    { text: 'Protože nejsou důležité', why: 'Naopak, ověřují, jestli aplikace funguje tak, jak ji uvidí uživatel. Jen jich nemá být zbytečně moc.' },
+    { text: 'Protože je umí psát jen vývojáři', why: 'Kdepak. E2E testy jsou přesně to, co se naučíš ty.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Chceš ověřit celou cestu: přihlásit se, založit klienta a zkontrolovat hlášku. Jaký test to je?"
+  options={[
+    { text: 'End-to-end test v prohlížeči', correct: true, why: 'Ano. Prochází celou cestu uživatele od začátku do konce.' },
+    { text: 'Unit test', why: 'Unit test zkouší jen jeden malý kousek kódu, ne celou cestu uživatele.' },
+    { text: 'Tohle se automatizovat nedá', why: 'Dá. Přesně takový test si nahraješ už ve fázi 2.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Automatizuj to, co se **opakuje** a co se nesmí rozbít (regresní testy).
+- Průzkum, jednorázové kontroly a posouzení „je to hezké?“ nech na sobě.
+- Testovací pyramida: hodně malých testů dole, méně E2E testů nahoře. Ty budeš psát E2E.
+
+</Summary>
+
+<Zofre mood="slavi">
+Fáze 0 je skoro za tebou! Teď tě čeká mise: projdeš Barkleys ručně jako správná stopařka. Nejdřív ručně, pak automaticky. 🐾
+</Zofre>
+
+</Section>

@@ -1,0 +1,12 @@
+[
+  { "id": "css-selektor", "term": "CSS selektor", "explain": "Technický popis prvku podle vzhledu a stavby stránky (třídy, pořadí, zanoření). V testech je křehký.", "analogy": "Třetí pes zleva. Stačí, aby se jeden pohnul.", "lesson": "4.1" },
+  { "id": "stabilni-lokator", "term": "stabilní lokátor", "explain": "Lokátor, který hledá prvek podle toho, co to je a jak se jmenuje. Přežije změny vzhledu.", "analogy": "Zlatý retrívr Ben s červeným obojkem. Najdeš ho, ať běhá kdekoliv.", "lesson": "4.1" },
+  { "id": "falesny-poplach", "term": "falešný poplach", "explain": "Test zčervená, i když aplikace funguje. Typicky kvůli křehkému lokátoru.", "analogy": "Pes, který štěká na každý list ve větru.", "lesson": "4.1" },
+  { "id": "role", "term": "role", "explain": "Druh prvku na stránce: button, link, textbox, checkbox, heading, row… Podle ní hledá getByRole.", "analogy": "Povolání ve hře: bojovník, mág, léčitel.", "lesson": "4.2" },
+  { "id": "pristupne-jmeno", "term": "přístupné jméno", "explain": "Jméno prvku, které čte čtečka obrazovky. Většinou viditelný text nebo popisek. getByRole ho porovnává s volbou name.", "analogy": "Jmenovka na obojku.", "lesson": "4.2" },
+  { "id": "test-id", "term": "test id", "explain": "Neviditelná značka data-testid, kterou vývojář přidá prvku pro testy. Hledá se přes getByTestId.", "analogy": "Čip pod kůží psa. Zvenku ho nevidíš, ale čtečka ho najde.", "lesson": "4.2" },
+  { "id": "strict-mode", "term": "strict mode", "explain": "Pravidlo Playwrightu: akce jako click potřebuje lokátor, který najde přesně jeden prvek. Jinak test spadne.", "analogy": "Číšník se zeptá: Která Jana? Máme tu tři.", "lesson": "4.2" },
+  { "id": "pick-locator", "term": "Pick locator", "explain": "Nástroj v rozšíření Playwright pro VS Code. Ukážeš na prvek v prohlížeči a dostaneš jeho lokátor.", "analogy": "Navigace v autě. Většinou poradí dobře, ale cíl hlídáš ty.", "lesson": "4.3" },
+  { "id": "devtools", "term": "DevTools", "explain": "Nástroje pro vývojáře v prohlížeči. Ukážou kód stránky a v záložce Accessibility roli a přístupné jméno prvku.", "analogy": "Rentgen u veterináře.", "lesson": "4.3" },
+  { "id": "filter", "term": "filter", "explain": "Zúžení lokátoru, třeba .filter({ hasText: 'Dvořáková' }) nechá jen prvky s tímto textem.", "analogy": "Sítko na těstoviny.", "lesson": "4.4" }
+]

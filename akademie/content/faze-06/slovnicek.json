@@ -1,0 +1,16 @@
+[
+  { "id": "chybova-hlaska", "term": "chybová hláška", "explain": "Text, který Playwright vypíše, když test spadne: co čekal, co dostal a kde v kódu se to stalo.", "analogy": "Výpověď svědka v detektivce.", "lesson": "6.1" },
+  { "id": "call-log", "term": "Call log", "explain": "Část chybové hlášky. Deník kroků, které Playwright zkoušel, než to vzdal.", "analogy": "Zápisník detektiva: kam šel a co tam našel.", "lesson": "6.1" },
+  { "id": "timeout-testu", "term": "timeout testu", "explain": "Časový limit pro celý test (u nás 30 sekund). Když vyprší, test spadne.", "analogy": "Čekání na vlak, který v jízdním řádu vůbec není. Po půl hodině odejdeš.", "lesson": "6.1" },
+  { "id": "strict-mode", "term": "strict mode", "explain": "Pravidlo Playwrightu: akce (třeba kliknutí) potřebuje lokátor, který najde přesně jeden prvek. Když najde víc, test spadne se „strict mode violation“.", "analogy": "Zavoláš v parku „Rexi!“ a přiběhnou tři psi. Kterého si vezmeš?", "lesson": "6.1" },
+  { "id": "screenshot", "term": "screenshot", "explain": "Fotka stránky. Playwright ji umí pořídit automaticky v okamžiku, kdy test spadne.", "analogy": "Fotka z místa činu.", "lesson": "6.2" },
+  { "id": "video-testu", "term": "video testu", "explain": "Záznam celého průběhu testu jako film. Nastavuje se v configu volbou video.", "analogy": "Záznam z bezpečnostní kamery.", "lesson": "6.2" },
+  { "id": "html-report", "term": "HTML report", "explain": "Webová stránka s výsledky posledního běhu testů. Otevře se příkazem npx playwright show-report.", "analogy": "Výsledková tabule po zápase, kde si rozklikneš každý gól.", "lesson": "6.2" },
+  { "id": "debug", "term": "debug", "explain": "Spuštění testu tak, aby šel zastavit a procházet krok po kroku.", "analogy": "Pauza ve hře, kdy se můžeš v klidu rozhlédnout.", "lesson": "6.3" },
+  { "id": "breakpoint", "term": "breakpoint", "explain": "Značka u řádku kódu (červená tečka), na které se test při debugování zastaví.", "analogy": "Zastávka na výletě, kde autobus počká, než se vyfotíš.", "lesson": "6.3" },
+  { "id": "krokovani", "term": "krokování", "explain": "Spouštění testu po jednom řádku, abys viděla, co dělá každý krok.", "analogy": "Zpomalený záznam ve sportovním přenosu.", "lesson": "6.3" },
+  { "id": "playwright-inspector", "term": "Playwright Inspector", "explain": "Okno Playwrightu pro krokování testu. Otevře se s přepínačem --debug nebo při page.pause().", "analogy": "Ovladač k přehrávači: pauza, další krok, pokračovat.", "lesson": "6.3" },
+  { "id": "flaky-test", "term": "flaky test", "explain": "Nestabilní test: se stejným kódem jednou projde a jednou spadne.", "analogy": "Pes, který míček někdy přinese a někdy ne. Nevíš, na čem jsi.", "lesson": "6.4" },
+  { "id": "reset-dat", "term": "reset dat", "explain": "Vrácení dat aplikace do výchozího stavu, aby každý test začínal stejně. V Barkleys: page.request.post('/api/test/reset').", "analogy": "Restart levelu ve hře: všechno je zase na svém místě.", "lesson": "6.4" },
+  { "id": "repeat-each", "term": "--repeat-each", "explain": "Přepínač, který spustí každý test víckrát za sebou. Odhalí nestabilní testy.", "analogy": "Hodit kostkou víckrát, abys poznala, jestli není cinknutá.", "lesson": "6.4" }
+]

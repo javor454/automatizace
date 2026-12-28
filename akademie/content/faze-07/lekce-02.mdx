@@ -1,0 +1,182 @@
+export const meta = { sections: 4 }
+
+export const konstanty = `
+const HESLO = 'Barkleys123!';
+const KLIENTKA = {
+  jmeno: 'Eva',
+  prijmeni: 'Nová',
+  telefon: '+420 777 111 222',
+  mesto: 'Praha',
+};
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill(HESLO);
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+});
+
+test('poradce vyplní formulář klientky', async ({ page }) => {
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Jméno', { exact: true }).fill(KLIENTKA.jmeno);
+  await page.getByLabel('Příjmení').fill(KLIENTKA.prijmeni);
+  await page.getByLabel('Telefon').fill(KLIENTKA.telefon);
+  await page.getByLabel('Město').fill(KLIENTKA.mesto);
+  // … ostatní pole stejně
+});
+`
+
+export const data = `
+// Pomocné funkce pro testovací data. Soubor: tests/data.ts
+
+// Vrátí platné rodné číslo ženy narozené v březnu 1990 (měsíc 03 + 50 = 53).
+export function noveRodneCislo(): string {
+  while (true) {
+    const den = String(1 + Math.floor(Math.random() * 28)).padStart(2, '0');
+    const poradi = String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+    const prvnichDevet = '9053' + den + poradi;
+    // Kontrolní číslice doplní číslo tak, aby celé bylo dělitelné 11.
+    const kontrolni = (11 - (Number(prvnichDevet) * 10) % 11) % 11;
+    if (kontrolni < 10) {
+      return '9053' + den + '/' + poradi + kontrolni;
+    }
+    // Vyšla by 10, a to není jedna číslice. Smyčka zkusí jiné náhodné číslo.
+  }
+}
+
+// Vrátí e-mail, který ještě nikdo nemá. Date.now() je počet milisekund od roku 1970.
+export function novyEmail(zaklad: string): string {
+  return zaklad + '.' + Date.now() + '@example.cz';
+}
+`
+
+export const pouziti = `
+import { test, expect } from '@playwright/test';
+import { noveRodneCislo, novyEmail } from '../data';
+
+test('poradce založí novou klientku', async ({ page }) => {
+  // přihlášení je v beforeEach
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Jméno', { exact: true }).fill('Eva');
+  await page.getByLabel('Příjmení').fill('Nová');
+  await page.getByLabel('Rodné číslo').fill(noveRodneCislo());
+  await page.getByLabel('E-mail').fill(novyEmail('eva.nova'));
+  // … ostatní pole, Uložit a ověření hlášky
+});
+`
+
+<Section n={1} title="Výklad: data na jednom místě">
+
+<Zofre mood="vysvetluje">
+Představ si, že se heslo testovacích účtů změní. V kolika testech bys ho přepisovala? Ve všech. A jeden bys určitě přehlédla. Proto dáváme data na **jedno místo**.
+</Zofre>
+
+<Term id="konstanta">Konstanta</Term> je proměnná, která se nemění. Píše se `const` a u testovacích dat se jméno často píše VELKÝMI písmeny, ať je hned vidět, že jde o data. Jako kontakt v telefonu: číslo změníš jednou a voláš správně odevšad.
+
+Víc údajů, které patří k sobě, dáš do <Term id="objekt">objektu</Term>. Je to krabička s přihrádkami. Každá přihrádka má štítek (`jmeno`, `telefon`) a hodnotu. K přihrádce se dostaneš přes tečku: `KLIENTKA.jmeno`.
+
+<Compare
+  title="Testovací data v test casu vs. kód"
+  steps={[
+    { text: 'Testovací data: heslo Barkleys123!', lines: [1] },
+    { text: 'Testovací data: klientka Eva Nová, +420 777 111 222, Praha', lines: [2, 3, 4, 5, 6, 7] },
+    { text: 'Předpoklad: přihlas se heslem z testovacích dat', lines: [12] },
+    { text: 'Krok: vyplň údaje klientky z testovacích dat', lines: [18, 19, 20, 21] },
+  ]}
+  code={konstanty}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: data, která se nikdy nepotkají">
+
+Některá data se ale opakovat **nesmí**. Rodné číslo smí mít v Barkleys jen jeden klient. Když test zakládá klientku pořád se stejným číslem, podruhé uslyší „Klient s tímto rodným číslem už existuje.“ To už znáš z lekce 6.4.
+
+Řešení: <Term id="unikatni-data">unikátní data</Term>. Test si při každém běhu vyrobí nové. Jako číslo lístku u přepážky: každý dostane jiné.
+
+U rodného čísla to má háček. Musí být **platné**: správné datum a celé desetimístné číslo dělitelné 11. Poslední číslice se proto nevymýšlí, ale dopočítá. Říká se jí <Term id="kontrolni-cislice">kontrolní číslice</Term>.
+
+**Příklad výpočtu:**
+
+1. Prvních devět číslic: `905315123` (žena, 15. 3. 1990, pořadí 123).
+2. Přidáme nulu na konec: `9053151230`.
+3. Zbytek po dělení 11 je **2**. V kódu se zbytek po dělení píše `%`.
+4. Do 11 chybí **9**. Kontrolní číslice je 9.
+5. Výsledek: `905315/1239`. Kontrola: 9 053 151 239 / 11 = 823 013 749, beze zbytku. ✔️
+
+Když by kontrolní číslice vyšla 10, číslo nejde použít a zkusíme jiné. Celé to dělá tahle funkce. Klikni na řádky:
+
+<CodeExplorer
+  id="1"
+  code={data}
+  notes={{
+    4: 'export znamená, že funkci smí použít i jiné soubory.',
+    5: 'Smyčka, která se opakuje, dokud funkce nevrátí výsledek.',
+    6: 'Náhodný den 1 až 28 (ten existuje v každém měsíci), doplněný nulou na dvě číslice.',
+    7: 'Náhodné pořadí 000 až 999.',
+    10: 'Výpočet kontrolní číslice: zbytek po dělení 11 a kolik chybí do 11.',
+    12: 'Hotové rodné číslo s lomítkem, například 905315/1239.',
+    20: 'Date.now() je pokaždé jiné číslo, takže e-mail se nikdy nezopakuje.',
+  }}
+  task={{ prompt: 'Na kterém řádku funkce vrací hotové rodné číslo?', answer: 12, hint: 'Hledej slovo return uvnitř první funkce.' }}
+/>
+
+Funkce bydlí v samostatném souboru `tests/data.ts`. Do testu si ji přivedeš přes <Term id="export-import">import</Term>:
+
+<CodeExplorer
+  code={pouziti}
+  notes={{
+    2: 'Ze souboru data.ts si vezmi dvě funkce. ../ znamená o složku výš (z tests/faze-07 do tests). Příponu .ts nepíšeš.',
+    9: 'Každý běh dostane nové platné rodné číslo.',
+    10: 'Z eva.nova vznikne třeba eva.nova.1766912345678@example.cz.',
+  }}
+/>
+
+A co **reset dat**? Ten taky pořád platí. Reset vrátí Barkleys do výchozího stavu, unikátní data zajistí, že se test nesrazí s ničím, co v aplikaci zůstalo. Nejjistější je obojí.
+
+</Section>
+
+<Section n={3} title="Zkus si: stálé, nebo pokaždé nové?">
+
+<Sort
+  id="1"
+  categories={['Konstanta', 'Pokaždé nové']}
+  items={[
+    { text: 'Heslo testovacích účtů', category: 'Konstanta' },
+    { text: 'Uživatelské jméno poradce', category: 'Konstanta' },
+    { text: 'Rodné číslo nově zakládaného klienta', category: 'Pokaždé nové' },
+    { text: 'E-mail nově zakládaného klienta', category: 'Pokaždé nové' },
+    { text: 'Očekávaný úrok ze 100 000 Kč', category: 'Konstanta' },
+    { text: 'Adresa stránky /klienti/novy', category: 'Konstanta' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Které rodné číslo je platné (celé desetimístné číslo je dělitelné 11)?"
+  options={[
+    { text: '905315/1239', correct: true, why: 'Ano. 9 053 151 239 / 11 = 823 013 749 beze zbytku.' },
+    { text: '905315/1238', why: 'Ne. Je o jedna menší než platné číslo, takže zbytek po dělení 11 je 10.' },
+    { text: '905315/1230', why: 'Ne. To je jen prvních devět číslic s nulou. Zbytek po dělení 11 je 2.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Konstanty** (`const HESLO = …`) drží data na jednom místě. Změníš je jednou.
+- Víc údajů k sobě dáš do **objektu** a čteš je přes tečku: `KLIENTKA.jmeno`.
+- Co musí být jedinečné (rodné číslo, e-mail), si test **vyrobí** při každém běhu.
+- Kontrolní číslice rodného čísla se dopočítá tak, aby celé číslo bylo dělitelné 11.
+- Pomocné funkce dáš do `tests/data.ts` s `export` a v testu je načteš přes `import`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně! Teď máš vlastní továrnu na klienty a nikdy se nepotkají. Příště napíšeš jeden test, který se sám spustí pro mnoho případů. 🐾
+</Zofre>
+
+</Section>

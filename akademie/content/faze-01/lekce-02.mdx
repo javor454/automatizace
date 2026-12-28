@@ -1,0 +1,122 @@
+export const meta = { sections: 4 }
+
+export const finder = `
+pwd
+ls
+cd automatizace
+cd tests
+cd ..
+`
+
+<Section n={1} title="Výklad: Finder, kterému píšeš vzkazy">
+
+<Zofre mood="vysvetluje">
+Terminál vypadá jako z filmu o hackerech. Ve skutečnosti je to jen Finder, kterému místo klikání píšeš, co má udělat.
+</Zofre>
+
+<Term id="terminal">Terminál</Term> je okno, kde počítač ovládáš psaním. Napíšeš <Term id="prikaz">příkaz</Term>, stiskneš **Enter** a počítač odpoví. Je to jako povel pro psa: „Sedni!“ a pes sedne. Ne vždycky na první pokus, ale počítač poslouchá líp než já.
+
+Terminál je vždycky „v nějaké složce“, stejně jako otevřené okno Finderu. Adrese složky se říká <Term id="cesta">cesta</Term>. Třeba `~/automatizace/tests` znamená: ve tvé domovské složce (to je ta vlnovka `~`) je složka `automatizace` a v ní `tests`.
+
+Na začátek ti stačí tři příkazy:
+
+- `pwd`: Kde jsem? Vypíše cestu ke složce, ve které právě jsi.
+- `ls`: Co tu je? Vypíše obsah složky.
+- `cd nazev`: Jdi do složky. `cd ..` tě vrátí o patro výš.
+
+Porovnej to s klikáním ve Finderu:
+
+<Compare
+  title="Finder vs. terminál"
+  steps={[
+    { text: 'Podívám se do horní lišty okna, ve které složce jsem', lines: [1] },
+    { text: 'Prohlédnu si soubory v okně', lines: [2] },
+    { text: 'Dvojklik na složku automatizace', lines: [3] },
+    { text: 'Dvojklik na složku tests', lines: [4] },
+    { text: 'Šipka zpět o složku výš', lines: [5] },
+  ]}
+  code={finder}
+/>
+
+</Section>
+
+<Section n={2} title="Zkus si: cvičný terminál">
+
+Tenhle terminál je jen na hraní, nic se v něm nemůže rozbít. Plň úkoly jeden po druhém. Když si nevíš rady, napiš `help`.
+
+<Terminal
+  id="1"
+  tasks={[
+    { prompt: 'Zjisti, kde právě jsi. Napiš pwd a stiskni Enter.', command: 'pwd' },
+    { prompt: 'Podívej se, co je v téhle složce: ls', command: 'ls' },
+    { prompt: 'Vejdi do projektu: cd automatizace', cwd: '~/automatizace' },
+    { prompt: 'Rozhlédni se po projektu: ls', command: 'ls', cwd: '~/automatizace' },
+    { prompt: 'Vejdi do složky s testy: cd tests', cwd: '~/automatizace/tests' },
+    { prompt: 'Vrať se o patro výš: cd ..', command: 'cd ..', cwd: '~/automatizace' },
+    { prompt: 'Zeptej se motoru na verzi: node -v', command: 'node -v' },
+  ]}
+/>
+
+<Tip title="Triky, které ušetří psaní">
+
+- Šipka **nahoru** vrátí předchozí příkaz.
+- Napiš začátek názvu složky (`cd aut`) a stiskni **Tab**. Terminál název dopíše sám. (V cvičném terminálu to nejde, ve skutečném ano.)
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Výklad: skutečný terminál a záchranná brzda">
+
+Skutečný terminál máš přímo ve VS Code:
+
+1. V horním menu klikni na **Terminal** a pak **New Terminal**.
+2. Dole se otevře panel s terminálem. Je rovnou ve složce projektu, takže `pwd` ukáže cestu končící na `automatizace`.
+
+Později tu budeš psát příkazy jako `npx playwright test`. To je příkaz z obchodu npm, který spustí všechny testy. Zatím si ho jen zapamatuj od vidění.
+
+**Ctrl + C je záchranná brzda.** Některé příkazy běží dlouho nebo pořád (třeba okno s testy). Když chceš běžící příkaz zastavit, klikni do terminálu a stiskni **Ctrl + C** (opravdu Ctrl, ne ⌘). Terminál se pak zase ukáže připravený na další příkaz.
+
+<Warning>
+
+Terminál nemá koš. Příkazy, které mažou soubory, ti v kurzu nikdy nedáme. Když ti někdo (i AI) poradí příkaz, kterému nerozumíš, nejdřív se zeptej, co dělá.
+
+</Warning>
+
+<Quiz
+  id="1"
+  question="Spustila jsi v terminálu příkaz a ten pořád běží. Jak ho zastavíš?"
+  options={[
+    { text: 'Kliknu do terminálu a stisknu Ctrl + C', correct: true, why: 'Přesně, to je záchranná brzda.' },
+    { text: 'Vypnu počítač', why: 'To je jako zastavit auto vyskočením. Stačí Ctrl + C.' },
+    { text: 'Stisknu ⌘ + C', why: 'To na Macu kopíruje text. Zastavení je Ctrl + C.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Jsi ve složce ~/automatizace/tests. Kde budeš po příkazu cd .. ?"
+  options={[
+    { text: 'V ~/automatizace', correct: true, why: 'Ano, dvě tečky znamenají o patro výš.' },
+    { text: 'V ~/automatizace/tests/..', why: 'Dvě tečky nejsou název složky, ale zkratka pro „o patro výš“.' },
+    { text: 'Na ploše', why: 'Plocha je jinde. Cesta tě vrátí jen o jednu složku výš.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Terminál je Finder ovládaný psaním: příkaz napíšeš a potvrdíš Enterem.
+- `pwd` = kde jsem, `ls` = co tu je, `cd` = jdi do složky, `cd ..` = o patro výš.
+- Ve VS Code ho otevřeš přes **Terminal → New Terminal**, běžící příkaz zastavíš **Ctrl + C**.
+
+</Summary>
+
+<Zofre mood="slavi">
+Terminál tě poslechl jako dobře vycvičený pes. Příště si založíš místo pro své portfolio na GitHubu. 🐾
+</Zofre>
+
+</Section>

@@ -1,0 +1,13 @@
+[
+  { "id": "matcher", "term": "matcher", "explain": "Část ověření za tečkou, která říká, co má platit: toBeVisible, toHaveText, toHaveURL…", "analogy": "Otázka, kterou položíš: Je to vidět? Je tam tenhle text?", "lesson": "5.1" },
+  { "id": "web-first-aserce", "term": "web-first aserce", "explain": "Ověření stránky přes await expect(lokátor)…, které zkouší znovu, dokud podmínka neplatí, nebo nevyprší limit.", "analogy": "Pes, který čeká u dveří, dokud nepřijdeš domů. Nekoukne jen jednou.", "lesson": "5.1" },
+  { "id": "auto-waiting", "term": "auto-waiting", "explain": "Playwright před akcí sám počká, až je prvek na stránce, vidět, v klidu a povolený.", "analogy": "Aport až ve chvíli, kdy míček dopadne.", "lesson": "5.2" },
+  { "id": "timeout", "term": "timeout", "explain": "Nejdelší doba, po kterou Playwright čeká. U expect je to 5 sekund. Když to nestihne, test spadne.", "analogy": "Ve hře odpočet času na kolo.", "lesson": "5.2" },
+  { "id": "latence", "term": "latence", "explain": "Zpoždění, než server odpoví. V Barkleys 0,3 až 1,2 sekundy, pokaždé jinak.", "analogy": "Jak dlouho trvá, než číšník přinese kafe.", "lesson": "5.2" },
+  { "id": "pevne-cekani", "term": "pevné čekání", "explain": "Čekání na pevný počet milisekund, třeba waitForTimeout(500). Je buď moc krátké, nebo moc dlouhé. Do testů nepatří.", "analogy": "Vytáhnout dort z trouby po 20 minutách, ať je upečený, nebo ne.", "lesson": "5.2" },
+  { "id": "negativni-test", "term": "negativní test", "explain": "Test, který schválně zadá špatná data a ověří, že je aplikace odmítne se správnou hláškou.", "analogy": "Zkouška vyhazovače: pustí dovnitř někoho bez vstupenky?", "lesson": "5.3" },
+  { "id": "validace", "term": "validace", "explain": "Kontrola, jestli zadaná data odpovídají pravidlům. Třeba jestli e-mail má zavináč.", "analogy": "Kontrola pasu na letišti.", "lesson": "5.3" },
+  { "id": "vlastni-zprava", "term": "vlastní zpráva", "explain": "Česká věta, kterou napíšeš do expect jako druhou věc: expect(lokátor, 'zpráva'). Když test spadne, uvidíš ji v chybě.", "analogy": "Jmenovka na krabičce s obědem.", "lesson": "5.4" },
+  { "id": "soft-aserce", "term": "soft asserce", "explain": "Ověření přes expect.soft. Při chybě test nezastaví, zapíše ji a pokračuje. Na konci je test červený se seznamem všech chyb.", "analogy": "Pečlivý inspektor, který projde celou kuchyni a pak odevzdá celý seznam.", "lesson": "5.4" },
+  { "id": "nezlomitelna-mezera", "term": "nezlomitelná mezera", "explain": "Speciální mezera, která vypadá jako obyčejná, ale nedovolí rozdělit text na dva řádky. Barkleys ji píše v částkách (4 000 Kč).", "analogy": "Dvojčata: vypadají stejně, ale jsou to dva různí lidé.", "lesson": "5.4" }
+]

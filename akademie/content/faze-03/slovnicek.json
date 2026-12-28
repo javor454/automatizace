@@ -1,0 +1,18 @@
+[
+  { "id": "promenna", "term": "proměnná", "explain": "Pojmenované místo v kódu, kam si uložíš hodnotu a později ji použiješ podle jména. Zakládá se slovem const.", "analogy": "Krabička se štítkem nebo Pokéball se jménem Pokémona.", "lesson": "3.1" },
+  { "id": "string", "term": "text (string)", "explain": "Hodnota složená ze znaků. V kódu je vždycky v uvozovkách: 'Praha'.", "analogy": "Cedulka s nápisem, kterou čteš písmeno po písmenu.", "lesson": "3.1" },
+  { "id": "cislo", "term": "číslo (number)", "explain": "Hodnota, se kterou se dá počítat. V kódu je bez uvozovek a bez mezer: 100000.", "analogy": "Počet granulí v misce.", "lesson": "3.1" },
+  { "id": "funkce", "term": "funkce", "explain": "Pojmenovaný postup, který se dá spustit kdykoliv znovu. Playwright ti jich dává spoustu hotových.", "analogy": "Recept v kuchařce.", "lesson": "3.2" },
+  { "id": "volani", "term": "volání funkce", "explain": "Spuštění funkce. Poznáš ho podle kulatých závorek za názvem: click().", "analogy": "Uvařit jídlo podle receptu.", "lesson": "3.2" },
+  { "id": "parametr", "term": "parametr", "explain": "Hodnota, kterou funkci předáš do závorek, aby věděla, s čím pracovat.", "analogy": "Suroviny do receptu.", "lesson": "3.2" },
+  { "id": "metoda", "term": "metoda", "explain": "Funkce, která patří k nějaké věci. Píše se za tečku: page.goto(…).", "analogy": "Pes umí sednout: pes.sedni().", "lesson": "3.2" },
+  { "id": "objekt", "term": "objekt", "explain": "Balíček pojmenovaných hodnot ve složených závorkách, třeba { name: 'Uložit' }. V testech slouží hlavně k upřesnění.", "analogy": "Lísteček k objednávce: bez cibule, s hranolkami.", "lesson": "3.2" },
+  { "id": "await", "term": "await", "explain": "Slovo před krokem, které říká: počkej, až krok doběhne, a teprve pak pokračuj. Píše se před akce a před expect.", "analogy": "Číšník počká, až kuchař dovaří, a teprve pak nese jídlo.", "lesson": "3.3" },
+  { "id": "async", "term": "async", "explain": "Označení funkce, uvnitř které se používá await. V hlavičce testu je vždycky.", "analogy": "Cedulka na receptu: tady se čeká, než něco dojde.", "lesson": "3.3" },
+  { "id": "import", "term": "import", "explain": "Řádek na začátku souboru, který si přinese nástroje z jiného místa, třeba test a expect z Playwrightu.", "analogy": "Balení batohu před výletem.", "lesson": "3.4" },
+  { "id": "page", "term": "page", "explain": "Okno prohlížeče, ve kterém test pracuje. Každý test dostane vlastní čisté okno.", "analogy": "Vodítko, za které test vede prohlížeč.", "lesson": "3.4" },
+  { "id": "lokator", "term": "lokátor", "explain": "Popis, podle kterého Playwright najde prvek na stránce, třeba page.getByLabel('Heslo').", "analogy": "Adresa na obálce. Říká, kam má pošťák dojít.", "lesson": "3.4" },
+  { "id": "akce", "term": "akce", "explain": "Co se s nalezeným prvkem udělá: click, fill, check, press.", "analogy": "Povel pro psa: sedni, lehni, aport.", "lesson": "3.4" },
+  { "id": "aserce", "term": "aserce (expect)", "explain": "Ověření, že výsledek odpovídá očekávání. Když neodpovídá, test zčervená.", "analogy": "Očekávaný výsledek z tvého test casu.", "lesson": "3.4" },
+  { "id": "komentar", "term": "komentář", "explain": "Poznámka v kódu pro lidi. Začíná // a počítač ji přeskočí.", "analogy": "Lepík v kuchařce: sem dej míň soli.", "lesson": "3.4" }
+]

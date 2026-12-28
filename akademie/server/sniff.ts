@@ -33,25 +33,30 @@ export async function sniff(path?: string | null): Promise<SniffSummary> {
     const out: SniffSummary = { total: all.tests.length, passed: all.tests.filter((t) => t.status === 'passed').length, broken: [], caught: [], activeBugs: active.length };
     for (const e of all.errors) out.broken.push({ id: '', file: '', line: 0, title: 'Spuštění testů', status: 'failed', durationMs: 0, error: { message: e }, translation: translate(e) });
 
-    const stillActive = new Set(active);
-    for (const t of all.tests.filter((x) => x.status !== 'passed' && x.status !== 'skipped')) {
-      emit('sniff', { phase: 'test', title: t.title });
+    // Batch the work: one clean run for all failing tests, then one run per active bug
+    // with every still-unexplained test (instead of tests × bugs single runs).
+    const failing = all.tests.filter((x) => x.status !== 'passed' && x.status !== 'skipped');
+    if (failing.length) {
+      emit('sniff', { phase: 'test', title: `Ověřuji ${failing.length} padajících testů bez bugů` });
       await resetData();
       await setFlags({ active: [], features });
-      const clean = await runTests([t.id], { label: 'Bez bugů' });
-      if (clean.tests.some((x) => x.status !== 'passed') || clean.tests.length === 0) {
+      const clean = await runTests(failing.map((t) => t.id), { label: 'Bez bugů' });
+      const cleanStatus = new Map(clean.tests.map((t) => [t.id, t.status]));
+      let unexplained = failing.filter((t) => cleanStatus.get(t.id) === 'passed');
+      for (const t of failing.filter((x) => cleanStatus.get(x.id) !== 'passed')) {
         out.broken.push({ ...t, translation: translate(t.error?.message ?? '') });
-        continue;
       }
-      for (const bug of [...stillActive]) {
+      for (const bug of active) {
+        if (!unexplained.length) break;
         await resetData();
         await setFlags({ active: [bug], features });
-        const withBug = await runTests([t.id], { label: `Stopa ${bug}` });
-        if (withBug.tests.some((x) => x.status !== 'passed')) {
+        const withBug = await runTests(unexplained.map((t) => t.id), { label: `Stopa ${bug}` });
+        const failed = new Set(withBug.tests.filter((x) => x.status !== 'passed').map((x) => x.id));
+        const catcher = unexplained.find((t) => failed.has(t.id));
+        if (catcher) {
           const meta = bugdex.find((b) => b.id === bug)!;
-          out.caught.push({ bug, name: meta.name, test: t.title, file: t.file, regression: phaseOfFile(t.file) < meta.phase });
-          stillActive.delete(bug);
-          break;
+          out.caught.push({ bug, name: meta.name, test: catcher.title, file: catcher.file, regression: phaseOfFile(catcher.file) < meta.phase });
+          unexplained = unexplained.filter((t) => !failed.has(t.id));
         }
       }
     }

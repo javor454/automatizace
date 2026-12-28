@@ -140,7 +140,7 @@ export async function checkPart(mission: Mission, part: Part): Promise<{ ok: boo
       const green = passed(run);
       for (const c of testCriteria) {
         if (c.type === 'tests-pass') {
-          const count = new Set(run.tests.map((t) => t.id)).size;
+          const count = new Set(run.tests.map((t) => `${t.id} ${t.title}`)).size;
           const extra = !green ? 'Některé testy neprošly, podívej se na výsledky níže.' : count < (c.min ?? 1) ? `Máš ${count}, potřebuješ aspoň ${c.min}.` : '';
           res(c, green && count >= (c.min ?? 1), extra);
         } else if (c.type === 'parametrized') {
@@ -159,6 +159,7 @@ export async function checkPart(mission: Mission, part: Part): Promise<{ ok: boo
         await resetData();
         await setFlags({ active: [], sabotage: [c.id!], features });
         const sab = await runTests([c.path ?? path], { label: 'Zkouška odolnosti' });
+        if (process.env.AKADEMIE_DEBUG) console.error(`[sabotage ${c.id}]`, sab.errors, sab.tests.map((t) => `${t.status} ${t.title}`));
         res(c, sab.tests.some((t) => t.status !== 'passed'));
       }
       await setFlags({ active: [], features });
@@ -186,7 +187,7 @@ export async function checkMission(missionId: string, partId: string) {
   if (result.ok && !entry.parts[part.id]) {
     entry.parts[part.id] = new Date().toISOString();
     if (mission.parts.length > 1) addXp(25, `Mise ${mission.id}: ${part.title}`);
-    if (part.onComplete === 'b21') {
+    if (part.onComplete === 'deploy-visual') {
       s.b21Triggered = true;
       emit('celebrate', { kind: 'deploy', text: 'Vývojáři nasadili novou verzi Barkleys. Pusť testy!' });
     }

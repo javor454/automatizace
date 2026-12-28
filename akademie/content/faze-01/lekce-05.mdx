@@ -1,0 +1,162 @@
+export const meta = { sections: 5 }
+
+export const ukazka = `
+import { test, expect } from '@playwright/test';
+
+test('poradce se přihlásí a uvidí pozdrav', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: parťák v editoru">
+
+<Zofre mood="vita">
+Doteď jsem na tebe mával z Akademie. Dnes se nastěhuju přímo do VS Code. Budu po ruce, kdykoli se zasekneš. Hlavně mi nezapomeň nechat misku s vodou.
+</Zofre>
+
+Ve VS Code budu bydlet jako <Term id="claude-code">Claude Code</Term>. Je to AI asistent: píšeš mu zprávy a on odpovídá. Zprávě nebo otázce pro AI se říká <Term id="prompt">prompt</Term>.
+
+**S čím ti pomůžu:**
+
+- vysvětlím pojem, který nechápeš, i potřetí, a pokaždé jinak,
+- přeložím chybovou hlášku do lidské řeči,
+- napovím, kde hledat, když se zasekneš,
+- podívám se na tvůj test a řeknu, co by šlo líp.
+
+**Co za tebe dělat nebudu:** psát řešení mise. Nejdřív dostaneš nápovědu, pak konkrétnější nápovědu a teprve když o to po třetí nápovědě výslovně požádáš, ukážu celé řešení.
+
+Proč? Je to jako návod ke hře. Když si přečteš, kudy přesně jít, level dohraješ, ale příště nevíš nic. Když na to přijdeš sama, zůstane ti to v hlavě.
+
+<Warning>
+
+Do chatu s AI nevkládej hesla ani data z práce (jména klientů, rodná čísla). Testovací údaje z Barkleys jsou v pořádku, ty jsou vymyšlené.
+
+</Warning>
+
+</Section>
+
+<Section n={2} title="Návod: pusť si Žofrého do VS Code">
+
+<Steps id="1">
+<Step title="Nainstaluj rozšíření Claude Code" check="claude-code-extension">
+
+1. Ve VS Code klikni vlevo na ikonu **čtyř čtverečků** (Extensions).
+2. Do vyhledávání napiš `Claude Code`.
+3. Vyber rozšíření **Claude Code** od vydavatele **Anthropic** (pozor na napodobeniny) a klikni na **Install**.
+
+Pak klikni tady na **Zkontrolovat**.
+
+</Step>
+<Step title="Otevři panel Claude Code">
+
+Vpravo nahoře v editoru (nad otevřeným souborem) se objevila nová ikona Claude Code. Klikni na ni. Otevře se panel pro psaní zpráv.
+
+Nevidíš ji? Stiskni **⌘ + Shift + P**, napiš `Claude Code` a vyber příkaz pro otevření panelu.
+
+</Step>
+<Step title="Přihlas se">
+
+Při prvním otevření tě Claude Code požádá o přihlášení. Klikni na přihlášení, otevře se prohlížeč. Přihlas se účtem, který ti připravil Jirka, a potvrď přístup. Pak se vrať do VS Code.
+
+Nevíš, jaký účet použít? Napiš Jirkovi.
+
+</Step>
+<Step title="Pozdrav mě">
+
+Do políčka dole v panelu napiš třeba:
+
+„Ahoj Žofré, jsem v lekci 1.5. Vysvětli mi jednou větou, co je fork.“
+
+Odešli Enterem a počkej na odpověď.
+
+</Step>
+</Steps>
+
+</Section>
+
+<Section n={3} title="Výklad: jak se ptát">
+
+Dobrá otázka je jako dobrá objednávka v restauraci. „Něco k jídlu“ dopadne všelijak. „Těstoviny bez česneku, prosím“ dopadne přesně.
+
+**Dobrá otázka obsahuje:**
+
+1. **Kde jsi:** lekce, mise nebo soubor.
+2. **Co se děje:** co jsi udělala a co se stalo (klidně vlož chybovou hlášku).
+3. **Co chceš:** vysvětlení, nápovědu, nebo kontrolu.
+
+Ukázka rozhovoru:
+
+> **Ty:** Ahoj Žofré, jsem v misi M1. Spustila jsem ukázkový test a zčervenal. Hláška říká „Timeout“. Napověz mi, kde hledat, řešení mi zatím neříkej.
+>
+> **Žofré:** Haf, pojďme na to. Timeout znamená, že test na něco čekal a nedočkal se. Co myslíš, na co mohl čekat? Mrkni do Akademie nahoru: běží Barkleys? 🟢
+
+Všimni si: neřekl jsem „udělej tohle“. Položil jsem otázku a ukázal směr. Na zbytek přijdeš sama, a to je přesně ono.
+
+**Ptej se na konkrétní řádek.** Když v souboru označíš řádky myší, uvidím je i já. Pak stačí napsat „Co dělá tenhle řádek?“. Najeď na otázky vlevo:
+
+<Compare
+  title="Otázky na konkrétní řádek"
+  steps={[
+    { text: '„Proč tady je lomítko a ne celá adresa?“', lines: [4] },
+    { text: '„Co dělá fill?“', lines: [5, 6] },
+    { text: '„Jak test pozná, že přihlášení dopadlo dobře?“', lines: [8] },
+  ]}
+  code={ukazka}
+/>
+
+Odpovědi zatím nepotřebuješ, číst kód se naučíš ve fázi 3. Jde o to, že se můžeš ptát úplně na cokoli.
+
+**Tlačítko „Zeptej se Žofrého“.** V Akademii ho najdeš u lekcí, u misí i u testů, které neprošly. Klikneš a Akademie zkopíruje hotovou otázku i s tím, kde jsi a co se stalo. Ve VS Code ji pak jen vložíš do panelu Claude Code (**⌘ + V**) a odešleš.
+
+</Section>
+
+<Section n={4} title="Zkus si: dobrá otázka">
+
+<Quiz
+  id="1"
+  question="Která otázka pro Žofrého je nejlepší?"
+  options={[
+    { text: 'Jsem v misi M1, test zčervenal s hláškou „Timeout“. Napověz mi, kde hledat.', correct: true, why: 'Ano. Víme, kde jsi, co se stalo a co chceš.' },
+    { text: 'Nefunguje to.', why: 'Co nefunguje? Bez souvislostí můžu jen hádat.' },
+    { text: 'Napiš mi celou misi.', why: 'To neudělám. Mise je tvůj trénink. Rád ale napovím.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Proč ti Žofré nejdřív jen napovídá a řešení neřekne hned?"
+  options={[
+    { text: 'Protože to, na co přijdu sama, si zapamatuju', correct: true, why: 'Přesně. Jako hra bez návodu: dá to víc práce, ale pak to opravdu umíš.' },
+    { text: 'Protože řešení nezná', why: 'Zná. Jen ti chce dát šanci přijít na to sama.' },
+    { text: 'Protože je líný', why: 'Trochu možná, kolena už nejsou, co bývala. Ale tohle je schválně kvůli tvému učení.' },
+  ]}
+/>
+
+<Tip>
+
+I AI se může splést. Když ti odpověď nedává smysl, řekni to: „Tomu nerozumím“ nebo „Tohle mi nefunguje“. Ověřuj si to stejně jako výsledek každého testu.
+
+</Tip>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- Žofré bydlí ve VS Code jako rozšíření **Claude Code**.
+- Dobrá otázka: kde jsi, co se děje, co chceš.
+- Žofré nejdřív napovídá, celé řešení ukáže až na výslovnou žádost po třetí nápovědě.
+- Tlačítko **Zeptej se Žofrého** v Akademii zkopíruje hotovou otázku, stačí ji vložit.
+
+</Summary>
+
+<Zofre mood="slavi">
+Jsem u tebe v editoru! Příště spolu spustíme tvůj první test. Já se budu dívat a ty budeš mačkat. 🐾
+</Zofre>
+
+</Section>

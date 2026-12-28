@@ -1,0 +1,124 @@
+export const meta = { sections: 4 }
+
+export const prihlaseni = `
+test('poradce se přihlásí', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await expect(page.getByLabel('Uživatelské jméno')).toHaveValue('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page).toHaveURL('/prehled');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Přehled');
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+export const hledani = `
+await page.getByLabel('Hledat klienta').fill('Dvořáková');
+await page.getByRole('button', { name: 'Hledat' }).click();
+
+// V tabulce zůstal přesně jeden řádek
+await expect(page.getByTestId('client-row')).toHaveCount(1);
+
+// V řádku je klientka Dvořáková (stačí část textu)
+await expect(page.getByTestId('client-row')).toContainText('Dvořáková');
+
+// V poli pro hledání pořád zůstal hledaný text
+await expect(page.getByLabel('Hledat klienta')).toHaveValue('Dvořáková');
+`
+
+<Section n={1} title="Výklad: test bez ověření není test">
+
+<Zofre mood="vita">
+Vítej ve Strážní věži! Odsud se hlídá, aby Barkleys dělala, co slibuje Zadání. A hlídat znamená **ověřovat**. 🏰
+</Zofre>
+
+Představ si, že robot proklikne celý formulář, ale nikdo se nepodívá, co se stalo. Test pak projde, i kdyby aplikace ukázala chybu. Takový test je jako pes, který hlídá dům se zavřenýma očima.
+
+Ověření se v Playwrightu píše přes `expect`. Z fáze 3 víš, že se mu říká <Term id="aserce">aserce</Term>. Je to **očekávaný výsledek** z tvého test casu.
+
+<Compare
+  steps={[
+    { text: 'Otevři přihlášení a vyplň uživatelské jméno poradce', lines: [2, 3] },
+    { text: 'Očekávaný výsledek: v poli je opravdu poradce', lines: [4] },
+    { text: 'Vyplň heslo a klikni na Přihlásit se', lines: [5, 6] },
+    { text: 'Očekávaný výsledek: adresa je /prehled', lines: [7] },
+    { text: 'Očekávaný výsledek: hlavní nadpis je Přehled', lines: [8] },
+    { text: 'Očekávaný výsledek: v hlavičce je Dobrý den, Petra', lines: [9] },
+  ]}
+  code={prihlaseni}
+/>
+
+Každé ověření má stejný tvar: `await expect(co).jak(hodnota)`. Tomu „jak“ se říká <Term id="matcher">matcher</Term>.
+
+</Section>
+
+<Section n={2} title="Výklad: nejužitečnější kontroly">
+
+Asercím, které se dívají na stránku, se říká <Term id="web-first-aserce">web-first aserce</Term>. Mají jednu skvělou vlastnost: **když to hned nesedí, chvíli zkoušejí znovu** (až 5 sekund). Stránka tak má čas se načíst.
+
+- `toBeVisible()`: prvek je vidět. *Pozdrav se ukázal.*
+- `toHaveText('…')`: prvek má přesně tenhle text. *Nadpis je Přehled.*
+- `toContainText('…')`: prvek obsahuje tenhle text (stačí část).
+- `toHaveURL('…')`: prohlížeč je na téhle adrese. Pozor, píše se `expect(page)`, ne lokátor.
+- `toHaveValue('…')`: v poli je tahle hodnota. *Hodí se u formulářů.*
+- `toHaveCount(n)`: lokátor najde přesně n prvků. *Po hledání zůstal jeden řádek.*
+
+<CodeExplorer
+  id="1"
+  code={hledani}
+  notes={{
+    5: 'toHaveCount počká, až se výsledky hledání načtou a zůstane jeden řádek.',
+    8: 'toContainText: stačí, že řádek obsahuje příjmení. Celý řádek má i rodné číslo, e-mail a další.',
+    11: 'toHaveValue kontroluje, co je napsané uvnitř pole.',
+  }}
+/>
+
+<Tip title="Znáš z nahrávání">
+Ve fázi 2 jsi při nahrávání klikala na **Assert text** nebo **Assert visibility**. Playwright z toho vyrobil právě `toContainText` a `toBeVisible`.
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: vyber správnou kontrolu">
+
+<Sort
+  id="1"
+  categories={['toBeVisible', 'toHaveText', 'toHaveURL', 'toHaveValue', 'toHaveCount']}
+  items={[
+    { text: 'Po přihlášení je vidět tlačítko Odhlásit se', category: 'toBeVisible' },
+    { text: 'Hláška po uložení zní přesně „Klient Klára Malinová byl založen.“', category: 'toHaveText' },
+    { text: 'Po přihlášení je prohlížeč na adrese /prehled', category: 'toHaveURL' },
+    { text: 'V poli Hledat klienta zůstalo Dvořáková', category: 'toHaveValue' },
+    { text: 'Po hledání je v tabulce jediný řádek', category: 'toHaveCount' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Který zápis ověří, že jsi po přihlášení na přehledu?"
+  options={[
+    { text: "await expect(page).toHaveURL('/prehled');", correct: true, why: 'Ano. Adresa patří celé stránce, proto expect(page).' },
+    { text: "await expect(page.getByText('/prehled')).toBeVisible();", why: 'Tohle hledá text /prehled na stránce. Adresa ale není v obsahu stránky, je nahoře v prohlížeči.' },
+    { text: "expect(page).toHaveURL('/prehled');", why: 'Skoro! Chybí await. Bez něj test na výsledek nepočká.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Bez ověření není test. Ověření = očekávaný výsledek z test casu.
+- Tvar: `await expect(lokátor).matcher(hodnota)`.
+- Web-first aserce zkoušejí znovu, dokud to nesedí (až 5 s).
+- Hlavní matchery: `toBeVisible`, `toHaveText`, `toContainText`, `toHaveURL`, `toHaveValue`, `toHaveCount`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně, strážkyně! Teď víš, jak se ptát „je to opravdu tak?“. Příště zjistíš, proč Playwright umí počkat přesně tak dlouho, jak je potřeba. ⏳
+</Zofre>
+
+</Section>

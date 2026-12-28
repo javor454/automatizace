@@ -1,0 +1,100 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: výbava na výlet">
+
+<Zofre mood="vita">
+Vítej v Dílně pod sopkou! Než vyrazíme, podíváme se, co máš v batohu. Dobrá zpráva: sbalil ti ho Jirka, takže nic instalovat nemusíš. Jen se seznámíš s nářadím.
+</Zofre>
+
+Na výlet potřebuješ batoh, dopravu a obchod, kde dokoupíš, co chybí. V automatizaci je to podobné:
+
+- **Batoh = <Term id="vscode">VS Code</Term>.** Program, ve kterém budeš mít testy, spouštět je a povídat si se mnou. Tvoje hlavní pracovní místo.
+- **Doprava = <Term id="nodejs">Node.js</Term>.** Neviditelný motor. Testy jsou napsané v jazyce TypeScript a Node.js je umí spustit. Je to jako herní konzole: hra bez ní nepoběží.
+- **Obchod = <Term id="npm">npm</Term>.** Obchod s hotovými nástroji. Odtud se stáhl i Playwright, robot, který bude proklikávat tvoje testy. Nemusíš si stan šít sama, prostě si ho koupíš.
+
+VS Code se dá navíc vylepšovat pomocí <Term id="rozsireni">rozšíření</Term>. Je to jako nový útok, který se tvůj Pokémon naučí. Jirka ti už přidal rozšíření Playwright (spouštění testů jedním klikem) a v lekci 1.5 si sama přidáš mě, Žofrého.
+
+Jak to spolu hraje dohromady:
+
+<Animation name="test-run" />
+
+Ve VS Code test napíšeš nebo nahraješ, Node.js ho spustí a Playwright podle něj ovládá prohlížeč. Ty se jen díváš, jestli to dopadne zeleně.
+
+</Section>
+
+<Section n={2} title="Zkus si: prohlídka VS Code">
+
+Otevři si VS Code s projektem. Tlačítko níže ho otevře rovnou ve složce s testy.
+
+<OpenInVSCode path="tests" />
+
+<Steps id="1">
+<Step title="Zkontroluj motor (Node.js)" check="node-installed">
+
+Akademie se podívá, jestli Node.js na tvém Macu běží. Klikni na **Zkontrolovat**.
+
+</Step>
+<Step title="Zkontroluj, že Akademie najde VS Code" check="vscode-cli">
+
+Akademie si umí s VS Code povídat (třeba aby zjistila, jestli máš nainstalované rozšíření). Klikni na **Zkontrolovat**.
+
+</Step>
+<Step title="Najdi průzkumníka souborů">
+
+Úplně vlevo ve VS Code je svislá lišta s ikonami. První ikona (dva listy papíru) je **Explorer**. Ukáže složky a soubory projektu. Najdi složku `tests` a v ní `faze-01`. Tam bydlí tvůj první test.
+
+</Step>
+<Step title="Najdi baňku a čtverečky">
+
+Na stejné liště najdi ikonu **baňky** (Testing). Odtud budeš spouštět testy. Pak najdi ikonu ze **čtyř čtverečků** (Extensions). Tady se instalují rozšíření.
+
+</Step>
+</Steps>
+
+<Tip>
+
+Když se v liště ztratíš, najeď myší na ikonu a chvíli počkej. Objeví se její název.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: co je co?">
+
+<Quiz
+  id="1"
+  question="Co je npm?"
+  options={[
+    { text: 'Obchod s hotovými nástroji, odkud se stáhl například Playwright', correct: true, why: 'Přesně. Nástroje se nemusí psát od nuly, stáhnou se z npm.' },
+    { text: 'Program, ve kterém píšeš testy', why: 'To je VS Code, tvůj batoh s nářadím.' },
+    { text: 'Webová stránka s tvým portfoliem', why: 'Portfolio bude na GitHubu, ten přijde v lekci 1.3.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Proč potřebuješ Node.js, i když ho nikdy neuvidíš?"
+  options={[
+    { text: 'Spouští testy. Bez něj by robot nevyrazil', correct: true, why: 'Ano. Je to jako herní konzole, bez které hra nepoběží.' },
+    { text: 'Hlídá, aby se ti nerozbil počítač', why: 'To ne. Node.js jen umí spustit kód, tedy i tvoje testy.' },
+    { text: 'Je to prohlížeč, ve kterém běží Barkleys', why: 'Prohlížeč ovládá Playwright. Node.js je motor, na kterém Playwright jede.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **VS Code** je tvoje pracovní místo: soubory vlevo v Exploreru, testy pod baňkou.
+- **Node.js** testy spouští, **npm** je obchod s nástroji, jako je Playwright.
+- **Rozšíření** přidávají VS Code nové schopnosti.
+
+</Summary>
+
+<Zofre mood="slavi">
+Batoh máš prohlédnutý. Příště tě naučím terminál. Neboj, nekouše. Na rozdíl ode mě, když mi někdo sahá na pamlsky. 🦴
+</Zofre>
+
+</Section>

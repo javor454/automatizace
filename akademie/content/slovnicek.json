@@ -12,5 +12,901 @@
     "explain": "Test case zapsaný jako kód, který umí spustit počítač.",
     "analogy": "Recept přeložený pro kuchařského robota.",
     "lesson": "0.1"
+  },
+  {
+    "id": "regresni-test",
+    "term": "regresní test",
+    "explain": "Test, který po každé změně aplikace hlídá, že se nerozbilo nic, co už fungovalo.",
+    "analogy": "Jako kontrola, že máš po každém přestupu na letišti pořád všechna zavazadla.",
+    "lesson": "0.2"
+  },
+  {
+    "id": "pruzkumne-testovani",
+    "term": "průzkumné testování",
+    "explain": "Testování bez předem sepsaných kroků. Zkoumáš aplikaci, zkoušíš nečekané věci a sleduješ, co se stane.",
+    "analogy": "Jako procházet nové město bez mapy a objevovat zapadlé uličky.",
+    "lesson": "0.2"
+  },
+  {
+    "id": "testovaci-pyramida",
+    "term": "testovací pyramida",
+    "explain": "Pravidlo, kolik testů jakého druhu mít: hodně malých a rychlých dole, málo velkých a pomalých nahoře.",
+    "analogy": "Jako v kuchyni: ochutnáš každou surovinu, pak omáčku a nakonec jednou celé menu.",
+    "lesson": "0.2"
+  },
+  {
+    "id": "e2e-test",
+    "term": "end-to-end test (E2E)",
+    "explain": "Test, který projde celou cestu uživatele přes prohlížeč, od začátku do konce.",
+    "analogy": "Jako zkušební večeře: host přijde, objedná, sní a zaplatí.",
+    "lesson": "0.2"
+  },
+  {
+    "id": "vscode",
+    "term": "VS Code",
+    "explain": "Program na psaní a spouštění kódu. Tvoje hlavní pracovní místo.",
+    "analogy": "Jako batoh na výlet: všechno nářadí máš na jednom místě.",
+    "lesson": "1.1"
+  },
+  {
+    "id": "nodejs",
+    "term": "Node.js",
+    "explain": "Program, který umí spustit kód v JavaScriptu a TypeScriptu mimo prohlížeč. Bez něj by testy neběžely.",
+    "analogy": "Jako herní konzole: hra (tvoje testy) bez ní nepoběží.",
+    "lesson": "1.1"
+  },
+  {
+    "id": "npm",
+    "term": "npm",
+    "explain": "Obchod s hotovými nástroji (balíčky) pro Node.js. Odtud se stahuje i Playwright.",
+    "analogy": "Jako obchod s outdoorovým vybavením: nemusíš si stan šít sama.",
+    "lesson": "1.1"
+  },
+  {
+    "id": "rozsireni",
+    "term": "rozšíření",
+    "explain": "Doplněk, který do VS Code přidá novou schopnost, třeba spouštění testů nebo AI parťáka.",
+    "analogy": "Jako nový útok, který se tvůj Pokémon naučí.",
+    "lesson": "1.1"
+  },
+  {
+    "id": "terminal",
+    "term": "terminál",
+    "explain": "Okno, kde počítač ovládáš psaním příkazů místo klikání.",
+    "analogy": "Jako Finder, kterému píšeš vzkazy.",
+    "lesson": "1.2"
+  },
+  {
+    "id": "prikaz",
+    "term": "příkaz",
+    "explain": "Krátké slovo (a případně upřesnění), které napíšeš do terminálu a potvrdíš Enterem.",
+    "analogy": "Jako povel pro psa: Sedni! Lehni!",
+    "lesson": "1.2"
+  },
+  {
+    "id": "cesta",
+    "term": "cesta",
+    "explain": "Adresa složky nebo souboru v počítači, třeba ~/automatizace/tests.",
+    "analogy": "Jako adresa na obálce: město, ulice, číslo domu.",
+    "lesson": "1.2"
+  },
+  {
+    "id": "github",
+    "term": "GitHub",
+    "explain": "Web, kde lidé ukládají a sdílejí své projekty. Bude tam i tvoje portfolio.",
+    "analogy": "Jako cloud pro uložené pozice ze hry, jen pro kód.",
+    "lesson": "1.3"
+  },
+  {
+    "id": "repozitar",
+    "term": "repozitář (repo)",
+    "explain": "Složka s projektem, která si pamatuje celou historii změn.",
+    "analogy": "Jako kuchařka, ve které vidíš i všechny starší verze receptů.",
+    "lesson": "1.3"
+  },
+  {
+    "id": "fork",
+    "term": "fork",
+    "explain": "Tvoje vlastní kopie cizího repozitáře na GitHubu. Můžeš v ní dělat, co chceš, originál se nezmění.",
+    "analogy": "Jako vlastní kopie hry s tvým uloženým postupem.",
+    "lesson": "1.3"
+  },
+  {
+    "id": "noreply-email",
+    "term": "noreply e-mail",
+    "explain": "Zástupná adresa od GitHubu, kterou podepisuješ změny, aby tvůj skutečný e-mail nebyl veřejně vidět.",
+    "analogy": "Jako P. O. Box místo adresy bytu.",
+    "lesson": "1.3"
+  },
+  {
+    "id": "git",
+    "term": "git",
+    "explain": "Nástroj, který hlídá historii změn v projektu a umí je posílat na GitHub.",
+    "analogy": "Jako systém ukládání ve hře, který si pamatuje každou pozici.",
+    "lesson": "1.4"
+  },
+  {
+    "id": "commit",
+    "term": "commit",
+    "explain": "Uložení změn v projektu s krátkým popiskem, co se změnilo.",
+    "analogy": "Jako uložení pozice ve hře u ohniště.",
+    "lesson": "1.4"
+  },
+  {
+    "id": "push",
+    "term": "push",
+    "explain": "Odeslání tvých commitů z počítače na GitHub.",
+    "analogy": "Jako nahrání uložené pozice do cloudu, aby nezmizela.",
+    "lesson": "1.4"
+  },
+  {
+    "id": "claude-code",
+    "term": "Claude Code",
+    "explain": "AI asistent, který běží ve VS Code. V Akademii vystupuje jako Žofré.",
+    "analogy": "Jako zkušený průvodce, který jde na výlet s tebou.",
+    "lesson": "1.5"
+  },
+  {
+    "id": "prompt",
+    "term": "prompt",
+    "explain": "Zpráva nebo otázka, kterou napíšeš AI asistentovi.",
+    "analogy": "Jako objednávka u číšníka: čím přesnější, tím lepší jídlo dostaneš.",
+    "lesson": "1.5"
+  },
+  {
+    "id": "playwright",
+    "term": "Playwright",
+    "explain": "Nástroj, který podle skriptu ovládá prohlížeč: kliká, píše a kontroluje výsledky.",
+    "analogy": "Jako robot, který za tebe proklikává test case.",
+    "lesson": "1.6"
+  },
+  {
+    "id": "spec-soubor",
+    "term": "spec soubor",
+    "explain": "Soubor s testy. Jeho jméno končí na .spec.ts, podle toho ho Playwright pozná.",
+    "analogy": "Jako sešit s test casy, jen pro robota.",
+    "lesson": "1.6"
+  },
+  {
+    "id": "codegen",
+    "term": "codegen",
+    "explain": "Nahrávání testu: klikáš v prohlížeči a Playwright ke každému kroku napíše řádek kódu.",
+    "analogy": "Jako kameraman, který natáčí, co děláš, a rovnou píše scénář.",
+    "lesson": "2.1"
+  },
+  {
+    "id": "overeni",
+    "term": "ověření (assert)",
+    "explain": "Krok testu, který zkontroluje očekávaný výsledek. Bez něj test jen kliká a nic nehlídá.",
+    "analogy": "Jako když po uvaření ochutnáš, jestli jídlo chutná, jak má.",
+    "lesson": "2.1"
+  },
+  {
+    "id": "ui-mode",
+    "term": "UI mode",
+    "explain": "Okno Playwrightu, kde spouštíš testy a vidíš každý krok, včetně toho, jak stránka v tu chvíli vypadala.",
+    "analogy": "Jako režisérský pult: vidíš každý záběr a můžeš ho přehrát znovu.",
+    "lesson": "2.2"
+  },
+  {
+    "id": "casova-osa",
+    "term": "časová osa",
+    "explain": "Pruh s malými obrázky stránky v pořadí, jak test běžel.",
+    "analogy": "Jako filmový pás: políčko po políčku.",
+    "lesson": "2.2"
+  },
+  {
+    "id": "trace",
+    "term": "trace",
+    "explain": "Podrobný záznam jednoho běhu testu: kroky, obrázky stránky, komunikace se serverem i chyby.",
+    "analogy": "Jako záznam ze hry nebo černá skříňka v letadle.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "snapshot",
+    "term": "snapshot",
+    "explain": "Momentka stránky v určitém kroku testu. V trace si ji můžeš prohlédnout a proklikat.",
+    "analogy": "Jako fotka z dovolené: přesně tak to tam v tu chvíli vypadalo.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "sitovy-pozadavek",
+    "term": "síťový požadavek",
+    "explain": "Zpráva, kterou prohlížeč pošle serveru (a odpověď, která přijde zpátky), třeba při uložení formuláře.",
+    "analogy": "Jako objednávka, kterou číšník nese do kuchyně, a talíř, který přinese zpátky.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "cmuchani",
+    "term": "chycený bug",
+    "explain": "Bug, na který existuje test: se schovaným bugem zčervená a po opravě zezelená. Akademie to ověří čmucháním.",
+    "analogy": "Jako chycený Pokémon v Pokédexu: máš důkaz, že jsi ho opravdu potkala.",
+    "lesson": "2.3"
+  },
+  {
+    "id": "promenna",
+    "term": "proměnná",
+    "explain": "Pojmenované místo v kódu, kam si uložíš hodnotu a později ji použiješ podle jména. Zakládá se slovem const.",
+    "analogy": "Krabička se štítkem nebo Pokéball se jménem Pokémona.",
+    "lesson": "3.1"
+  },
+  {
+    "id": "string",
+    "term": "text (string)",
+    "explain": "Hodnota složená ze znaků. V kódu je vždycky v uvozovkách: 'Praha'.",
+    "analogy": "Cedulka s nápisem, kterou čteš písmeno po písmenu.",
+    "lesson": "3.1"
+  },
+  {
+    "id": "cislo",
+    "term": "číslo (number)",
+    "explain": "Hodnota, se kterou se dá počítat. V kódu je bez uvozovek a bez mezer: 100000.",
+    "analogy": "Počet granulí v misce.",
+    "lesson": "3.1"
+  },
+  {
+    "id": "funkce",
+    "term": "funkce",
+    "explain": "Pojmenovaný postup, který se dá spustit kdykoliv znovu. Playwright ti jich dává spoustu hotových.",
+    "analogy": "Recept v kuchařce.",
+    "lesson": "3.2"
+  },
+  {
+    "id": "volani",
+    "term": "volání funkce",
+    "explain": "Spuštění funkce. Poznáš ho podle kulatých závorek za názvem: click().",
+    "analogy": "Uvařit jídlo podle receptu.",
+    "lesson": "3.2"
+  },
+  {
+    "id": "parametr",
+    "term": "parametr",
+    "explain": "Hodnota, kterou funkci předáš do závorek, aby věděla, s čím pracovat.",
+    "analogy": "Suroviny do receptu.",
+    "lesson": "3.2"
+  },
+  {
+    "id": "metoda",
+    "term": "metoda",
+    "explain": "Funkce, která patří k nějaké věci. Píše se za tečku: page.goto(…).",
+    "analogy": "Pes umí sednout: pes.sedni().",
+    "lesson": "3.2"
+  },
+  {
+    "id": "objekt",
+    "term": "objekt",
+    "explain": "Balíček pojmenovaných hodnot ve složených závorkách, třeba { name: 'Uložit' }. V testech slouží hlavně k upřesnění.",
+    "analogy": "Lísteček k objednávce: bez cibule, s hranolkami.",
+    "lesson": "3.2"
+  },
+  {
+    "id": "await",
+    "term": "await",
+    "explain": "Slovo před krokem, které říká: počkej, až krok doběhne, a teprve pak pokračuj. Píše se před akce a před expect.",
+    "analogy": "Číšník počká, až kuchař dovaří, a teprve pak nese jídlo.",
+    "lesson": "3.3"
+  },
+  {
+    "id": "async",
+    "term": "async",
+    "explain": "Označení funkce, uvnitř které se používá await. V hlavičce testu je vždycky.",
+    "analogy": "Cedulka na receptu: tady se čeká, než něco dojde.",
+    "lesson": "3.3"
+  },
+  {
+    "id": "import",
+    "term": "import",
+    "explain": "Řádek na začátku souboru, který si přinese nástroje z jiného místa, třeba test a expect z Playwrightu.",
+    "analogy": "Balení batohu před výletem.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "page",
+    "term": "page",
+    "explain": "Okno prohlížeče, ve kterém test pracuje. Každý test dostane vlastní čisté okno.",
+    "analogy": "Vodítko, za které test vede prohlížeč.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "lokator",
+    "term": "lokátor",
+    "explain": "Popis, podle kterého Playwright najde prvek na stránce, třeba page.getByLabel('Heslo').",
+    "analogy": "Adresa na obálce. Říká, kam má pošťák dojít.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "akce",
+    "term": "akce",
+    "explain": "Co se s nalezeným prvkem udělá: click, fill, check, press.",
+    "analogy": "Povel pro psa: sedni, lehni, aport.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "aserce",
+    "term": "aserce (expect)",
+    "explain": "Ověření, že výsledek odpovídá očekávání. Když neodpovídá, test zčervená.",
+    "analogy": "Očekávaný výsledek z tvého test casu.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "komentar",
+    "term": "komentář",
+    "explain": "Poznámka v kódu pro lidi. Začíná // a počítač ji přeskočí.",
+    "analogy": "Lepík v kuchařce: sem dej míň soli.",
+    "lesson": "3.4"
+  },
+  {
+    "id": "css-selektor",
+    "term": "CSS selektor",
+    "explain": "Technický popis prvku podle vzhledu a stavby stránky (třídy, pořadí, zanoření). V testech je křehký.",
+    "analogy": "Třetí pes zleva. Stačí, aby se jeden pohnul.",
+    "lesson": "4.1"
+  },
+  {
+    "id": "stabilni-lokator",
+    "term": "stabilní lokátor",
+    "explain": "Lokátor, který hledá prvek podle toho, co to je a jak se jmenuje. Přežije změny vzhledu.",
+    "analogy": "Zlatý retrívr Ben s červeným obojkem. Najdeš ho, ať běhá kdekoliv.",
+    "lesson": "4.1"
+  },
+  {
+    "id": "falesny-poplach",
+    "term": "falešný poplach",
+    "explain": "Test zčervená, i když aplikace funguje. Typicky kvůli křehkému lokátoru.",
+    "analogy": "Pes, který štěká na každý list ve větru.",
+    "lesson": "4.1"
+  },
+  {
+    "id": "role",
+    "term": "role",
+    "explain": "Druh prvku na stránce: button, link, textbox, checkbox, heading, row… Podle ní hledá getByRole.",
+    "analogy": "Povolání ve hře: bojovník, mág, léčitel.",
+    "lesson": "4.2"
+  },
+  {
+    "id": "pristupne-jmeno",
+    "term": "přístupné jméno",
+    "explain": "Jméno prvku, které čte čtečka obrazovky. Většinou viditelný text nebo popisek. getByRole ho porovnává s volbou name.",
+    "analogy": "Jmenovka na obojku.",
+    "lesson": "4.2"
+  },
+  {
+    "id": "test-id",
+    "term": "test id",
+    "explain": "Neviditelná značka data-testid, kterou vývojář přidá prvku pro testy. Hledá se přes getByTestId.",
+    "analogy": "Čip pod kůží psa. Zvenku ho nevidíš, ale čtečka ho najde.",
+    "lesson": "4.2"
+  },
+  {
+    "id": "strict-mode",
+    "term": "strict mode",
+    "explain": "Pravidlo Playwrightu: akce jako click potřebuje lokátor, který najde přesně jeden prvek. Jinak test spadne.",
+    "analogy": "Číšník se zeptá: Která Jana? Máme tu tři.",
+    "lesson": "4.2"
+  },
+  {
+    "id": "pick-locator",
+    "term": "Pick locator",
+    "explain": "Nástroj v rozšíření Playwright pro VS Code. Ukážeš na prvek v prohlížeči a dostaneš jeho lokátor.",
+    "analogy": "Navigace v autě. Většinou poradí dobře, ale cíl hlídáš ty.",
+    "lesson": "4.3"
+  },
+  {
+    "id": "devtools",
+    "term": "DevTools",
+    "explain": "Nástroje pro vývojáře v prohlížeči. Ukážou kód stránky a v záložce Accessibility roli a přístupné jméno prvku.",
+    "analogy": "Rentgen u veterináře.",
+    "lesson": "4.3"
+  },
+  {
+    "id": "filter",
+    "term": "filter",
+    "explain": "Zúžení lokátoru, třeba .filter({ hasText: 'Dvořáková' }) nechá jen prvky s tímto textem.",
+    "analogy": "Sítko na těstoviny.",
+    "lesson": "4.4"
+  },
+  {
+    "id": "matcher",
+    "term": "matcher",
+    "explain": "Část ověření za tečkou, která říká, co má platit: toBeVisible, toHaveText, toHaveURL…",
+    "analogy": "Otázka, kterou položíš: Je to vidět? Je tam tenhle text?",
+    "lesson": "5.1"
+  },
+  {
+    "id": "web-first-aserce",
+    "term": "web-first aserce",
+    "explain": "Ověření stránky přes await expect(lokátor)…, které zkouší znovu, dokud podmínka neplatí, nebo nevyprší limit.",
+    "analogy": "Pes, který čeká u dveří, dokud nepřijdeš domů. Nekoukne jen jednou.",
+    "lesson": "5.1"
+  },
+  {
+    "id": "auto-waiting",
+    "term": "auto-waiting",
+    "explain": "Playwright před akcí sám počká, až je prvek na stránce, vidět, v klidu a povolený.",
+    "analogy": "Aport až ve chvíli, kdy míček dopadne.",
+    "lesson": "5.2"
+  },
+  {
+    "id": "timeout",
+    "term": "timeout",
+    "explain": "Nejdelší doba, po kterou Playwright čeká. U expect je to 5 sekund. Když to nestihne, test spadne.",
+    "analogy": "Ve hře odpočet času na kolo.",
+    "lesson": "5.2"
+  },
+  {
+    "id": "latence",
+    "term": "latence",
+    "explain": "Zpoždění, než server odpoví. V Barkleys 0,3 až 1,2 sekundy, pokaždé jinak.",
+    "analogy": "Jak dlouho trvá, než číšník přinese kafe.",
+    "lesson": "5.2"
+  },
+  {
+    "id": "pevne-cekani",
+    "term": "pevné čekání",
+    "explain": "Čekání na pevný počet milisekund, třeba waitForTimeout(500). Je buď moc krátké, nebo moc dlouhé. Do testů nepatří.",
+    "analogy": "Vytáhnout dort z trouby po 20 minutách, ať je upečený, nebo ne.",
+    "lesson": "5.2"
+  },
+  {
+    "id": "negativni-test",
+    "term": "negativní test",
+    "explain": "Test, který schválně zadá špatná data a ověří, že je aplikace odmítne se správnou hláškou.",
+    "analogy": "Zkouška vyhazovače: pustí dovnitř někoho bez vstupenky?",
+    "lesson": "5.3"
+  },
+  {
+    "id": "validace",
+    "term": "validace",
+    "explain": "Kontrola, jestli zadaná data odpovídají pravidlům. Třeba jestli e-mail má zavináč.",
+    "analogy": "Kontrola pasu na letišti.",
+    "lesson": "5.3"
+  },
+  {
+    "id": "vlastni-zprava",
+    "term": "vlastní zpráva",
+    "explain": "Česká věta, kterou napíšeš do expect jako druhou věc: expect(lokátor, 'zpráva'). Když test spadne, uvidíš ji v chybě.",
+    "analogy": "Jmenovka na krabičce s obědem.",
+    "lesson": "5.4"
+  },
+  {
+    "id": "soft-aserce",
+    "term": "soft asserce",
+    "explain": "Ověření přes expect.soft. Při chybě test nezastaví, zapíše ji a pokračuje. Na konci je test červený se seznamem všech chyb.",
+    "analogy": "Pečlivý inspektor, který projde celou kuchyni a pak odevzdá celý seznam.",
+    "lesson": "5.4"
+  },
+  {
+    "id": "nezlomitelna-mezera",
+    "term": "nezlomitelná mezera",
+    "explain": "Speciální mezera, která vypadá jako obyčejná, ale nedovolí rozdělit text na dva řádky. Barkleys ji píše v částkách (4 000 Kč).",
+    "analogy": "Dvojčata: vypadají stejně, ale jsou to dva různí lidé.",
+    "lesson": "5.4"
+  },
+  {
+    "id": "chybova-hlaska",
+    "term": "chybová hláška",
+    "explain": "Text, který Playwright vypíše, když test spadne: co čekal, co dostal a kde v kódu se to stalo.",
+    "analogy": "Výpověď svědka v detektivce.",
+    "lesson": "6.1"
+  },
+  {
+    "id": "call-log",
+    "term": "Call log",
+    "explain": "Část chybové hlášky. Deník kroků, které Playwright zkoušel, než to vzdal.",
+    "analogy": "Zápisník detektiva: kam šel a co tam našel.",
+    "lesson": "6.1"
+  },
+  {
+    "id": "timeout-testu",
+    "term": "timeout testu",
+    "explain": "Časový limit pro celý test (u nás 30 sekund). Když vyprší, test spadne.",
+    "analogy": "Čekání na vlak, který v jízdním řádu vůbec není. Po půl hodině odejdeš.",
+    "lesson": "6.1"
+  },
+  {
+    "id": "screenshot",
+    "term": "screenshot",
+    "explain": "Fotka stránky. Playwright ji umí pořídit automaticky v okamžiku, kdy test spadne.",
+    "analogy": "Fotka z místa činu.",
+    "lesson": "6.2"
+  },
+  {
+    "id": "video-testu",
+    "term": "video testu",
+    "explain": "Záznam celého průběhu testu jako film. Nastavuje se v configu volbou video.",
+    "analogy": "Záznam z bezpečnostní kamery.",
+    "lesson": "6.2"
+  },
+  {
+    "id": "html-report",
+    "term": "HTML report",
+    "explain": "Webová stránka s výsledky posledního běhu testů. Otevře se příkazem npx playwright show-report.",
+    "analogy": "Výsledková tabule po zápase, kde si rozklikneš každý gól.",
+    "lesson": "6.2"
+  },
+  {
+    "id": "debug",
+    "term": "debug",
+    "explain": "Spuštění testu tak, aby šel zastavit a procházet krok po kroku.",
+    "analogy": "Pauza ve hře, kdy se můžeš v klidu rozhlédnout.",
+    "lesson": "6.3"
+  },
+  {
+    "id": "breakpoint",
+    "term": "breakpoint",
+    "explain": "Značka u řádku kódu (červená tečka), na které se test při debugování zastaví.",
+    "analogy": "Zastávka na výletě, kde autobus počká, než se vyfotíš.",
+    "lesson": "6.3"
+  },
+  {
+    "id": "krokovani",
+    "term": "krokování",
+    "explain": "Spouštění testu po jednom řádku, abys viděla, co dělá každý krok.",
+    "analogy": "Zpomalený záznam ve sportovním přenosu.",
+    "lesson": "6.3"
+  },
+  {
+    "id": "playwright-inspector",
+    "term": "Playwright Inspector",
+    "explain": "Okno Playwrightu pro krokování testu. Otevře se s přepínačem --debug nebo při page.pause().",
+    "analogy": "Ovladač k přehrávači: pauza, další krok, pokračovat.",
+    "lesson": "6.3"
+  },
+  {
+    "id": "flaky-test",
+    "term": "flaky test",
+    "explain": "Nestabilní test: se stejným kódem jednou projde a jednou spadne.",
+    "analogy": "Pes, který míček někdy přinese a někdy ne. Nevíš, na čem jsi.",
+    "lesson": "6.4"
+  },
+  {
+    "id": "reset-dat",
+    "term": "reset dat",
+    "explain": "Vrácení dat aplikace do výchozího stavu, aby každý test začínal stejně. V Barkleys: page.request.post('/api/test/reset').",
+    "analogy": "Restart levelu ve hře: všechno je zase na svém místě.",
+    "lesson": "6.4"
+  },
+  {
+    "id": "repeat-each",
+    "term": "--repeat-each",
+    "explain": "Přepínač, který spustí každý test víckrát za sebou. Odhalí nestabilní testy.",
+    "analogy": "Hodit kostkou víckrát, abys poznala, jestli není cinknutá.",
+    "lesson": "6.4"
+  },
+  {
+    "id": "hook",
+    "term": "hook",
+    "explain": "Kroky, které Playwright provede automaticky kolem testů: beforeEach před každým testem, afterEach po každém testu.",
+    "analogy": "Předpoklady a úklid v test casu, které se dějí samy.",
+    "lesson": "7.1"
+  },
+  {
+    "id": "test-describe",
+    "term": "test.describe",
+    "explain": "Skupina testů, které patří k sobě. V reportu se ukážou pod společným názvem.",
+    "analogy": "Složka v test plánu nebo kapitola v Pokédexu.",
+    "lesson": "7.1"
+  },
+  {
+    "id": "konstanta",
+    "term": "konstanta",
+    "explain": "Proměnná, která se nemění (const). Testovací data v ní máš na jednom místě.",
+    "analogy": "Kontakt v telefonu: číslo změníš jednou a voláš správně odevšad.",
+    "lesson": "7.2"
+  },
+  {
+    "id": "unikatni-data",
+    "term": "unikátní data",
+    "explain": "Data, která si test při každém běhu vyrobí nová, aby se nesrazil s daty z minula.",
+    "analogy": "Pořadové číslo u přepážky: každý dostane jiné.",
+    "lesson": "7.2"
+  },
+  {
+    "id": "kontrolni-cislice",
+    "term": "kontrolní číslice",
+    "explain": "Poslední číslice rodného čísla. Dopočítá se tak, aby celé desetimístné číslo bylo dělitelné 11.",
+    "analogy": "Pečeť na dopise: hned poznáš, jestli je číslo pravé.",
+    "lesson": "7.2"
+  },
+  {
+    "id": "export-import",
+    "term": "export a import",
+    "explain": "export dovolí použít funkci nebo třídu v jiném souboru, import si ji do souboru přivede.",
+    "analogy": "Půjčovna: jeden soubor nabídne (export), druhý si půjčí (import).",
+    "lesson": "7.2"
+  },
+  {
+    "id": "parametrizace",
+    "term": "parametrizace",
+    "explain": "Jeden test, který se spustí pro každý řádek tabulky testovacích dat.",
+    "analogy": "Jeden recept, podle kterého upečeš bábovku čokoládovou, citronovou i makovou.",
+    "lesson": "7.3"
+  },
+  {
+    "id": "pole-hodnot",
+    "term": "pole",
+    "explain": "Seznam hodnot v hranatých závorkách, například ['a', 'b', 'c'].",
+    "analogy": "Seznam věcí do batohu na výlet.",
+    "lesson": "7.3"
+  },
+  {
+    "id": "cyklus-for",
+    "term": "cyklus for",
+    "explain": "Kód, který se zopakuje pro každou položku pole: for (const x of pole) { … }.",
+    "analogy": "Krmení psů v útulku: pro každého psa ze seznamu nasyp misku.",
+    "lesson": "7.3"
+  },
+  {
+    "id": "sablonovy-text",
+    "term": "šablonový text",
+    "explain": "Text v obrácených apostrofech, do kterého se přes ${…} dosadí hodnota.",
+    "analogy": "Formulář s prázdným políčkem na jméno.",
+    "lesson": "7.3"
+  },
+  {
+    "id": "page-object",
+    "term": "Page Object",
+    "explain": "Třída, která zná lokátory a kroky jedné stránky. Testy ji jen používají.",
+    "analogy": "Ovladač ke konzoli: zmáčkneš skok a nemusíš vědět, jak vedou dráty.",
+    "lesson": "7.4"
+  },
+  {
+    "id": "trida",
+    "term": "třída",
+    "explain": "Plánek, podle kterého se vyrábějí objekty, třeba ovladače ke stránkám (new LoginPage(page)).",
+    "analogy": "Šablona na perníčky: jedna forma, perníčků kolik chceš.",
+    "lesson": "7.4"
+  },
+  {
+    "id": "konstruktor",
+    "term": "konstruktor",
+    "explain": "Část třídy, která proběhne při výrobě objektu přes new. Typicky si uloží page.",
+    "analogy": "Nový pejsek si při příchodu domů očichá pelíšek.",
+    "lesson": "7.4"
+  },
+  {
+    "id": "opravneni",
+    "term": "oprávnění",
+    "explain": "Co konkrétně smí uživatel s danou rolí vidět a dělat.",
+    "analogy": "Jako přístupová karta, která otevře jen některé dveře.",
+    "lesson": "8.1"
+  },
+  {
+    "id": "storage-state",
+    "term": "storageState",
+    "explain": "Uložené přihlášení (cookies) v souboru. Testy ho načtou a nemusí se znovu přihlašovat.",
+    "analogy": "Festivalový náramek: frontu u pokladny vystojíš jen jednou.",
+    "lesson": "8.1"
+  },
+  {
+    "id": "kontext-prohlizece",
+    "term": "kontext prohlížeče",
+    "explain": "Samostatná relace prohlížeče s vlastními cookies. Vytvoříš ji přes browser.newContext().",
+    "analogy": "Jako anonymní okno: nic nesdílí s ostatními okny.",
+    "lesson": "8.1"
+  },
+  {
+    "id": "iframe",
+    "term": "iframe",
+    "explain": "Stránka vložená do jiné stránky. V Playwrightu se do ní dostaneš přes page.frameLocator().",
+    "analogy": "Televize v pokoji: vidíš jiný svět, ale rukou do něj nesáhneš.",
+    "lesson": "8.2"
+  },
+  {
+    "id": "bounding-box",
+    "term": "boundingBox",
+    "explain": "Obdélník, kde prvek leží na obrazovce: x, y levého horního rohu, šířka a výška.",
+    "analogy": "Souřadnice v Lodích: B5 je přesné políčko.",
+    "lesson": "8.2"
+  },
+  {
+    "id": "mock",
+    "term": "mock",
+    "explain": "Podstrčená odpověď místo skutečného serveru. V Playwrightu přes page.route().",
+    "analogy": "Kaskadér ve filmu: místo herce skočí někdo připravený a scéna vypadá stejně.",
+    "lesson": "8.3"
+  },
+  {
+    "id": "http-status",
+    "term": "stavový kód",
+    "explain": "Trojciferné číslo, kterým server říká, jak požadavek dopadl: 200 OK, 201 vytvořeno, 4xx chyba klienta, 5xx chyba serveru.",
+    "analogy": "Semafor: zelená, oranžová, červená.",
+    "lesson": "8.3"
+  },
+  {
+    "id": "udalost",
+    "term": "událost (event)",
+    "explain": "Něco, co se v prohlížeči stane, třeba stažení souboru. Dá se na to čekat přes waitForEvent.",
+    "analogy": "Zazvonění kurýra s balíkem.",
+    "lesson": "8.4"
+  },
+  {
+    "id": "promise",
+    "term": "promise",
+    "explain": "Slib, že výsledek přijde později. Pomocí await na něj počkáš.",
+    "analogy": "Lísteček s číslem objednávky v bistru: jídlo ještě nemáš, ale máš slib, že přijde.",
+    "lesson": "8.4"
+  },
+  {
+    "id": "api",
+    "term": "API",
+    "explain": "Rozhraní, přes které si stránka (nebo test) povídá se serverem bez klikání.",
+    "analogy": "Číšník, který nosí objednávky mezi sálem a kuchyní.",
+    "lesson": "8.5"
+  },
+  {
+    "id": "endpoint",
+    "term": "endpoint",
+    "explain": "Konkrétní adresa API, třeba POST /api/clients pro založení klienta.",
+    "analogy": "Konkrétní okénko na poště: jedno na balíky, druhé na dopisy.",
+    "lesson": "8.5"
+  },
+  {
+    "id": "json",
+    "term": "JSON",
+    "explain": "Textový formát dat: názvy políček a jejich hodnoty ve složených závorkách.",
+    "analogy": "Vyplněný formulář: vlevo políčko, vpravo hodnota.",
+    "lesson": "8.5"
+  },
+  {
+    "id": "vizualni-test",
+    "term": "vizuální test",
+    "explain": "Test, který porovná screenshot stránky s uloženým referenčním obrázkem.",
+    "analogy": "Hra Najdi 10 rozdílů.",
+    "lesson": "8.6"
+  },
+  {
+    "id": "baseline",
+    "term": "referenční screenshot (baseline)",
+    "explain": "Uložený obrázek stránky ve správném stavu, se kterým se porovnávají další běhy.",
+    "analogy": "Fotka z katalogu, podle které poznáš, že dort vypadá, jak má.",
+    "lesson": "8.6"
+  },
+  {
+    "id": "tag",
+    "term": "štítek (tag)",
+    "explain": "Označení testu, třeba @vizual. Podle něj jde skupinu testů spustit nebo vynechat.",
+    "analogy": "Barevná nálepka na krabici při stěhování.",
+    "lesson": "8.6"
+  },
+  {
+    "id": "uzivatelska-cesta",
+    "term": "uživatelská cesta",
+    "explain": "Celý postup, kterým uživatel projde od začátku do cíle, třeba od klienta po schválenou objednávku.",
+    "analogy": "Celý výlet od nádraží až na vrchol, ne jen jeden úsek.",
+    "lesson": "8.7"
+  },
+  {
+    "id": "branch",
+    "term": "větev (branch)",
+    "explain": "Samostatná kopie projektu v Gitu, kde můžeš pracovat, aniž bys měnila hlavní větev main.",
+    "analogy": "Nový slot pro uloženou pozici ve hře.",
+    "lesson": "9.1"
+  },
+  {
+    "id": "pull-request",
+    "term": "pull request (PR)",
+    "explain": "Žádost na GitHubu, aby někdo změny z větve zkontroloval a sloučil do hlavní větve.",
+    "analogy": "Jako review test casů kolegyní, než se přidají do sady.",
+    "lesson": "9.1"
+  },
+  {
+    "id": "merge",
+    "term": "merge",
+    "explain": "Sloučení změn z jedné větve do druhé, obvykle do main.",
+    "analogy": "Přenesení postupu z vedlejšího slotu do hlavní uložené hry.",
+    "lesson": "9.1"
+  },
+  {
+    "id": "ci",
+    "term": "CI (průběžná integrace)",
+    "explain": "Testy a kontroly se spouští samy po každé změně v repu.",
+    "analogy": "Myčka, která se sama zapne pokaždé, když do ní něco dáš.",
+    "lesson": "9.2"
+  },
+  {
+    "id": "github-actions",
+    "term": "GitHub Actions",
+    "explain": "Služba GitHubu, která na půjčeném počítači spouští workflow, třeba tvoje testy.",
+    "analogy": "Robot-kolega, který po každém pushi spustí testy za tebe.",
+    "lesson": "9.2"
+  },
+  {
+    "id": "workflow",
+    "term": "workflow",
+    "explain": "Soubor v .github/workflows, který popisuje, kdy a jaké kroky má GitHub Actions udělat.",
+    "analogy": "Recept: seznam kroků, které se provedou jeden po druhém.",
+    "lesson": "9.2"
+  },
+  {
+    "id": "yaml",
+    "term": "YAML",
+    "explain": "Textový formát pro nastavení, ve kterém záleží na odsazení mezerami.",
+    "analogy": "Osnova dokumentu: co je odsazené, patří pod řádek nad tím.",
+    "lesson": "9.2"
+  },
+  {
+    "id": "github-pages",
+    "term": "GitHub Pages",
+    "explain": "Služba GitHubu, která zdarma zveřejní webovou stránku z repa.",
+    "analogy": "Výstavní síň v galerii, kam pověsíš svou práci.",
+    "lesson": "9.3"
+  },
+  {
+    "id": "artefakt",
+    "term": "artefakt",
+    "explain": "Balík souborů, který vznikne při běhu workflow a předá se dál, třeba HTML report.",
+    "analogy": "Krabice, kterou jedna směna předá další.",
+    "lesson": "9.3"
+  },
+  {
+    "id": "readme",
+    "term": "README",
+    "explain": "Úvodní soubor repa, který GitHub ukazuje na hlavní stránce projektu.",
+    "analogy": "Výloha obchodu.",
+    "lesson": "9.4"
+  },
+  {
+    "id": "markdown",
+    "term": "Markdown",
+    "explain": "Jednoduchý způsob formátování textu značkami: # nadpis, - odrážka, [text](adresa) odkaz.",
+    "analogy": "Poznámky na lístečku, ze kterých se vyklube hezky vysázený text.",
+    "lesson": "9.4"
+  },
+  {
+    "id": "badge",
+    "term": "badge",
+    "explain": "Malý obrázek v README, který ukazuje aktuální stav, třeba jestli pipeline prochází.",
+    "analogy": "Odznak na batohu, který prozradí, co umíš.",
+    "lesson": "9.4"
+  },
+  {
+    "id": "halucinace",
+    "term": "halucinace",
+    "explain": "Když si AI sebejistě vymyslí něco, co neexistuje, třeba tlačítko nebo label.",
+    "analogy": "Turista, který ti s úsměvem ukáže cestu na nádraží, které ve městě není.",
+    "lesson": "10.1"
+  },
+  {
+    "id": "akceptacni-kriteria",
+    "term": "akceptační kritéria",
+    "explain": "Seznam podmínek, které musí výsledek splnit, aby byl přijatý.",
+    "analogy": "Kontrolní seznam před odletem: pas, letenka, nabíječka.",
+    "lesson": "10.1"
+  },
+  {
+    "id": "code-review",
+    "term": "code review",
+    "explain": "Kontrola cizího kódu: jestli dělá, co má, a nemá typické chyby.",
+    "analogy": "Revize test casů od kolegyně.",
+    "lesson": "10.2"
+  },
+  {
+    "id": "mcp",
+    "term": "MCP (Model Context Protocol)",
+    "explain": "Jednotný způsob, jak k AI připojit nástroje, třeba prohlížeč.",
+    "analogy": "Cestovní adaptér do zásuvky: funguje v každé zemi.",
+    "lesson": "10.3"
+  },
+  {
+    "id": "accessibility-snapshot",
+    "term": "snapshot přístupnosti",
+    "explain": "Seznam prvků stránky s jejich rolí a názvem. Z něj čte stránku Playwright MCP i getByRole.",
+    "analogy": "Popis pokoje pro nevidomého: stůl, židle, dveře vpravo.",
+    "lesson": "10.3"
+  },
+  {
+    "id": "ai-agent",
+    "term": "AI agent",
+    "explain": "AI s konkrétním úkolem a nástroji, která sama udělá několik kroků za sebou.",
+    "analogy": "Kuchař, který dostane recept a sám uvaří celé jídlo.",
+    "lesson": "10.3"
+  },
+  {
+    "id": "seed-test",
+    "term": "seed test",
+    "explain": "Výchozí test pro agenty Playwrightu. Připraví prostředí (třeba přihlášení) a slouží jako vzor nových testů.",
+    "analogy": "Startovní pozice ve hře, odkud začíná každá mise.",
+    "lesson": "10.3"
   }
 ]

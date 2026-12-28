@@ -1,0 +1,123 @@
+export const meta = { sections: 4 }
+
+export const sAwait = `
+test('poradce se přihlásí', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+export const chybi = `
+test('hledání klientky', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await page.getByRole('link', { name: 'Klienti', exact: true }).click();
+  page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+});
+`
+
+export const krabickaLokator = `
+const tlacitko = page.getByRole('button', { name: 'Uložit' });
+await tlacitko.click();
+`
+
+<Section n={1} title="Výklad: počkej, až to doběhne">
+
+<Zofre mood="vysvetluje">
+Znáš to v restauraci: objednáš si, kuchař vaří a číšník počká, až je jídlo hotové. Teprve pak ho nese. Kdyby nečekal, přinesl by ti prázdný talíř. 🍝
+</Zofre>
+
+Každý krok na webu chvíli trvá. Stránka se načítá, formulář se odesílá, server odpovídá. Počítač je ale netrpělivý: bez upozornění by rovnou skočil na další řádek, i když předchozí krok ještě neskončil.
+
+Proto se před kroky píše <Term id="await">await</Term>. Znamená **„počkej, až tenhle krok doběhne, a teprve pak pokračuj“**.
+
+<Compare
+  title="Test case vs. kód s await"
+  steps={[
+    { text: 'Otevři přihlášení a počkej, až se stránka načte', lines: [2] },
+    { text: 'Vyplň jméno a počkej, až je vyplněné', lines: [3] },
+    { text: 'Vyplň heslo a počkej', lines: [4] },
+    { text: 'Klikni na Přihlásit se a počkej', lines: [5] },
+    { text: 'Ověř pozdrav (a počkej, až se ukáže)', lines: [6] },
+  ]}
+  code={sAwait}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: jedno pravidlo stačí">
+
+Teorie kolem `await` je dlouhá. Ty si pamatuj jen tohle:
+
+<Tip title="Pravidlo">
+
+**Před každou akcí se stránkou a před každým `expect` napiš `await`.**
+
+Akce jsou třeba `goto`, `fill`, `click`, `check`, `press`.
+
+</Tip>
+
+A co je to `async` v hlavičce testu (řádek 1)? To je cedulka „v tomhle receptu se čeká“. Slovo <Term id="async">async</Term> musí být všude, kde je uvnitř `await`. Nahrávání ho píše samo a ty ho jen necháš být.
+
+Když `await` zapomeneš, test dělá podivné věci. Může přeskočit krok, skončit dřív, než se stránka načte, nebo spadnout s nesrozumitelnou chybou. Je to jedna z nejčastějších chyb začátečníků i zkušených. Dobrá zpráva: VS Code ji často podtrhne.
+
+<Tip title="Krabička s lokátorem await nepotřebuje">
+
+Když si do krabičky jen uložíš, **kde** prvek je, nic se ještě neděje. `await` přijde až k akci:
+
+<CodeExplorer
+  id="1"
+  code={krabickaLokator}
+  notes={{
+    1: 'Jen si zapisuju adresu tlačítka do krabičky. Nic se neděje, await není potřeba.',
+    2: 'Teď se kliká, to je akce. Proto await.',
+  }}
+/>
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: najdi chybějící await">
+
+<CodeExplorer
+  id="2"
+  code={chybi}
+  task={{ prompt: 'Jednomu řádku chybí await. Klikni na něj.', answer: 7, hint: 'Projdi řádky, které začínají page nebo expect, a zkontroluj, jestli před nimi je await.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Před které řádky patří await? Vyber všechny."
+  options={[
+    { text: "page.goto('/klienti')", correct: true, why: 'Ano. Otevření stránky trvá, tak se musí počkat.' },
+    { text: "page.getByLabel('E-mail').fill('klara@example.cz')", correct: true, why: 'Ano, vyplnění je akce.' },
+    { text: "expect(page.getByText('Dobrý den, Petra')).toBeVisible()", correct: true, why: 'Ano. Ověření také čeká, než se pozdrav ukáže.' },
+    { text: "const jmeno = 'Klára'", why: 'Ne. Vložení textu do krabičky je okamžité, se stránkou se nic neděje.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- `await` = „počkej, až krok doběhne“.
+- Pravidlo: před akci (`goto`, `fill`, `click`…) a před `expect` piš `await`.
+- `async` v hlavičce testu je cedulka „tady se čeká“. Nech ji tam.
+- Krabička s lokátorem `await` nepotřebuje, až akce s ní.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf! Teď už víš víc než leckterý junior. Příště test rozebereme na součástky jako hodinky. ⌚
+</Zofre>
+
+</Section>

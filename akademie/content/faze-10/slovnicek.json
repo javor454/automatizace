@@ -1,0 +1,9 @@
+[
+  { "id": "halucinace", "term": "halucinace", "explain": "Když si AI sebejistě vymyslí něco, co neexistuje, třeba tlačítko nebo label.", "analogy": "Turista, který ti s úsměvem ukáže cestu na nádraží, které ve městě není.", "lesson": "10.1" },
+  { "id": "akceptacni-kriteria", "term": "akceptační kritéria", "explain": "Seznam podmínek, které musí výsledek splnit, aby byl přijatý.", "analogy": "Kontrolní seznam před odletem: pas, letenka, nabíječka.", "lesson": "10.1" },
+  { "id": "code-review", "term": "code review", "explain": "Kontrola cizího kódu: jestli dělá, co má, a nemá typické chyby.", "analogy": "Revize test casů od kolegyně.", "lesson": "10.2" },
+  { "id": "mcp", "term": "MCP (Model Context Protocol)", "explain": "Jednotný způsob, jak k AI připojit nástroje, třeba prohlížeč.", "analogy": "Cestovní adaptér do zásuvky: funguje v každé zemi.", "lesson": "10.3" },
+  { "id": "accessibility-snapshot", "term": "snapshot přístupnosti", "explain": "Seznam prvků stránky s jejich rolí a názvem. Z něj čte stránku Playwright MCP i getByRole.", "analogy": "Popis pokoje pro nevidomého: stůl, židle, dveře vpravo.", "lesson": "10.3" },
+  { "id": "ai-agent", "term": "AI agent", "explain": "AI s konkrétním úkolem a nástroji, která sama udělá několik kroků za sebou.", "analogy": "Kuchař, který dostane recept a sám uvaří celé jídlo.", "lesson": "10.3" },
+  { "id": "seed-test", "term": "seed test", "explain": "Výchozí test pro agenty Playwrightu. Připraví prostředí (třeba přihlášení) a slouží jako vzor nových testů.", "analogy": "Startovní pozice ve hře, odkud začíná každá mise.", "lesson": "10.3" }
+]

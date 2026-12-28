@@ -1,0 +1,159 @@
+export const meta = { sections: 4 }
+
+export const nahrano = `
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:3000/prihlaseni');
+  await page.getByRole('textbox', { name: 'Uživatelské jméno' }).click();
+  await page.getByRole('textbox', { name: 'Uživatelské jméno' }).fill('poradce');
+  await page.getByRole('textbox', { name: 'Heslo' }).click();
+  await page.getByRole('textbox', { name: 'Heslo' }).fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: klikáš ty, píše Playwright">
+
+<Zofre mood="vita">
+Vítej ve Filmovém studiu! Dnes jsi režisérka. Ty hraješ scénu v prohlížeči a Playwright ji natáčí a rovnou píše scénář. Kamera, klapka, jedem! 🎬
+</Zofre>
+
+Psát kód zatím neumíš, a to vůbec nevadí. Playwright umí <Term id="codegen">codegen</Term>: nahrávání testu. Proklikáš test case jako při ručním testování a Playwright ke každému kroku napíše jeden řádek kódu.
+
+Takhle vypadá nahrané přihlášení. Najeď na kroky vlevo:
+
+<Compare
+  title="Co jsi udělala vs. co Playwright napsal"
+  steps={[
+    { text: 'Otevřela jsem přihlašovací stránku', lines: [4] },
+    { text: 'Klikla jsem do pole Uživatelské jméno a napsala „poradce“', lines: [5, 6] },
+    { text: 'Klikla jsem do pole Heslo a napsala heslo', lines: [7, 8] },
+    { text: 'Klikla jsem na Přihlásit se', lines: [9] },
+    { text: 'Přidala jsem ověření: je vidět „Dobrý den, Petra“', lines: [10] },
+  ]}
+  code={nahrano}
+/>
+
+Poslední řádek je <Term id="overeni">ověření</Term>. To se samo nenahraje. Musíš ho přidat ty, stejně jako v test casu píšeš „Očekávaný výsledek“. Bez ověření robot jen proklikne stránku a nic nezkontroluje.
+
+Tvůj nahraný kód může vypadat trochu jinak. To je v pořádku. Číst ho se naučíš ve fázi 3.
+
+</Section>
+
+<Section n={2} title="Návod: natoč přihlášení">
+
+Než začneš, zkontroluj v hlavičce Akademie **Barkleys: běží 🟢**.
+
+<Steps id="1">
+<Step title="Spusť nahrávání: Record new">
+
+Ve VS Code otevři panel **Testing** (baňka). Dole v sekci **Playwright** klikni na **Record new**.
+
+Stane se dvojí: ve VS Code se otevře nový soubor (třeba `test-1.spec.ts`) a vedle se otevře prázdné okno prohlížeče. Od teď se nahrává.
+
+</Step>
+<Step title="Otevři Barkleys">
+
+Do adresního řádku v nahrávacím prohlížeči napiš `http://localhost:3000/prihlaseni` a stiskni Enter. Ve VS Code přibyl první řádek.
+
+</Step>
+<Step title="Přihlas se">
+
+Klikni do pole **Uživatelské jméno** a napiš `poradce`. Klikni do pole **Heslo** a napiš `Barkleys123!`. Klikni na **Přihlásit se**.
+
+Sleduj VS Code: ke každé akci přibude řádek.
+
+</Step>
+<Step title="Přidej ověření">
+
+Nahoře v nahrávacím prohlížeči je lišta s tlačítky Playwrightu. Najdi **Assert visibility** (ikona oka) a klikni na něj. Pak klikni na pozdrav **Dobrý den, Petra** v hlavičce.
+
+Ve VS Code přibude řádek s ověřením.
+
+Druhá možnost je **Assert text** (ikona s písmeny): klikneš na text, Playwright ti ukáže, co v něm našel, a ty potvrdíš fajfkou ✓. Hodí se, když chceš hlídat přesné znění.
+
+</Step>
+<Step title="Ukonči nahrávání">
+
+Zavři okno nahrávacího prohlížeče. Nahrávání skončí a kód ve VS Code zůstane.
+
+</Step>
+<Step title="Ulož test do tests/faze-02">
+
+V Exploreru najdi nový soubor (je ve složce `tests`).
+
+- Chybí složka `faze-02`? Klikni pravým na `tests` → **New Folder…** → `faze-02`.
+- Přetáhni nahraný soubor myší do složky `faze-02`.
+- Klikni na něj pravým → **Rename…** a pojmenuj ho `prihlaseni.spec.ts`. Konec `.spec.ts` je důležitý, podle něj Playwright pozná test.
+- Ulož **⌘ + S**.
+
+</Step>
+<Step title="Spusť ho">
+
+V panelu Testing najdi `faze-02` → `prihlaseni.spec.ts` a klikni na **▶**. Zelená? Natočila jsi první vlastní test! 🎉
+
+</Step>
+</Steps>
+
+<Tip title="Pojmenuj test">
+
+Playwright test pojmenuje prostě `test`. V reportu se ale líp vyznáš podle pořádného názvu. Na řádku s `test('test'` přepiš druhé slovo `test` mezi apostrofy třeba na `poradce se přihlásí`. Apostrofy nech, kde jsou.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Výklad: ověření bereš ze Zadání">
+
+Při nahrávání si pohlídej dvě věci.
+
+**1. Bez ověření to není test.** Test, který jen kliká, projde, i když se aplikace rozbije. Je to jako uvařit jídlo a neochutnat ho. Ke každému nahranému testu přidej aspoň jedno ověření výsledku.
+
+**2. Očekávaný výsledek patří do Zadání, ne do aplikace.** Assert text nahraje to, co aplikace **právě ukazuje**. Co když ukazuje něco špatně? Robot by si to špatné zapamatoval jako správné. Proto nahrané ověření vždycky porovnej se [Zadáním](/zadani). Když se liší, uprav text v testu podle Zadání. Test pak zčervená a ty máš možná nový nález pro Bugdex.
+
+<Warning title="Zakládáš v testu klienta?">
+
+Barkleys nedovolí dva klienty se stejným rodným číslem. Když test, který zakládá klienta, spustíš podruhé, klient už existuje a test zčervená. Před každým dalším spuštěním proto klikni v hlavičce Akademie na **Resetovat data**. Platné rodné číslo pro test je třeba `925301/1240`.
+
+</Warning>
+
+<Quiz
+  id="1"
+  question="Nahrála jsi přihlášení, ale bez ověření. Co se stane, když přihlašování přestane fungovat?"
+  options={[
+    { text: 'Test možná pořád projde, protože nic nekontroluje', correct: true, why: 'Přesně. Robot proklikne, co jde, a nic nezkontroluje. Proto vždycky přidej ověření.' },
+    { text: 'Test určitě zčervená', why: 'Nemusí. Bez ověření robot nekontroluje, jestli se přihlášení povedlo.' },
+    { text: 'Playwright ověření doplní sám', why: 'Nedoplní. Co je správný výsledek, víš jen ty.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Assert text nahrál jiné znění hlášky, než jaké je v Zadání. Co uděláš?"
+  options={[
+    { text: 'Upravím ověření podle Zadání a podívám se, jestli nemám nález', correct: true, why: 'Výborně. Test hlídá, jak to má být, ne jak to zrovna je.' },
+    { text: 'Nechám to, jak to nahrálo. Aplikace ví nejlíp', why: 'Aplikace se může plést. Proto ji testuješ.' },
+    { text: 'Ověření smažu', why: 'Pak by test nic nehlídal. Ověření uprav podle Zadání.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Record new** v panelu Testing: klikáš v prohlížeči a Playwright píše kód.
+- Ověření přidáš v liště nahrávání: **Assert visibility** nebo **Assert text**.
+- Očekávaný výsledek vždycky porovnej se Zadáním.
+- Test ulož do `tests/faze-02` jako `něco.spec.ts`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Natočila jsi první scénu! Příště ti ukážu režisérský pult, kde uvidíš každý záběr zvlášť. 🐾
+</Zofre>
+
+</Section>

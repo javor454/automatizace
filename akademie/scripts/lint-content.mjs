@@ -88,7 +88,7 @@ if (!only.length) {
   for (const d of readdirSync(CONTENT).filter((x) => /^faze-\d{2}$/.test(x))) {
     const f = join(CONTENT, d, 'mise.json');
     if (!existsSync(f)) { problems.push(`${d}: chybí mise.json`); continue; }
-    const text = readFileSync(f, 'utf8').replace(/"id":\s*"P\d{2}"/g, '');
+    const text = readFileSync(f, 'utf8').replace(/"id":\s*"P\d{2}"/g, '').replace(/"type":\s*"sabotage"/g, '');
     const m = text.match(SPOILER);
     if (m) problems.push(`${d}/mise.json: možný spoiler „${m[0]}“`);
   }

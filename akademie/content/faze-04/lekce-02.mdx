@@ -1,0 +1,168 @@
+export const meta = { sections: 5 }
+
+export const smecka = `
+// 1. getByRole: podle druhu prvku a jména
+page.getByRole('button', { name: 'Hledat' });
+page.getByRole('link', { name: 'Nový klient' });
+page.getByRole('heading', { name: 'Klienti' });
+
+// 2. getByLabel: pole formuláře podle popisku
+page.getByLabel('Rodné číslo');
+
+// 3. getByPlaceholder: pole podle šedé nápovědy uvnitř
+page.getByPlaceholder('Jméno, příjmení nebo rodné číslo');
+
+// 4. getByText: obyčejný text na stránce
+page.getByText('Toto pole je povinné.');
+
+// 5. getByTestId: značka, kterou tam dal vývojář
+page.getByTestId('dashboard-tile-my-clients');
+`
+
+export const exact = `
+// Najde 2 prvky: odkaz Klienti v menu i dlaždici Moji klienti
+page.getByRole('link', { name: 'Klienti' });
+
+// Najde jen odkaz Klienti v menu
+page.getByRole('link', { name: 'Klienti', exact: true });
+`
+
+<Section n={1} title="Výklad: smečka getBy">
+
+<Zofre mood="vysvetluje">
+Každý pes ve smečce umí něco jiného. Jeden stopuje, druhý hlídá, třetí aportuje. S lokátory je to stejné. Vyber toho, který se na úkol hodí nejlíp.
+</Zofre>
+
+Playwright má pět hlavních lokátorů. Jsou seřazené podle toho, jak moc je doporučujeme. Začni vždycky shora:
+
+<CodeExplorer
+  id="1"
+  code={smecka}
+  notes={{
+    2: 'Tlačítko (button), které se jmenuje Hledat.',
+    3: 'Odkaz (link) s textem Nový klient.',
+    4: 'Nadpis (heading) Klienti.',
+    7: 'Pole, které má popisek Rodné číslo. Ideální pro formuláře.',
+    10: 'Pole podle šedého textu uvnitř. Použij, když pole nemá popisek.',
+    13: 'Text, který není tlačítko ani odkaz. Třeba chybová hláška.',
+    16: 'Neviditelná značka data-testid. Záchrana, když nic jiného nejde.',
+  }}
+/>
+
+1. **`getByRole`**: nejlepší volba. Hledá podle <Term id="role">role</Term> (co to je) a <Term id="pristupne-jmeno">přístupného jména</Term> (jak se to jmenuje). Nejčastější role: `button`, `link`, `textbox`, `checkbox`, `radio`, `heading`, `row`, `tab`.
+2. **`getByLabel`**: pro pole ve formuláři. Popisek nad polem v Barkleys vidíš.
+3. **`getByPlaceholder`**: pro pole bez popisku, podle šedé nápovědy uvnitř.
+4. **`getByText`**: pro texty, na které se neklikne. Hlášky, pozdravy, nadpisy bez role.
+5. **`getByTestId`**: hledá podle <Term id="test-id">test id</Term>. Uživatel ho nevidí, je to dohoda s vývojáři.
+
+</Section>
+
+<Section n={2} title="Výklad: přesná shoda a jeden jediný prvek">
+
+Lokátory jsou ve výchozím stavu velkorysé. Text **nemusí sedět celý** a nezáleží na velikosti písmen. Jako když v telefonu hledáš „Petr“ a najde ti i Petru a Petrovou.
+
+Na přehledu Barkleys je v menu odkaz **Klienti** a vedle dlaždice **Moji klienti**. Obojí je odkaz a obojí obsahuje slovo „klienti“:
+
+<CodeExplorer id="2" code={exact} />
+
+`exact: true` znamená „přesně tenhle text, ani písmeno navíc“.
+
+Proč na tom záleží? Playwright má <Term id="strict-mode">strict mode</Term>: když má kliknout a lokátor najde **víc než jeden** prvek, odmítne to. Neví, který myslíš, a test spadne s chybou `strict mode violation`. Je to jako číšník, který se ptá: „Která Jana? Máme tu tři.“
+
+<Shot src="barkleys-prehled" alt="Přehled Barkleys s menu a dlaždicemi" caption="Odkaz Klienti v menu a dlaždice Moji klienti. Bez exact je lokátor najde oba." />
+
+</Section>
+
+<Section n={3} title="Zkus si: lokátorová laboratoř">
+
+Napiš lokátor a klikni na Vyzkoušet. Laboratoř ukáže, kolik prvků našla, a zvýrazní je růžově.
+
+<LocatorLab
+  id="1"
+  page="/klienti"
+  as="poradce"
+  task="Najdi tlačítko Hledat."
+  expectCount={1}
+  expectText="Hledat"
+/>
+
+<LocatorLab
+  id="2"
+  page="/klienti/novy"
+  as="poradce"
+  task="Najdi pole Rodné číslo ve formuláři nového klienta."
+  expectCount={1}
+  placeholder="page.getByLabel('…')"
+/>
+
+<LocatorLab
+  id="3"
+  page="/klienti"
+  as="poradce"
+  task="Najdi pole pro hledání podle jeho šedé nápovědy (Jméno, příjmení nebo rodné číslo)."
+  expectCount={1}
+  placeholder="page.getByPlaceholder('…')"
+/>
+
+<LocatorLab
+  id="4"
+  page="/prehled"
+  as="poradce"
+  task="Najdi dlaždici Moji klienti podle test id dashboard-tile-my-clients."
+  expectCount={1}
+  expectText="Moji klienti"
+  placeholder="page.getByTestId('…')"
+/>
+
+<LocatorLab
+  id="5"
+  page="/prehled"
+  as="poradce"
+  task="Najdi odkaz Klienti v menu. Pozor, první pokus asi najde dva prvky."
+  expectCount={1}
+  expectText="Klienti"
+  placeholder="page.getByRole('link', { name: '…' })"
+/>
+
+</Section>
+
+<Section n={4} title="Zkus si: vyber správného psa">
+
+<Quiz
+  id="1"
+  question="Lokátor najde dvě tlačítka a test na něj chce kliknout. Co se stane?"
+  options={[
+    { text: 'Test spadne s chybou strict mode, protože Playwright neví, které myslíš', correct: true, why: 'Přesně. Playwright raději spadne, než by klikl na náhodné tlačítko.' },
+    { text: 'Playwright klikne na první z nich', why: 'Ne. Kdyby klikal naslepo, testy by kontrolovaly něco jiného, než si myslíš.' },
+    { text: 'Playwright klikne na obě', why: 'Kdepak, jedna akce patří jednomu prvku.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Chceš vyplnit pole E-mail ve formuláři klienta. Který lokátor je nejlepší?"
+  options={[
+    { text: "page.getByLabel('E-mail')", correct: true, why: 'Ano. Pole má popisek, tak ho najdi podle něj.' },
+    { text: "page.getByTestId('email')", why: 'Test id je až poslední záchrana. Tady máš popisek, který vidí i uživatelka.' },
+    { text: "page.locator('#client-email')", why: 'To je CSS selektor podle technického id. Funguje, ale je křehčí a v našich misích ho nepoužíváme.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- Pořadí: `getByRole` → `getByLabel` → `getByPlaceholder` → `getByText` → `getByTestId`.
+- `getByRole` hledá podle role (co to je) a přístupného jména (jak se to jmenuje).
+- Text se ve výchozím stavu hledá volně. `exact: true` chce přesnou shodu.
+- Strict mode: akce potřebuje přesně jeden prvek.
+
+</Summary>
+
+<Zofre mood="slavi">
+Celá smečka tě poslouchá! Příště ti ukážu, jak lokátory nemusíš vymýšlet z hlavy. 🦮
+</Zofre>
+
+</Section>

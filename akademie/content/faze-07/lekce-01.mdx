@@ -1,0 +1,144 @@
+export const meta = { sections: 4 }
+
+export const sada = `
+import { test, expect } from '@playwright/test';
+
+test.describe('Klienti', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.request.post('/api/test/reset');
+    await page.goto('/prihlaseni');
+    await page.getByLabel('Uživatelské jméno').fill('poradce');
+    await page.getByLabel('Heslo').fill('Barkleys123!');
+    await page.getByRole('button', { name: 'Přihlásit se' }).click();
+    await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+  });
+
+  test('hledání najde Dvořákovou', async ({ page }) => {
+    await page.goto('/klienti');
+    await page.getByLabel('Hledat klienta').fill('Dvořáková');
+    await page.getByRole('button', { name: 'Hledat' }).click();
+    await expect(page.getByTestId('client-row')).toHaveCount(1);
+  });
+
+  test('detail klientky má záložku Údaje', async ({ page }) => {
+    await page.goto('/klienti');
+    await page.getByRole('link', { name: 'Benešová' }).click();
+    await expect(page.getByRole('tab', { name: 'Údaje' })).toBeVisible();
+  });
+});
+`
+
+export const uklid = `
+test.afterEach(async ({ page }) => {
+  // Proběhne po každém testu, i po tom, který spadl.
+  // Barkleys zůstane uklizená, i když v ní pak testuješ ručně.
+  await page.request.post('/api/test/reset');
+});
+`
+
+<Section n={1} title="Výklad: předpoklady a sady">
+
+<Zofre mood="vita">
+Vítej v Archivu v horách! Tady dáváme věci do pořádku. Za šest fází jsi napsala spoustu testů a v každém je znovu a znovu stejné přihlášení. Pojďme to uklidit.
+</Zofre>
+
+Tvůj ruční test case má kolonku **Předpoklady**: „Poradce je přihlášený.“ Nepíšeš přihlášení do každého kroku znovu. V Playwrightu je na předpoklady <Term id="hook">hook</Term> `test.beforeEach`. Proběhne **před každým testem**.
+
+Testy, které patří k sobě, zabalíš do <Term id="test-describe">test.describe</Term>. Je to sada testů, jako složka v test plánu nebo kapitola v Pokédexu: všichni ohniví Pokémoni pohromadě.
+
+<Compare
+  title="Test plán vs. kód"
+  steps={[
+    { text: 'Sada testů: Klienti', lines: [3] },
+    { text: 'Předpoklad: data Barkleys jsou ve výchozím stavu', lines: [5] },
+    { text: 'Předpoklad: poradkyně Petra je přihlášená', lines: [6, 7, 8, 9, 10] },
+    { text: 'Test 1: hledání najde Dvořákovou', lines: [13, 14, 15, 16, 17] },
+    { text: 'Test 2: detail klientky má záložku Údaje', lines: [20, 21, 22, 23] },
+  ]}
+  code={sada}
+/>
+
+Proč se přihlášení musí opakovat před **každým** testem? Playwright dává každému testu **čistý prohlížeč**. Jako hotelový pokoj: každý host dostane uklizený, bez věcí předchozího hosta. Proto se v něm musí každý test znovu přihlásit.
+
+V panelu Testing i v reportu se pak testy ukážou ve skupině: `Klienti › hledání najde Dvořákovou`.
+
+</Section>
+
+<Section n={2} title="Výklad: úklid po testu">
+
+Opakem je `test.afterEach`. Proběhne **po každém testu**, i když test spadne. Hodí se na úklid:
+
+<CodeExplorer
+  code={uklid}
+  notes={{
+    1: 'afterEach = po každém testu. Zapisuje se stejně jako beforeEach.',
+    2: 'Důležité: proběhne i po červeném testu. Proto je to dobré místo na úklid.',
+    4: 'Reset dat. Na začátku testu zajišťuje stejný start, na konci uklidí po sobě.',
+  }}
+/>
+
+Kde hook napíšeš, tam platí:
+
+- **Uvnitř `test.describe`**: jen pro testy v téhle sadě.
+- **Mimo `describe`**, přímo v souboru: pro všechny testy v souboru.
+
+<Tip>
+
+Existují i `test.beforeAll` a `test.afterAll`, které proběhnou jen jednou za celou sadu. Pro přihlášení se nehodí, protože každý test má vlastní čistý prohlížeč. Zatím vystačíš s `beforeEach` a `afterEach`.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: poskládej sadu">
+
+<Blocks
+  id="1"
+  task="Poskládej sadu: hlavička skupiny, předpoklad před každým testem, test, úklid po každém testu a konec skupiny."
+  lines={[
+    "test.describe('Přihlášení', () => {",
+    "  test.beforeEach(async ({ page }) => { await page.goto('/prihlaseni'); });",
+    "  test('poradce se přihlásí', async ({ page }) => { … });",
+    "  test.afterEach(async ({ page }) => { await page.request.post('/api/test/reset'); });",
+    "});",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="V souboru je test.describe s jedním beforeEach (přihlášení) a třemi testy. Kolikrát se Petra přihlásí, když pustíš celý soubor?"
+  options={[
+    { text: 'Jednou, na začátku', why: 'To by dělal beforeAll. beforeEach proběhne před každým testem.' },
+    { text: 'Třikrát, před každým testem jednou', correct: true, why: 'Přesně. Každý test dostane čistý prohlížeč a přihlásí se znovu.' },
+    { text: 'Ani jednou, přihlášení se musí napsat do testu', why: 'Kroky v beforeEach se provedou automaticky před každým testem.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Co je pravda o hooku afterEach? Vyber všechna pravdivá tvrzení."
+  options={[
+    { text: 'Proběhne i po testu, který spadl', correct: true, why: 'Ano, proto se hodí na úklid.' },
+    { text: 'Když je uvnitř test.describe, platí jen pro testy v téhle sadě', correct: true, why: 'Ano, hook platí tam, kde je napsaný.' },
+    { text: 'Proběhne jen jednou za celý soubor', why: 'Ne, to je afterAll. afterEach proběhne po každém testu.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- `test.describe('Název', () => { … })` seskupí testy do sady.
+- `test.beforeEach` = předpoklady. Proběhne **před každým** testem, typicky reset dat a přihlášení.
+- `test.afterEach` = úklid. Proběhne **po každém** testu, i po červeném.
+- Hook platí tam, kde je napsaný: v `describe` jen pro jeho testy, mimo něj pro celý soubor.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf, první police v archivu je srovnaná! Příště uklidíme testovací data: konstanty a čísla, která se nikdy nepotkají. 🐾
+</Zofre>
+
+</Section>

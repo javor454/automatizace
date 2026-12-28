@@ -1,0 +1,153 @@
+export const meta = { sections: 5 }
+
+export const readme = `
+# Automatizované testy bankovní aplikace Barkleys
+
+![Testy](https://github.com/tvoje-jmeno/automatizace/actions/workflows/testy.yml/badge.svg)
+
+Moje portfolio z kurzu automatizace testů. Testuji ukázkovou bankovní aplikaci Barkleys
+pomocí [Playwright](https://playwright.dev) a TypeScriptu.
+
+📊 **Poslední report:** https://tvoje-jmeno.github.io/automatizace/
+
+## Co testuji
+
+- Přihlášení, role a oprávnění (poradce, manažer, admin)
+- Zakládání klientů a validace formuláře
+- Objednávku produktu, podpis na tabletu (iframe) a schválení manažerem
+- REST API a stažení smlouvy v PDF
+- Nedostupný podpisový tablet (mockování sítě)
+
+## Jak testuji
+
+- Page Object pro přihlášení, klienty a objednávku
+- Příprava dat přes API a uložené přihlášení (storageState)
+- Testy běží automaticky na GitHub Actions po každém pushi
+
+## Jak testy spustit
+
+\`\`\`bash
+npm install
+npx playwright install chromium
+npx playwright test
+\`\`\`
+
+## O mně
+
+QA engineer. Manuální testování mám v malíčku, teď přidávám automatizaci s Playwrightem.
+`
+
+<Section n={1} title="Výklad: výloha tvé práce">
+
+<Zofre mood="vita">
+Představ si, že personalistka otevře tvůj GitHub. Má na to třicet vteřin. Co uvidí jako první? Soubor README. Udělejme z něj výlohu, u které se zastaví. ✨
+</Zofre>
+
+<Term id="readme">README</Term> je úvodní stránka repa. GitHub ji ukazuje hned pod seznamem souborů. Je to jako výloha obchodu: během pár vteřin musí být jasné, co uvnitř najdeš.
+
+README se píše v <Term id="markdown">Markdownu</Term>. To je obyčejný text s pár značkami pro formátování:
+
+- `#` na začátku řádku je nadpis, `##` menší nadpis.
+- `-` na začátku řádku je odrážka.
+- `**tučně**` udělá tučný text.
+- `[text](adresa)` je odkaz.
+- `![popis](adresa obrázku)` vloží obrázek.
+
+Ten obrázek se hodí na <Term id="badge">badge</Term>: malou cedulku, kterou GitHub sám překresluje podle výsledku pipeline. Zelená „passing“, červená „failing“. Kdo otevře tvoje README, hned vidí, že testy opravdu běží a procházejí.
+
+</Section>
+
+<Section n={2} title="Výklad: co do README patří">
+
+<Compare
+  title="Co má README obsahovat vs. Markdown"
+  steps={[
+    { text: 'Nadpis a jednou větou, o co jde', lines: [1, 5, 6] },
+    { text: 'Badge s výsledkem pipeline', lines: [3] },
+    { text: 'Odkaz na veřejný report', lines: [8] },
+    { text: 'Co testuješ', lines: [10, 12, 13, 14, 15, 16] },
+    { text: 'Jak testuješ (techniky)', lines: [18, 20, 21, 22] },
+    { text: 'Jak testy spustit', lines: [24, 26, 27, 28, 29, 30] },
+    { text: 'Pár slov o tobě', lines: [32, 34] },
+  ]}
+  code={readme}
+/>
+
+Ukázka je jen kostra. Piš o **svých** testech: co jsi opravdu pokryla a čím jsi hrdá. Personalistka nepotřebuje znát každý test, ale pozná, že víš, co děláš. Klidně přidej i to, jak navazuješ na manuální testování. To je tvoje silná stránka.
+
+</Section>
+
+<Section n={3} title="Zkus si: co do výlohy nepatří">
+
+<Sort
+  id="1"
+  categories={['Patří do README', 'Nepatří do README']}
+  items={[
+    { text: 'Badge s výsledkem pipeline', category: 'Patří do README' },
+    { text: 'Odkaz na HTML report', category: 'Patří do README' },
+    { text: 'Jak testy spustit', category: 'Patří do README' },
+    { text: 'Heslo k tvému pracovnímu účtu', category: 'Nepatří do README' },
+    { text: 'Interní data nebo screenshoty z aplikace v práci', category: 'Nepatří do README' },
+    { text: 'Seznam technik: Page Object, API, mockování', category: 'Patří do README' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Jak napíšeš v Markdownu odkaz na report?"
+  options={[
+    { text: '[Report](https://tvoje-jmeno.github.io/automatizace/)', correct: true, why: 'Ano. V hranatých závorkách text, v kulatých adresa.' },
+    { text: '(Report)[https://tvoje-jmeno.github.io/automatizace/]', why: 'Závorky jsou prohozené. Text patří do hranatých, adresa do kulatých.' },
+    { text: '# https://tvoje-jmeno.github.io/automatizace/', why: 'Mřížka udělá nadpis, ne odkaz.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Postup: vyrob výlohu">
+
+<Steps id="1">
+<Step title="Zkopíruj badge z GitHubu">
+
+Na GitHubu ve svém forku otevři **Actions** a vlevo vyber workflow **Testy**. Vpravo nahoře klikni na **…** a pak na **Create status badge**. Zkopíruj nabídnutý Markdown (**Copy status badge Markdown**).
+
+</Step>
+<Step title="Přepiš README">
+
+Ve VS Code otevři soubor `README.md` v kořeni projektu a nahraď jeho obsah svým portfoliem. Vlož badge, odkaz na report a napiš, co a jak testuješ. Náhled uvidíš přes **Cmd+Shift+V**.
+
+</Step>
+<Step title="Commitni a pushni">
+
+Commitni změnu (třeba `Portfolio README`) a pushni ji. Na GitHubu otevři úvodní stránku svého forku a podívej se, jak výloha vypadá.
+
+</Step>
+<Step title="Zkontroluj README" check="readme-portfolio">
+
+Akademie ověří, že README obsahuje badge pipeline a odkaz na report.
+
+</Step>
+</Steps>
+
+<Zofre mood="premysli">
+Teď tě čeká **mise M9: Profesionálka**. Akademie zkontroluje workflow, zelenou pipeline, report na Pages a README. Většinu už máš hotovou z lekcí, tak jen zkontroluj, že je všechno zelené. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **README** je výloha repa. Pár vteřin rozhoduje.
+- Píše se v **Markdownu**: `#` nadpis, `-` odrážka, `[text](adresa)` odkaz, `![popis](obrázek)` obrázek.
+- **Badge** ukazuje výsledek pipeline. Najdeš ho v Actions → … → Create status badge.
+- Do README patří: o co jde, badge, odkaz na report, co a jak testuješ, jak testy spustit.
+
+</Summary>
+
+<Zofre mood="slavi">
+Tohle je portfolio, za které by se nemusela stydět ani seniorní testerka. A já to říkám jako stará čivava, která už viděla hodně README. 🏆🐾
+</Zofre>
+
+</Section>

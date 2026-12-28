@@ -1,0 +1,14 @@
+[
+  { "id": "branch", "term": "větev (branch)", "explain": "Samostatná kopie projektu v Gitu, kde můžeš pracovat, aniž bys měnila hlavní větev main.", "analogy": "Nový slot pro uloženou pozici ve hře.", "lesson": "9.1" },
+  { "id": "pull-request", "term": "pull request (PR)", "explain": "Žádost na GitHubu, aby někdo změny z větve zkontroloval a sloučil do hlavní větve.", "analogy": "Jako review test casů kolegyní, než se přidají do sady.", "lesson": "9.1" },
+  { "id": "merge", "term": "merge", "explain": "Sloučení změn z jedné větve do druhé, obvykle do main.", "analogy": "Přenesení postupu z vedlejšího slotu do hlavní uložené hry.", "lesson": "9.1" },
+  { "id": "ci", "term": "CI (průběžná integrace)", "explain": "Testy a kontroly se spouští samy po každé změně v repu.", "analogy": "Myčka, která se sama zapne pokaždé, když do ní něco dáš.", "lesson": "9.2" },
+  { "id": "github-actions", "term": "GitHub Actions", "explain": "Služba GitHubu, která na půjčeném počítači spouští workflow, třeba tvoje testy.", "analogy": "Robot-kolega, který po každém pushi spustí testy za tebe.", "lesson": "9.2" },
+  { "id": "workflow", "term": "workflow", "explain": "Soubor v .github/workflows, který popisuje, kdy a jaké kroky má GitHub Actions udělat.", "analogy": "Recept: seznam kroků, které se provedou jeden po druhém.", "lesson": "9.2" },
+  { "id": "yaml", "term": "YAML", "explain": "Textový formát pro nastavení, ve kterém záleží na odsazení mezerami.", "analogy": "Osnova dokumentu: co je odsazené, patří pod řádek nad tím.", "lesson": "9.2" },
+  { "id": "github-pages", "term": "GitHub Pages", "explain": "Služba GitHubu, která zdarma zveřejní webovou stránku z repa.", "analogy": "Výstavní síň v galerii, kam pověsíš svou práci.", "lesson": "9.3" },
+  { "id": "artefakt", "term": "artefakt", "explain": "Balík souborů, který vznikne při běhu workflow a předá se dál, třeba HTML report.", "analogy": "Krabice, kterou jedna směna předá další.", "lesson": "9.3" },
+  { "id": "readme", "term": "README", "explain": "Úvodní soubor repa, který GitHub ukazuje na hlavní stránce projektu.", "analogy": "Výloha obchodu.", "lesson": "9.4" },
+  { "id": "markdown", "term": "Markdown", "explain": "Jednoduchý způsob formátování textu značkami: # nadpis, - odrážka, [text](adresa) odkaz.", "analogy": "Poznámky na lístečku, ze kterých se vyklube hezky vysázený text.", "lesson": "9.4" },
+  { "id": "badge", "term": "badge", "explain": "Malý obrázek v README, který ukazuje aktuální stav, třeba jestli pipeline prochází.", "analogy": "Odznak na batohu, který prozradí, co umíš.", "lesson": "9.4" }
+]

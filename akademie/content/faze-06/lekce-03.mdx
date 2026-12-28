@@ -1,0 +1,145 @@
+export const meta = { sections: 4 }
+
+export const hledani = `
+import { test, expect } from '@playwright/test';
+
+test('hledání najde Janu Dvořákovou', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+  await page.goto('/klienti');
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  await expect(page.getByTestId('client-row')).toHaveCount(1);
+});
+`
+
+export const pauza = `
+  await page.goto('/klienti');
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.pause(); // DOČASNĚ: tady se test zastaví a otevře se Inspector
+  await page.getByRole('button', { name: 'Hledat' }).click();
+`
+
+export const novyKlient = `
+test('poradce založí klienta Karla Svobodu', async ({ page }) => {
+  // přihlášení tu pro přehlednost vynecháváme
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Jméno', { exact: true }).fill('Karel');
+  await page.getByLabel('Příjmení').fill('Svoboda');
+  await page.getByLabel('Rodné číslo').fill('865208/4419');
+  await page.getByLabel('E-mail').fill('karel.svoboda@example.cz');
+  await page.getByLabel('Telefon').fill('+420 777 123 456');
+  await page.getByLabel('Ulice a č. p.').fill('Dlouhá 12');
+  await page.getByLabel('Město').fill('Praha');
+  await page.getByLabel('PSČ').fill('110 00');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+  await expect(page.getByRole('status')).toContainText('byl založen');
+});
+`
+
+<Section n={1} title="Výklad: zastav hru a rozhlédni se">
+
+<Zofre mood="vysvetluje">
+Trace je záznam **po** činu. Někdy ale chceš být u toho živě: zastavit test v půlce, rozhlédnout se po stránce a pustit ho dál o jeden krok. Tomu se říká <Term id="debug">debug</Term>.
+</Zofre>
+
+Při ručním testování to děláš přirozeně. Klikneš, zastavíš se, podíváš se, a teprve pak jdeš dál. Debug dělá totéž s automatickým testem.
+
+**1. Polož <Term id="breakpoint">breakpoint</Term>.** Ve VS Code klikni vlevo vedle čísla řádku. Objeví se červená tečka. Na tomhle řádku se test zastaví, **ještě než ho provede**.
+
+**2. Spusť test v režimu debug.** Klikni pravým tlačítkem na zelený trojúhelník u testu a vyber `Debug Test`. Nebo v panelu Testing najeď na test a klikni na ikonu trojúhelníku s broučkem. Když máš zaškrtnuté `Show browser`, uvidíš i prohlížeč.
+
+**3. Krokuj.** Nahoře se objeví lišta s tlačítky. <Term id="krokovani">Krokování</Term> je jako zpomalený záznam:
+
+- `Continue` (F5): pokračuj až k dalšímu breakpointu nebo do konce.
+- `Step Over` (F10): proveď jeden řádek a zase zastav.
+- `Stop` (Shift+F5): ukonči test.
+
+<Compare
+  title="Plán vyšetřování"
+  steps={[
+    { text: 'Přihlášení proběhne samo, to nás teď nezajímá', lines: [4, 5, 6, 7, 8] },
+    { text: 'Breakpoint: zastav těsně před hledáním', lines: [10] },
+    { text: 'Step Over: vyplní se hledaný text, zkontroluj ho v prohlížeči', lines: [10] },
+    { text: 'Step Over: klikne se na Hledat', lines: [11] },
+    { text: 'Continue: proběhne ověření a test skončí', lines: [12] },
+  ]}
+  code={hledani}
+/>
+
+<Tip title="Lokátory živě">
+
+Když test stojí na breakpointu a máš zaškrtnuté `Show browser`, klikni v kódu na lokátor. Playwright ho v prohlížeči zvýrazní. Hned vidíš, jestli míří na správný prvek.
+
+</Tip>
+
+</Section>
+
+<Section n={2} title="Výklad: Inspector a page.pause()">
+
+Debug jde spustit i z terminálu:
+
+`npx playwright test tests/faze-05/klient.spec.ts --debug`
+
+Otevře se prohlížeč a <Term id="playwright-inspector">Playwright Inspector</Term>, malé okno s kódem testu. Tlačítkem `Step over` jdeš po krocích, `Resume` pustí test dál. S `--debug` se navíc vypne časový limit testu, takže tě nic nehoní.
+
+Někdy chceš zastavit na jednom konkrétním místě. Pak do testu dočasně vlož `await page.pause()`:
+
+<CodeExplorer
+  code={pauza}
+  notes={{
+    3: 'Tady se test zastaví a otevře Inspector. Funguje, když běží prohlížeč viditelně: při --debug, při Debug Test, nebo se zaškrtnutým Show browser.',
+    4: 'Tenhle krok proběhne, až v Inspectoru klikneš na Resume nebo Step over.',
+  }}
+/>
+
+<Warning title="Po vyšetřování ukliď">
+
+`page.pause()` je jako lepicí páska přes dveře: na vyšetřování dobrá, ale pak ji sundej. Před commitem ho z testu smaž. Breakpointy klidně nech, ty se do kódu neukládají.
+
+</Warning>
+
+</Section>
+
+<Section n={3} title="Zkus si: kam položíš breakpoint?">
+
+Test zakládá Karla Svobodu a spadne. Chceš vidět **celý vyplněný formulář těsně předtím, než se klikne na Uložit**.
+
+<CodeExplorer
+  id="1"
+  code={novyKlient}
+  task={{ prompt: 'Klikni na řádek, kam položíš breakpoint.', answer: 12, hint: 'Breakpoint zastaví test PŘED provedením řádku. Na který řádek ho dáš, aby bylo všechno vyplněné, ale ještě se neklikalo?' }}
+/>
+
+<Quiz
+  id="1"
+  question="Který nástroj se hodí? Vyber všechna pravdivá tvrzení."
+  options={[
+    { text: 'Test spadl v noci a už neběží: podívám se do trace', correct: true, why: 'Ano. Trace je záznam po činu, test kvůli němu nemusíš pouštět znovu.' },
+    { text: 'Chci test zastavit na řádku 12 a projít ho po krocích: breakpoint a Debug Test', correct: true, why: 'Ano, to je přesně práce pro breakpoint.' },
+    { text: 'Chci krokovat z terminálu: npx playwright test --debug', correct: true, why: 'Ano, otevře se Playwright Inspector.' },
+    { text: 'page.pause() nechám v testu natrvalo, kdyby se to zase hodilo', why: 'Ne. Test by se pokaždé zastavil a čekal. Po vyšetřování ho smaž.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Breakpoint** (červená tečka u řádku) zastaví test **před** provedením řádku.
+- **Debug Test** ve VS Code spustí test tak, že se na breakpointu zastaví. `Step Over` udělá jeden krok, `Continue` pokračuje.
+- `npx playwright test --debug` otevře **Playwright Inspector** a vypne časový limit.
+- `await page.pause()` zastaví test na konkrétním místě. Před commitem ho smaž.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf! Teď umíš zastavit čas. To ani já neumím, a to jsem stará čivava s brýlemi. Příště si posvítíme na nejzákeřnější případy: testy, které jednou projdou a jednou ne. 🐾
+</Zofre>
+
+</Section>

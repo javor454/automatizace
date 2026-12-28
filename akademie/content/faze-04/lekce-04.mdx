@@ -1,0 +1,181 @@
+export const meta = { sections: 5 }
+
+export const filtr = `
+// Všechny řádky tabulky klientů (na první stránce jich je 10)
+const radky = page.getByTestId('client-row');
+
+// Jen řádek, ve kterém je text Dvořáková
+const radekJany = page.getByTestId('client-row').filter({ hasText: 'Dvořáková' });
+
+// Uvnitř řádku najdi odkaz a klikni na něj
+await radekJany.getByRole('link').click();
+
+// Pořadí: první, druhý (počítá se od nuly!), poslední
+page.getByTestId('client-row').first();
+page.getByTestId('client-row').nth(1);
+page.getByTestId('client-row').last();
+`
+
+export const kostra = `
+import { test, expect } from '@playwright/test';
+
+test('hledání najde jednu klientku', async ({ page }) => {
+  // Přihlášení poradce (stejné jako v minulých misích)
+  // …
+  await page.getByRole('link', { name: 'Klienti', exact: true }).click();
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  // Ověř, že v tabulce zůstal právě jeden řádek
+  await expect(page.getByTestId('client-row')).toHaveCount(1);
+});
+
+test('z detailu klienta na krok Produkt', async ({ page }) => {
+  // Přihlášení poradce, Klienti a otevření detailu klienta
+  // …
+  await page.getByRole('link', { name: 'Nová objednávka' }).click();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  // Ověř, že se ukázal krok Produkt
+  await expect(page.getByRole('heading', { name: 'Produkt', exact: true })).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: když je stejných prvků víc">
+
+<Zofre mood="vysvetluje">
+Na psí výstavě je dvacet čivav. Když zavoláš „čivava!“, otočí se všechny. Musíš upřesnit: „ta s brýlemi“. To jsem já. 🤓
+</Zofre>
+
+V tabulce klientů má každý řádek test id `client-row`. Lokátor `page.getByTestId('client-row')` tedy najde **všechny** řádky na stránce. Na kliknutí je to moc, strict mode by protestoval. Musíme výběr zúžit.
+
+<Shot src="barkleys-klienti" alt="Tabulka klientů v Barkleys" caption="Deset řádků, každý s test id client-row. Který z nich chceš?" />
+
+Na zúžení máš dva nástroje:
+
+- <Term id="filter">filter</Term>: `.filter({ hasText: 'Dvořáková' })` nechá jen prvky, ve kterých je daný text. Funguje jako sítko na těstoviny.
+- **pořadí**: `.first()` první, `.last()` poslední, `.nth(číslo)` podle pořadí. Pozor, `nth` počítá **od nuly**: `nth(0)` je první, `nth(1)` druhý. Jako patra v domě, kde se začíná přízemím.
+
+A když už máš jeden řádek, můžeš hledat **uvnitř něj**. Stačí za něj přidat další `getBy…`. Jako když v kufru otevřeš jen jednu kapsu.
+
+<CodeExplorer
+  id="1"
+  code={filtr}
+  notes={{
+    2: 'Lokátor na všechny řádky. Do krabičky ho klidně dát můžeš, ale klikat na něj nejde.',
+    5: 'Sítko: zůstane jen řádek s textem Dvořáková.',
+    8: 'Hledání uvnitř řádku: odkaz, který je jen v tomhle řádku.',
+    11: 'first() je totéž co nth(0).',
+    12: 'nth(1) je DRUHÝ řádek, protože se počítá od nuly.',
+    13: 'last() je poslední řádek.',
+  }}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: sítko, nebo pořadí?">
+
+Kdykoliv to jde, použij **filter podle textu**. Pořadí se totiž mění. Stačí, že kolegyně založí klientku Adámkovou, a najednou je první řádek někdo jiný. `filter({ hasText: 'Dvořáková' })` najde Janu, ať je v tabulce kdekoliv.
+
+`nth`, `first` a `last` se hodí, když na pořadí opravdu záleží. Třeba když ověřuješ, že tabulka je seřazená podle abecedy.
+
+<Quiz
+  id="1"
+  question="Chceš otevřít detail klientky Dvořákové. Který lokátor je nejspolehlivější?"
+  options={[
+    { text: "page.getByTestId('client-row').filter({ hasText: 'Dvořáková' }).getByRole('link')", correct: true, why: 'Ano. Najde řádek podle jména a v něm odkaz. Pořadí v tabulce nehraje roli.' },
+    { text: "page.getByTestId('client-row').nth(4).getByRole('link')", why: 'Dnes to možná vyjde, ale stačí jeden nový klient a na pátém místě je někdo jiný.' },
+    { text: "page.getByRole('link')", why: 'Tohle najde všechny odkazy na stránce, včetně menu. Strict mode by protestoval.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Zkus si: řádek po řádku">
+
+<LocatorLab
+  id="1"
+  page="/klienti"
+  as="poradce"
+  task="Najdi všechny řádky tabulky klientů na první stránce."
+  expectCount={10}
+  placeholder="page.getByTestId('…')"
+/>
+
+<LocatorLab
+  id="2"
+  page="/klienti"
+  as="poradce"
+  task="Najdi jen řádek klientky Dvořákové."
+  expectCount={1}
+  expectText="Dvořáková"
+  placeholder="page.getByTestId('client-row').filter({ hasText: '…' })"
+/>
+
+<LocatorLab
+  id="3"
+  page="/klienti"
+  as="poradce"
+  task="Najdi první řádek tabulky (podle abecedy je tam Benešová)."
+  expectCount={1}
+  expectText="Benešová"
+/>
+
+<LocatorLab
+  id="4"
+  page="/klienti"
+  as="poradce"
+  task="V řádku klientky Dvořákové najdi odkaz na její detail."
+  expectCount={1}
+  expectText="Dvořáková"
+/>
+
+</Section>
+
+<Section n={4} title="Výklad: tvoje mise">
+
+<Zofre mood="vita">
+Teď tě čeká **mise M4: Stopařka**. Dvě stopy, dva testy ve složce `tests/faze-04`.
+</Zofre>
+
+Tady je kostra. Přihlášení a cestu na detail klienta doplň sama, to už umíš.
+
+<CodeExplorer
+  id="2"
+  code={kostra}
+  notes={{
+    5: 'Tady doplň přihlášení. Zatím ho do každého testu zkopíruj. Jak se opakování zbavit, se naučíš ve fázi 7.',
+    10: 'toHaveCount(1) ověří, že lokátor najde přesně jeden prvek. Playwright počká, až se výsledky hledání načtou.',
+    15: 'Doplň cestu na detail klienta. Třeba přes řádek v tabulce a odkaz v něm, jako v laboratoři.',
+    16: 'Nová objednávka je v detailu klienta odkaz.',
+    17: 'Průvodce už má klienta vybraného, takže stačí pokračovat.',
+    19: 'Nadpis Produkt. exact: true, aby se nepletl s jinými texty.',
+  }}
+/>
+
+Na co si dát pozor:
+
+1. Používej aspoň **tři různé** `getBy…` (třeba `getByRole`, `getByLabel`, `getByTestId`).
+2. Aspoň jednou použij `filter` nebo `nth`.
+3. Žádné CSS selektory, žádné `page.locator('…')`.
+4. Klienta můžeš hledat podle údaje, který dovoluje Zadání.
+5. Každý test musí něco ověřit. O ověřování se víc naučíš ve fázi 5. Zatím ti stačí `toHaveCount` a `toBeVisible` z kostry.
+
+<OpenInVSCode path="tests" />
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- `filter({ hasText: '…' })` nechá jen prvky s daným textem.
+- `first()`, `last()` a `nth(n)` vybírají podle pořadí. `nth` počítá od nuly.
+- Za nalezený řádek můžeš přidat další `getBy…` a hledat uvnitř něj.
+- Filtr podle textu je spolehlivější než pořadí.
+
+</Summary>
+
+<Zofre mood="slavi">
+Gratuluju, stopařko! Teď najdeš klienta i v plné tabulce. Hurá na misi M4! 🏅
+</Zofre>
+
+</Section>

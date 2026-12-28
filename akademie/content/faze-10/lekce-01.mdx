@@ -1,0 +1,124 @@
+export const meta = { sections: 4 }
+
+export const spatnyPrompt = `
+napiš test na klienty
+`
+
+export const dobryPrompt = `
+Kontext: Testuju bankovní aplikaci Barkleys (běží na http://localhost:3000).
+Píšu testy v Playwrightu s TypeScriptem do složky tests/.
+Přihlášení: uživatel poradce, heslo Barkleys123!
+
+Cíl: Napiš test, který na stránce /klienti vyhledá klientku podle příjmení
+„Dvořáková“ a ověří, že se najde právě jeden řádek.
+
+Kritéria:
+- lokátory přes getByRole nebo getByLabel, žádné CSS selektory
+- žádné page.waitForTimeout
+- test končí ověřením přes expect
+- ulož ho do tests/faze-10/hledani.spec.ts
+
+Ukázka: drž se stylu mých testů ve složce tests/faze-07.
+`
+
+<Section n={1} title="Výklad: nový brigádník">
+
+<Zofre mood="vita">
+Vítej v Laboratoři AI! 🤖 Poslední destinace. Tady se naučíš AI zkrotit: zadat jí práci tak, aby ti opravdu pomohla, a poznat, kdy plácá nesmysly.
+</Zofre>
+
+Představ si AI jako nového brigádníka. Je neuvěřitelně rychlý, přečetl všechny knihy o Playwrightu a nikdy není unavený. Jenže **nebyl na žádné poradě**. Neví, jakou appku testuješ, jak se v ní tlačítka jmenují ani co říká zadání. Co mu neřekneš, si domyslí.
+
+A to domýšlení je zrádné. AI umí sebevědomě napsat tlačítko „Vyhledat“, i když se ve skutečnosti jmenuje „Hledat“. Takovému sebejistému výmyslu se říká <Term id="halucinace">halucinace</Term>.
+
+Proto je nejdůležitější dovednost **dobré zadání**, odborně <Term id="prompt">prompt</Term>. Je to jako bug report: čím přesnější, tím méně otázek a omylů.
+
+</Section>
+
+<Section n={2} title="Výklad: anatomie dobrého zadání">
+
+Porovnej dvě zadání stejného úkolu. Tohle je špatné:
+
+<CodeExplorer id="1" code={spatnyPrompt} notes={{ 1: 'Jaké klienty? Kterou appku? Co ověřit? Kam test uložit? AI si všechno domyslí.' }} />
+
+A tohle dobré. Má čtyři části: **kontext**, **cíl**, **kritéria** a **ukázku**.
+
+<Compare
+  title="Části dobrého zadání"
+  steps={[
+    { text: 'Kontext: co testuju, čím, jak se přihlásit', lines: [1, 2, 3] },
+    { text: 'Cíl: co přesně má test udělat a ověřit', lines: [5, 6] },
+    { text: 'Kritéria: podle čeho poznám, že je výsledek dobrý', lines: [8, 9, 10, 11, 12] },
+    { text: 'Ukázka: jak vypadá dobrá práce', lines: [14] },
+  ]}
+  code={dobryPrompt}
+/>
+
+Kritéria jsou vlastně <Term id="akceptacni-kriteria">akceptační kritéria</Term>, jak je znáš z ticketů: seznam podmínek, které musí výsledek splnit. Díky nim pak výsledek AI snadno zkontroluješ.
+
+<Tip title="Když výsledek nesedí">
+
+Nepiš jen „je to špatně“. Napiš, **co** je špatně, a vlož chybovou hlášku z testu. Přesně jako dobrý bug report: kroky, očekávaný a skutečný výsledek.
+
+</Tip>
+
+<Zofre mood="premysli">
+Ještě jedna věc. V Akademii jsem i tvůj tutor, takže u misí ti spíš poradím, než abych napsal celé řešení. Zadání ale trénuj stejně. Čím líp zadáš, tím líp ti pomůžu. 🐾
+</Zofre>
+
+</Section>
+
+<Section n={3} title="Zkus si: rozlož zadání">
+
+<Sort
+  id="1"
+  categories={['Kontext', 'Cíl', 'Kritéria']}
+  items={[
+    { text: 'Testuju aplikaci Barkleys na localhost:3000', category: 'Kontext' },
+    { text: 'Přihlásit se dá jako poradce s heslem Barkleys123!', category: 'Kontext' },
+    { text: 'Ověř, že po uložení klienta se zobrazí hláška o založení', category: 'Cíl' },
+    { text: 'Vyhledej klientku podle příjmení a otevři její detail', category: 'Cíl' },
+    { text: 'Žádné CSS selektory', category: 'Kritéria' },
+    { text: 'Každý test končí expect', category: 'Kritéria' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Které zadání dá AI nejlepší šanci napsat dobrý test?"
+  options={[
+    { text: 'Testuju Barkleys v Playwrightu. Napiš test, který přihlásí poradce a ověří pozdrav „Dobrý den, Petra“. Bez waitForTimeout, lokátory getByRole nebo getByLabel.', correct: true, why: 'Má kontext, jasný cíl i kritéria. Výsledek snadno zkontroluješ.' },
+    { text: 'Napiš nějaký dobrý test.', why: 'AI netuší, co je pro tebe dobré. Domyslí si všechno, i to, co neexistuje.' },
+    { text: 'Napiš test na přihlášení, ať je hezký a funguje.', why: 'Lepší, ale chybí kontext (jaká appka, jaký účet) a kritéria (co znamená „funguje“).' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="AI napsala getByRole('button', { name: 'Vyhledat' }), ale v Barkleys je tlačítko Hledat. Jak se tomu říká?"
+  options={[
+    { text: 'Halucinace', correct: true, why: 'Ano. AI si sebejistě vymyslela něco, co neexistuje.' },
+    { text: 'Flaky test', why: 'Flaky test jednou projde a jednou ne. Tenhle neprojde nikdy, protože tlačítko neexistuje.' },
+    { text: 'Mock', why: 'Mock je podstrčená odpověď serveru (lekce 8.3). Tady AI prostě vymýšlí.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- AI je rychlý brigádník, který nebyl na poradě. Co mu neřekneš, si domyslí.
+- Sebejistý výmysl se jmenuje **halucinace**.
+- Dobré zadání má **kontext**, **cíl**, **kritéria** a **ukázku**.
+- Kritéria jsou jako akceptační kritéria v ticketu. Podle nich výsledek zkontroluješ.
+- Když výsledek nesedí, napiš co přesně a vlož chybovou hlášku.
+
+</Summary>
+
+<Zofre mood="slavi">
+Super! Teď umíš AI zadat práci jako zkušená vedoucí týmu. Příště se naučíš její práci kontrolovat. A to je ta důležitější půlka. 🐾
+</Zofre>
+
+</Section>

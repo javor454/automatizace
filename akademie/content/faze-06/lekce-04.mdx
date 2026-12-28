@@ -1,0 +1,178 @@
+export const meta = { sections: 5 }
+
+export const nestabilni = `
+await page.goto('/klienti');
+await page.getByLabel('Hledat klienta').fill('Dvořáková');
+await page.getByRole('button', { name: 'Hledat' }).click();
+await page.waitForTimeout(500);
+expect(await page.getByRole('link', { name: 'Dvořáková' }).isVisible()).toBe(true);
+`
+
+export const spolehlivy = `
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.request.post('/api/test/reset');
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+
+test('hledání najde Dvořákovou', async ({ page }) => {
+  await page.goto('/klienti');
+  await page.getByLabel('Hledat klienta').fill('Dvořáková');
+  await page.getByRole('button', { name: 'Hledat' }).click();
+  await expect(page.getByRole('link', { name: 'Dvořáková' })).toBeVisible();
+});
+`
+
+export const evaNova = `
+test('poradce založí klientku Evu Novou', async ({ page }) => {
+  // přihlášení tu pro přehlednost vynecháváme
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Jméno', { exact: true }).fill('Eva');
+  await page.getByLabel('Příjmení').fill('Nová');
+  await page.getByLabel('Rodné číslo').fill('915615/2313');
+  await page.getByLabel('E-mail').fill('eva.nova@example.cz');
+  await page.getByLabel('Telefon').fill('+420 777 111 222');
+  await page.getByLabel('Ulice a č. p.').fill('Dlouhá 12');
+  await page.getByLabel('Město').fill('Praha');
+  await page.getByLabel('PSČ').fill('110 00');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+  await expect(page.getByRole('status')).toContainText('byl založen');
+});
+`
+
+<Section n={1} title="Výklad: test, který jednou projde a jednou ne">
+
+<Zofre mood="premysli">
+Nejzákeřnější případ v kanceláři? Test, který **na tvém počítači prošel**, ráno u kolegy spadl a odpoledne zase prošel. Nikdo neví proč. Takovým testům přestane brzy každý věřit.
+</Zofre>
+
+<Term id="flaky-test">Flaky test</Term> je nestabilní test. Kód se nezměnil, aplikace se nezměnila, a výsledek jednou zelený, jednou červený. Jako pes, který míček někdy přinese a někdy ne.
+
+Tři nejčastější příčiny:
+
+1. **Časování.** Barkleys odpovídá se zpožděním 0,3 až 1,2 sekundy. Test, který čeká pevně půl vteřiny, má štěstí jen někdy.
+2. **Data.** Test počítá s daty, která mezitím někdo změnil. Třeba zakládá klienta, který už existuje z minulého běhu.
+3. **Pořadí.** Test B spoléhá na to, že před ním proběhl test A. Pustíš B samotný, a spadne.
+
+K tomu přidej klasiku: **zapomenutý `await`**. Playwright krok odstartuje, ale test nečeká, až doběhne, a jde dál. Někdy to stihne, někdy ne.
+
+Na časování už lék znáš z fáze 5. Připomeň si, jak Playwright čeká sám:
+
+<Animation name="auto-waiting" />
+
+Takhle vypadá typický nestabilní kód:
+
+<CodeExplorer
+  code={nestabilni}
+  notes={{
+    4: 'Pevné čekání půl vteřiny. Když server odpoví za 0,3 s, zbytečně čekáš. Když za 1,2 s, je to málo a test spadne.',
+    5: 'isVisible() se podívá jen jednou, v tu chvíli. Nečeká. Když výsledek ještě nedorazil, vrátí false a test spadne.',
+  }}
+/>
+
+Lék: **web-first asserce** jako `toBeVisible`, `toHaveText` nebo `toHaveCount`. Opakují kontrolu, dokud neplatí, až do 5 sekund. A `waitForTimeout` **nikdy**.
+
+</Section>
+
+<Section n={2} title="Výklad: každý test je samostatný výlet">
+
+Proti problémům s daty a pořadím platí jedno pravidlo: **každý test si nese vlastní batoh.** Nesmí počítat s tím, co nechal jiný test.
+
+- **Reset dat** na začátku každého testu. <Term id="reset-dat">Reset dat</Term> vrátí Barkleys do výchozího stavu, jako restart levelu: `await page.request.post('/api/test/reset')`.
+- **Unikátní data**, když test něco zakládá. Jak je vyrobit, se naučíš v lekci 7.2.
+- **Žádné spoléhání na pořadí.** Test musí projít, i když ho pustíš úplně samotný.
+
+`test.beforeEach` označuje kroky, které proběhnou před každým testem v souboru. Podrobně ho rozebereme ve fázi 7. Najeď myší na kroky vlevo:
+
+<Compare
+  title="Krok test casu → spolehlivý kód"
+  steps={[
+    { text: 'Předpoklad: data Barkleys jsou ve výchozím stavu', lines: [4] },
+    { text: 'Předpoklad: poradkyně Petra je přihlášená', lines: [5, 6, 7, 8, 9] },
+    { text: 'Vyhledej klientku Dvořáková', lines: [13, 14, 15] },
+    { text: 'Očekávaný výsledek: v seznamu je Dvořáková (Playwright počká sám)', lines: [16] },
+  ]}
+  code={spolehlivy}
+/>
+
+Jak poznáš, že je test stabilní? Pustíš ho víckrát za sebou. Přepínač <Term id="repeat-each">--repeat-each</Term> spustí každý test zadaný počet krát:
+
+`npx playwright test tests/faze-06 --repeat-each=3`
+
+Projde všech 15 běhů? Výborně. Spadne jeden ze tří? Máš flaky test.
+
+<Tip>
+
+Existují i automatická opakování (`retries`). Test, který napoprvé spadne a napodruhé projde, označí report jako `flaky`. Je to užitečné varování, ale **není to oprava**. Příčinu musíš najít a odstranit.
+
+</Tip>
+
+</Section>
+
+<Section n={3} title="Zkus si: spolehlivé, nebo flaky?">
+
+<Sort
+  id="1"
+  categories={['Spolehlivé', 'Flaky']}
+  items={[
+    { text: 'await page.waitForTimeout(1000) před ověřením', category: 'Flaky' },
+    { text: 'await expect(locator).toBeVisible()', category: 'Spolehlivé' },
+    { text: 'expect(await locator.isVisible()).toBe(true)', category: 'Flaky' },
+    { text: 'Test počítá s klientem, kterého založil předchozí test', category: 'Flaky' },
+    { text: 'Reset dat v test.beforeEach', category: 'Spolehlivé' },
+    { text: 'Chybí await před kliknutím', category: 'Flaky' },
+    { text: 'Nový klient dostane pokaždé jiný e-mail a rodné číslo', category: 'Spolehlivé' },
+  ]}
+/>
+
+Tenhle test projde jen **napoprvé**. Podruhé spadne a formulář hlásí „Klient s tímto rodným číslem už existuje.“
+
+<CodeExplorer
+  id="1"
+  code={evaNova}
+  task={{ prompt: 'Na kterém řádku jsou data, která se při druhém běhu srazí s prvním?', answer: 6, hint: 'Který údaj smí mít v Barkleys jen jeden klient?' }}
+/>
+
+Oprava? Buď reset dat před testem, nebo pokaždé nové rodné číslo. Ideálně obojí.
+
+</Section>
+
+<Section n={4} title="Mise: Detektivka">
+
+<Zofre mood="varuje">
+Teď tě čeká mise **Detektivka**! Na stole leží pět rozbitých testů. Každý je rozbitý jinak. A pozor: ověření jsou **důkazy**. Kdo maže důkazy, není detektivka, ale pachatelka. 🕵️
+</Zofre>
+
+1. V Akademii otevři misi a klikni na `Připravit případy`. Do složky `tests/faze-06` se zkopíruje pět testů.
+2. Pusť je. Každý spadne nebo je nestabilní.
+3. U každého případu postupuj jako detektivka: **hláška** (co čekal, co dostal, kde) → **trace** (jak vypadala stránka) → případně **debug** (zastav a krokuj) → oprava.
+4. Dodrž pravidla:
+   - Žádné ověření (`expect`) nemaž. Akademie hlídá, že jich není méně než na začátku.
+   - Žádné `waitForTimeout`.
+   - Testy musí projít **třikrát po sobě**: `npx playwright test tests/faze-06 --repeat-each=3`.
+
+<OpenInVSCode path="tests/faze-06" />
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **Flaky test** jednou projde a jednou ne. Příčiny: časování, data, pořadí, zapomenutý `await`.
+- Na časování: **web-first asserce** (`toBeVisible`, `toHaveText`, `toHaveCount`), nikdy `waitForTimeout`.
+- Na data a pořadí: **reset dat** v `beforeEach`, unikátní data a každý test samostatný.
+- Stabilitu ověříš přes `--repeat-each=3`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Detektivní výcvik máš za sebou. Pět případů na tebe čeká, a já věřím, že je rozlouskneš všechny. Haf! 🐾
+</Zofre>
+
+</Section>

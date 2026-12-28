@@ -1,0 +1,158 @@
+export const meta = { sections: 4 }
+
+export const urok = `
+import { test, expect } from '@playwright/test';
+
+const pripady = [
+  { vklad: '100000', urok: '4 000 Kč' },
+  { vklad: '250000', urok: '10 000 Kč' },
+  { vklad: '300000', urok: '11 000 Kč' },
+];
+
+test.describe('Úrok spořicího účtu', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.request.post('/api/test/reset');
+    await page.goto('/prihlaseni');
+    await page.getByLabel('Uživatelské jméno').fill('poradce');
+    await page.getByLabel('Heslo').fill('Barkleys123!');
+    await page.getByRole('button', { name: 'Přihlásit se' }).click();
+    await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+  });
+
+  for (const pripad of pripady) {
+    test(\`úrok z vkladu \${pripad.vklad} Kč\`, async ({ page }) => {
+      await page.goto('/objednavky/nova?klient=1');
+      await page.getByRole('button', { name: 'Pokračovat' }).click();
+      await page.getByLabel('Spořicí účet').check();
+      await page.getByLabel('Počáteční vklad (Kč)').fill(pripad.vklad);
+      await expect(page.getByLabel('Očekávaný roční úrok')).toHaveText(pripad.urok);
+    });
+  }
+});
+`
+
+export const emaily = `
+for (const email of ['iva.mala', 'iva mala@example.cz', 'iva.mala@']) {
+  test(\`neplatný e-mail: \${email}\`, async ({ page }) => {
+    await page.goto('/klienti/novy');
+    // … ostatní pole vyplň platnými údaji jako ve fázi 5
+    await page.getByLabel('E-mail').fill(email);
+    await page.getByRole('button', { name: 'Uložit' }).click();
+    await expect(page.getByText('Neplatný e-mail.')).toBeVisible();
+  });
+}
+`
+
+<Section n={1} title="Výklad: jedna tabulka, mnoho testů">
+
+<Zofre mood="vysvetluje">
+Chceš ověřit úrok pro tři různé vklady. Napíšeš tři skoro stejné testy, které se liší jen čísly? To je jako fotit stejnou fotku třikrát, jen s jiným kloboukem. Dá se to chytřeji.
+</Zofre>
+
+Při ručním testování to znáš: test case má **tabulku testovacích dat** a ty stejné kroky projdeš pro každý řádek. V Playwrightu se tomu říká <Term id="parametrizace">parametrizace</Term>.
+
+Potřebuješ dvě věci:
+
+- <Term id="pole-hodnot">Pole</Term>: seznam v hranatých závorkách. Každá položka je jeden řádek tabulky, tady objekt s vkladem a očekávaným úrokem.
+- <Term id="cyklus-for">Cyklus</Term> `for (const pripad of pripady)`: „pro každý případ ze seznamu udělej…“ Uvnitř je obyčejný `test()`, takže vznikne tolik testů, kolik je řádků.
+
+Každý test musí mít **jiný název**, jinak Playwright ohlásí chybu. Proto je název v <Term id="sablonovy-text">šablonovém textu</Term>: v obrácených apostrofech, kam se místo `${pripad.vklad}` dosadí hodnota. V panelu Testing pak uvidíš tři testy: „úrok z vkladu 100000 Kč“, „úrok z vkladu 250000 Kč“ a „úrok z vkladu 300000 Kč“.
+
+<Compare
+  title="Tabulka testovacích dat vs. kód"
+  steps={[
+    { text: 'Řádek 1: vklad 100 000 Kč → úrok 4 000 Kč', lines: [4] },
+    { text: 'Řádek 2: vklad 250 000 Kč → úrok 10 000 Kč (přesně na hranici)', lines: [5] },
+    { text: 'Řádek 3: vklad 300 000 Kč → úrok 11 000 Kč (nad hranicí)', lines: [6] },
+    { text: 'Pro každý řádek tabulky proveď stejné kroky', lines: [19] },
+    { text: 'Název testu prozradí, který řádek právě běží', lines: [20] },
+    { text: 'Kroky: nová objednávka, spořicí účet, zadej vklad z tabulky', lines: [21, 22, 23, 24] },
+    { text: 'Očekávaný výsledek: úrok z tabulky', lines: [25] },
+  ]}
+  code={urok}
+/>
+
+**Očekávané hodnoty si spočítej předem, ručně, podle zadání.** Spořicí účet má 4 % ročně z částky do 250 000 Kč včetně a 2 % z části nad 250 000 Kč:
+
+- 100 000 × 4 % = **4 000 Kč**
+- 250 000 × 4 % = **10 000 Kč**
+- 300 000: 10 000 + (50 000 × 2 %) = 10 000 + 1 000 = **11 000 Kč**
+
+Všimni si výběru čísel: jedno pod hranicí, jedno přesně na ní a jedno nad ní. Technika hraničních hodnot z ručního testování tu funguje úplně stejně.
+
+<Tip>
+
+Když některý z testů zčervená, postupuj jako v 6.1: přečti hlášku a podle zadání rozhodni, kdo se spletl, jestli test, nebo aplikace.
+
+</Tip>
+
+</Section>
+
+<Section n={2} title="Zkus si: poskládej cyklus">
+
+<Blocks
+  id="1"
+  task="Poskládej parametrizovaný test: cyklus, test s názvem podle vkladu, zadání vkladu, ověření úroku a obě uzavírací závorky."
+  lines={[
+    "for (const pripad of pripady) {",
+    "  test(`úrok z vkladu ${pripad.vklad} Kč`, async ({ page }) => {",
+    "    await page.getByLabel('Počáteční vklad (Kč)').fill(pripad.vklad);",
+    "    await expect(page.getByLabel('Očekávaný roční úrok')).toHaveText(pripad.urok);",
+    "  });",
+    "}",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Do pole pripady přidáš čtvrtý řádek: vklad 1 000 000 Kč. Jaký úrok do něj napíšeš a kolik testů pak uvidíš?"
+  options={[
+    { text: '25 000 Kč a 4 testy', correct: true, why: 'Ano. Z prvních 250 000 Kč je 10 000 Kč, ze zbylých 750 000 Kč 2 %, tedy 15 000 Kč. Celkem 25 000 Kč. A cyklus vytvoří 4 testy.' },
+    { text: '20 000 Kč a 4 testy', why: 'To by byla 2 % z celého milionu. Prvních 250 000 Kč se ale úročí 4 %.' },
+    { text: '25 000 Kč a 3 testy', why: 'Částka sedí, ale testů bude 4. Cyklus vytvoří jeden test za každý řádek pole.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Výklad: nejen úroky">
+
+Parametrizovat jde cokoli, co se opakuje s jinými daty. Třeba negativní testy z fáze 5. Tři neplatné e-maily, jeden test:
+
+<CodeExplorer
+  code={emaily}
+  notes={{
+    1: 'Pole může obsahovat i jen obyčejné texty. Každý text = jeden test.',
+    2: 'Název testu obsahuje e-mail, takže hned vidíš, který případ spadl.',
+    5: 'Do pole E-mail se dosadí hodnota z aktuálního průchodu cyklem.',
+  }}
+/>
+
+<Quiz
+  id="2"
+  question="Co je pravda o parametrizovaných testech? Vyber všechna pravdivá tvrzení."
+  options={[
+    { text: 'Každý případ ze seznamu je samostatný test se svým výsledkem', correct: true, why: 'Ano. Když spadne jeden případ, ostatní poběží dál a uvidíš přesně který.' },
+    { text: 'Názvy testů se musí lišit, proto do nich dosazuji hodnotu', correct: true, why: 'Ano. Dva testy se stejným názvem Playwright odmítne.' },
+    { text: 'Očekávaný výsledek je nejlepší spočítat v testu stejným vzorcem, jaký používá aplikace', why: 'Ne. Kdyby byl vzorec špatně, test by se spletl stejně jako aplikace. Očekávané hodnoty počítej předem podle zadání.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **Parametrizace** = jeden test pro celou tabulku testovacích dat.
+- Data dáš do **pole**, cyklus `for (const pripad of pripady)` vytvoří test pro každou položku.
+- Název testu musí být pro každý případ jiný: šablonový text s `${…}`.
+- Očekávané hodnoty počítej předem podle zadání. Vybírej i **hraniční hodnoty**.
+
+</Summary>
+
+<Zofre mood="slavi">
+Jeden test, tři případy, nula kopírování. Haf! Příště postavíš ovladač ke stránce, a pak tě čeká mise. 🐾
+</Zofre>
+
+</Section>

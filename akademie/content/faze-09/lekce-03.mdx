@@ -1,0 +1,147 @@
+export const meta = { sections: 4 }
+
+export const workflowPages = `
+name: Testy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --grep-invert @vizual
+      - uses: actions/upload-pages-artifact@v5
+        if: always()
+        with:
+          path: playwright-report
+
+  report:
+    needs: testy
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v5
+`
+
+<Section n={1} title="Výklad: výstava v galerii">
+
+<Zofre mood="vita">
+HTML report znáš: `npx playwright show-report` a v prohlížeči vidíš všechny testy, kroky a trace. Jenže ho vidíš jen ty. Dnes ho pověsíme do galerie, kde si ho prohlédne kdokoli. 🖼️
+</Zofre>
+
+<Term id="github-pages">GitHub Pages</Term> je služba GitHubu, která zdarma zveřejní webovou stránku z tvého repa. A HTML report je obyčejná webová stránka. Stačí ho tam dostat.
+
+Po testech na GitHubu vznikne složka `playwright-report`. Workflow ji zabalí do <Term id="artefakt">artefaktu</Term> (balíku souborů, který si úlohy předávají) a druhá úloha ho vystaví na Pages. Report pak najdeš na adrese:
+
+`https://tvoje-jmeno.github.io/automatizace/`
+
+Místo `tvoje-jmeno` dosaď své uživatelské jméno na GitHubu (malými písmeny).
+
+<Compare
+  title="Co se děje vs. workflow"
+  steps={[
+    { text: 'Povol workflow zveřejňovat na Pages', lines: [9, 10, 11, 12] },
+    { text: 'Spusť testy', lines: [26] },
+    { text: 'Zabal report, i když testy selžou', lines: [27, 28, 29, 30] },
+    { text: 'Po testech, jen z hlavní větve main…', lines: [33, 34] },
+    { text: '…vystav report na GitHub Pages', lines: [36, 38] },
+  ]}
+  code={workflowPages}
+/>
+
+Co je nového oproti lekci 9.2:
+
+- `permissions` dává workflow povolení zapisovat na Pages. Bez něj by ho GitHub nepustil.
+- `if: always()` znamená „udělej to vždycky, i když předchozí krok selhal“. Report je nejužitečnější právě tehdy, když něco spadne.
+- Úloha `report` čeká na úlohu `testy` (`needs`) a zveřejňuje jen z `main`. Pull requesty se tak testují, ale veřejný report přepisuje až sloučená verze.
+
+</Section>
+
+<Section n={2} title="Zkus si: najdi pojistku">
+
+<CodeExplorer
+  id="1"
+  code={workflowPages}
+  task={{ prompt: 'Na kterém řádku je pojistka, aby se report zabalil, i když testy selžou?', answer: 28, hint: 'Hledej always() hned pod krokem, který report balí.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Proč chceš report zveřejnit i ve chvíli, kdy testy selžou?"
+  options={[
+    { text: 'Právě tehdy potřebuješ vidět, který test spadl a proč', correct: true, why: 'Přesně. Zelený report je hezký, červený je užitečný.' },
+    { text: 'Aby to vypadalo, že testy prošly', why: 'Kdepak. Report ukáže pravdu, i červené testy.' },
+    { text: 'Nechceš, červený report se nemá zveřejňovat', why: 'Tester nic neschovává. Červený report je informace, ne ostuda.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Postup: pověs report do galerie">
+
+<Steps id="1">
+<Step title="Zapni GitHub Pages">
+
+Na GitHubu otevři svůj fork a jdi do **Settings** (Nastavení) → v levém menu **Pages**. V části **Build and deployment** nastav **Source** na **GitHub Actions**.
+
+</Step>
+<Step title="Uprav workflow">
+
+Ve VS Code otevři `.github/workflows/testy.yml` a nahraď jeho obsah receptem z ukázky výš. Pozor na odsazení.
+
+</Step>
+<Step title="Commitni, pushni a počkej">
+
+Pushni změnu do `main` (rovnou, nebo přes pull request a merge). Na záložce **Actions** uvidíš, že běh má teď dvě úlohy: `testy` a `report`. Počkej, až budou obě hotové.
+
+</Step>
+<Step title="Otevři report" check="pages-report-online">
+
+Otevři `https://tvoje-jmeno.github.io/automatizace/` (se svým jménem). Měl by se ukázat stejný HTML report, jaký znáš z počítače. Adresu najdeš i v **Settings → Pages**.
+
+</Step>
+</Steps>
+
+<Warning title="Co je na Pages, je veřejné">
+
+Report uvidí kdokoli s odkazem. V našich testech jsou jen testovací účty Barkleys, takže je to v pořádku. V práci by sis to s týmem nejdřív domluvila.
+
+</Warning>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- **GitHub Pages** zdarma zveřejní stránku z repa. HTML report je stránka.
+- Workflow zabalí `playwright-report` přes `actions/upload-pages-artifact` a vystaví ho přes `actions/deploy-pages`.
+- Workflow potřebuje `permissions` pro `pages` a `id-token`.
+- V **Settings → Pages** nastav **Source: GitHub Actions**.
+- Report najdeš na `https://tvoje-jmeno.github.io/automatizace/`.
+
+</Summary>
+
+<Zofre mood="slavi">
+Tvoje práce visí v galerii! 🖼️ Ten odkaz klidně pošli kamarádům. Příště z README uděláme vizitku, která na report ukáže. 🐾
+</Zofre>
+
+</Section>

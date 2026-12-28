@@ -1,0 +1,19 @@
+[
+  { "id": "role", "term": "role", "explain": "Typ uživatele, který určuje, co v aplikaci smí. V Barkleys poradce, manažer a admin.", "analogy": "Jako postavy ve hře: každá má jiné schopnosti.", "lesson": "8.1" },
+  { "id": "opravneni", "term": "oprávnění", "explain": "Co konkrétně smí uživatel s danou rolí vidět a dělat.", "analogy": "Jako přístupová karta, která otevře jen některé dveře.", "lesson": "8.1" },
+  { "id": "storage-state", "term": "storageState", "explain": "Uložené přihlášení (cookies) v souboru. Testy ho načtou a nemusí se znovu přihlašovat.", "analogy": "Festivalový náramek: frontu u pokladny vystojíš jen jednou.", "lesson": "8.1" },
+  { "id": "kontext-prohlizece", "term": "kontext prohlížeče", "explain": "Samostatná relace prohlížeče s vlastními cookies. Vytvoříš ji přes browser.newContext().", "analogy": "Jako anonymní okno: nic nesdílí s ostatními okny.", "lesson": "8.1" },
+  { "id": "iframe", "term": "iframe", "explain": "Stránka vložená do jiné stránky. V Playwrightu se do ní dostaneš přes page.frameLocator().", "analogy": "Televize v pokoji: vidíš jiný svět, ale rukou do něj nesáhneš.", "lesson": "8.2" },
+  { "id": "bounding-box", "term": "boundingBox", "explain": "Obdélník, kde prvek leží na obrazovce: x, y levého horního rohu, šířka a výška.", "analogy": "Souřadnice v Lodích: B5 je přesné políčko.", "lesson": "8.2" },
+  { "id": "mock", "term": "mock", "explain": "Podstrčená odpověď místo skutečného serveru. V Playwrightu přes page.route().", "analogy": "Kaskadér ve filmu: místo herce skočí někdo připravený a scéna vypadá stejně.", "lesson": "8.3" },
+  { "id": "http-status", "term": "stavový kód", "explain": "Trojciferné číslo, kterým server říká, jak požadavek dopadl: 200 OK, 201 vytvořeno, 4xx chyba klienta, 5xx chyba serveru.", "analogy": "Semafor: zelená, oranžová, červená.", "lesson": "8.3" },
+  { "id": "udalost", "term": "událost (event)", "explain": "Něco, co se v prohlížeči stane, třeba stažení souboru. Dá se na to čekat přes waitForEvent.", "analogy": "Zazvonění kurýra s balíkem.", "lesson": "8.4" },
+  { "id": "promise", "term": "promise", "explain": "Slib, že výsledek přijde později. Pomocí await na něj počkáš.", "analogy": "Lísteček s číslem objednávky v bistru: jídlo ještě nemáš, ale máš slib, že přijde.", "lesson": "8.4" },
+  { "id": "api", "term": "API", "explain": "Rozhraní, přes které si stránka (nebo test) povídá se serverem bez klikání.", "analogy": "Číšník, který nosí objednávky mezi sálem a kuchyní.", "lesson": "8.5" },
+  { "id": "endpoint", "term": "endpoint", "explain": "Konkrétní adresa API, třeba POST /api/clients pro založení klienta.", "analogy": "Konkrétní okénko na poště: jedno na balíky, druhé na dopisy.", "lesson": "8.5" },
+  { "id": "json", "term": "JSON", "explain": "Textový formát dat: názvy políček a jejich hodnoty ve složených závorkách.", "analogy": "Vyplněný formulář: vlevo políčko, vpravo hodnota.", "lesson": "8.5" },
+  { "id": "vizualni-test", "term": "vizuální test", "explain": "Test, který porovná screenshot stránky s uloženým referenčním obrázkem.", "analogy": "Hra Najdi 10 rozdílů.", "lesson": "8.6" },
+  { "id": "baseline", "term": "referenční screenshot (baseline)", "explain": "Uložený obrázek stránky ve správném stavu, se kterým se porovnávají další běhy.", "analogy": "Fotka z katalogu, podle které poznáš, že dort vypadá, jak má.", "lesson": "8.6" },
+  { "id": "tag", "term": "štítek (tag)", "explain": "Označení testu, třeba @vizual. Podle něj jde skupinu testů spustit nebo vynechat.", "analogy": "Barevná nálepka na krabici při stěhování.", "lesson": "8.6" },
+  { "id": "uzivatelska-cesta", "term": "uživatelská cesta", "explain": "Celý postup, kterým uživatel projde od začátku do cíle, třeba od klienta po schválenou objednávku.", "analogy": "Celý výlet od nádraží až na vrchol, ne jen jeden úsek.", "lesson": "8.7" }
+]

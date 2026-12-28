@@ -1,0 +1,163 @@
+export const meta = { sections: 4 }
+
+export const iframeTest = `
+const tablet = page.frameLocator('iframe[title="Podpisový tablet"]');
+await tablet.getByRole('button', { name: 'Připojit tablet' }).click();
+const platno = tablet.getByLabel('Plocha pro podpis');
+await expect(platno).toBeVisible();
+`
+
+export const podpisTest = `
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  // Přihlášení. Klidně použij svůj LoginPage z fáze 7.
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+
+test('klient podepíše objednávku na tabletu', async ({ page }) => {
+  // Kroky 1–3: běžný účet pro Jana Nováka (klient číslo 1)
+  await page.goto('/objednavky/nova?klient=1');
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Běžný účet').check();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+  await page.getByLabel('Klient souhlasí s obchodními podmínkami').check();
+  await page.getByRole('button', { name: 'Pokračovat' }).click();
+
+  // Krok 4: tablet uvnitř iframe
+  const tablet = page.frameLocator('iframe[title="Podpisový tablet"]');
+  await tablet.getByRole('button', { name: 'Připojit tablet' }).click();
+  const platno = tablet.getByLabel('Plocha pro podpis');
+  await expect(platno).toBeVisible();
+
+  // Kreslení podpisu myší
+  const box = await platno.boundingBox();
+  if (!box) throw new Error('Plocha pro podpis není vidět');
+  await page.mouse.move(box.x + 40, box.y + 100);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 160, box.y + 40, { steps: 5 });
+  await page.mouse.move(box.x + 280, box.y + 150, { steps: 5 });
+  await page.mouse.move(box.x + 400, box.y + 60, { steps: 5 });
+  await page.mouse.up();
+  await tablet.getByRole('button', { name: 'Potvrdit podpis' }).click();
+
+  // Zpátky v hlavní stránce
+  await expect(page.getByText('Dokument byl podepsán.')).toBeVisible();
+  await page.getByRole('button', { name: 'Dokončit objednávku' }).click();
+  await expect(page.getByTestId('order-status')).toHaveText('Dokončeno');
+});
+`
+
+<Section n={1} title="Výklad: okno v okně">
+
+<Zofre mood="vysvetluje">
+Podpisový tablet znáš z práce. Klient se podepíše a objednávka jede dál. V testu je ale tablet záludný, protože žije ve **vlastním okně uvnitř stránky**.
+</Zofre>
+
+<Shot src="barkleys-podpis" alt="Krok Podpis v objednávce s vloženým podpisovým tabletem" caption="Tablet Barkleys Sign je vložená stránka uvnitř objednávky." />
+
+Rámeček s tabletem je <Term id="iframe">iframe</Term>: stránka vložená do jiné stránky. Jako televize v pokoji. Na obrazovce vidíš jiný svět a z pokoje do něj rukou nesáhneš.
+
+Proto obyčejné `page.getByRole('button', { name: 'Připojit tablet' })` tlačítko **nenajde**. Hledá jen v pokoji, ne v televizi. Nejdřív musíš Playwrightu říct, do kterého okna se má podívat. K tomu slouží `page.frameLocator(…)`:
+
+<CodeExplorer
+  id="1"
+  code={iframeTest}
+  notes={{
+    1: 'Vybereme iframe podle jeho titulku. Tohle je jedna z mála výjimek, kdy se hodí CSS selektor, protože iframe nemá roli ani label.',
+    2: 'Od teď hledáme uvnitř tabletu. Lokátory fungují úplně stejně jako na stránce.',
+    3: 'Plátno pro podpis má label, takže ho najde getByLabel.',
+    4: 'Tablet se chvíli připojuje. Počkáme, až se plátno opravdu ukáže.',
+  }}
+/>
+
+</Section>
+
+<Section n={2} title="Výklad: podpis myší">
+
+Klient se podepisuje tahem prstu. Robot to udělá myší přes `page.mouse`: najede na místo, zmáčkne tlačítko, táhne a pustí.
+
+Kam má najet, zjistíš z <Term id="bounding-box">boundingBox</Term>. Je to obdélník, kde prvek na obrazovce leží: `x` a `y` je levý horní roh, k tomu šířka a výška. Funguje to jako v Lodích: „B5“ je přesné políčko. Tady je „políčko“ třeba `box.x + 40, box.y + 100`, tedy 40 bodů doprava a 100 dolů od rohu plátna.
+
+<Compare
+  steps={[
+    { text: 'Otevři objednávku pro klienta Jan Novák', lines: [14] },
+    { text: 'Vyber Běžný účet a odsouhlas podmínky', lines: [15, 16, 17, 18, 19] },
+    { text: 'Na tabletu klikni na Připojit tablet', lines: [22, 23] },
+    { text: 'Podepiš se na plochu pro podpis', lines: [28, 29, 30, 31, 32, 33, 34, 35] },
+    { text: 'Klikni na Potvrdit podpis', lines: [36] },
+    { text: 'Očekávaný výsledek: „Dokument byl podepsán.“', lines: [39] },
+    { text: 'Dokonči objednávku, stav je Dokončeno', lines: [40, 41] },
+  ]}
+  code={podpisTest}
+/>
+
+Pár věcí, které by tě mohly zaskočit:
+
+- `{ steps: 5 }` znamená, že myš nepřeskočí rovnou do cíle, ale projede tam po malých krůčcích. Plátno tak zaznamená celou čáru.
+- Kreslíme delší cikcak čáru, ať podpis vypadá jako opravdový podpis, ne jako tečka.
+- Řádek s `throw new Error` je pojistka. Kdyby plátno nebylo vidět, test rovnou spadne se srozumitelnou hláškou.
+- Hláška „Dokument byl podepsán.“ a tlačítko „Dokončit objednávku“ jsou zase v **hlavní stránce**, proto tam je `page`, ne `tablet`.
+
+</Section>
+
+<Section n={3} title="Zkus si: poskládej podpis">
+
+<Blocks
+  id="1"
+  task="Seřaď kroky tak, aby robot nakreslil podpis a potvrdil ho."
+  lines={[
+    "await expect(platno).toBeVisible();",
+    "const box = await platno.boundingBox();",
+    "await page.mouse.move(box.x + 40, box.y + 100);",
+    "await page.mouse.down();",
+    "await page.mouse.move(box.x + 160, box.y + 40, { steps: 5 });",
+    "await page.mouse.up();",
+    "await tablet.getByRole('button', { name: 'Potvrdit podpis' }).click();",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Proč page.getByRole('button', { name: 'Připojit tablet' }) tlačítko nenajde?"
+  options={[
+    { text: 'Tlačítko je uvnitř iframe a page hledá jen v hlavní stránce', correct: true, why: 'Přesně. Do iframe se dostaneš přes page.frameLocator(…).' },
+    { text: 'Tlačítko má jiný název', why: 'Název sedí. Problém je, že tlačítko je v jiném okně.' },
+    { text: 'Tlačítka se v tabletu hledají jen přes CSS', why: 'Ne, uvnitř frameLocator funguje getByRole úplně normálně.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Dílčí mise 8.2 a shrnutí">
+
+Testy ukládej do složky **`tests/faze-08/podpis`**. Akademie ověří, že testy projdou, že pracuješ s iframe přes `frameLocator` a že test opravdu hlídá, jestli se podpis dostal do objednávky.
+
+<OpenInVSCode path="tests/faze-08" />
+
+Napiš aspoň jeden test celé cesty podpisu (jako výš). Pak si otevři v Zadání sekci **Podpis na tabletu** a jako správná testerka zvaž, co dalšího stojí za test.
+
+<Tip title="Ušetři si psaní">
+
+Kroky 1–3 průvodce budeš potřebovat i v dalších lekcích. Dej je do metody svého Page Objectu z fáze 7 nebo do vlastní funkce, třeba `dojdiKPodpisu(page)`.
+
+</Tip>
+
+<Summary>
+
+- **iframe** je stránka ve stránce. Do něj se dostaneš přes `page.frameLocator('iframe[title="Podpisový tablet"]')`.
+- Uvnitř iframe hledáš úplně stejnými lokátory jako jinde.
+- Podpis nakreslíš přes `page.mouse`: `move`, `down`, několik `move` s `steps`, `up`.
+- Souřadnice prvku dá `boundingBox()`. Nejdřív ale počkej, až je prvek vidět.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf! Robot se umí podepsat. Moje tlapka by to tak úhledně nezvládla. 🐾 Příště tablet schválně „odpojíme“.
+</Zofre>
+
+</Section>

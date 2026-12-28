@@ -1,0 +1,136 @@
+export const meta = { sections: 4 }
+
+export const recept = `
+function uvarKafe(druh) {
+  // tady jsou kroky receptu
+}
+
+uvarKafe('espresso');
+uvarKafe('cappuccino');
+`
+
+export const volani = `
+await page.goto('/prihlaseni');
+await page.getByLabel('Uživatelské jméno').fill('poradce');
+await page.getByLabel('Heslo').fill('Barkleys123!');
+await page.getByRole('button', { name: 'Přihlásit se' }).click();
+`
+
+export const hledani = `
+await page.goto('/klienti');
+await page.getByLabel('Hledat klienta').fill('Dvořáková');
+await page.getByRole('button', { name: 'Hledat' }).click();
+await page.getByRole('link', { name: 'Dvořáková' }).click();
+`
+
+<Section n={1} title="Výklad: funkce je recept">
+
+<Zofre mood="vysvetluje">
+V kuchyni Barkleys visí recept „Kafe pro Žofrého“. Kdokoliv ho vezme, uvaří mi stejné kafe. Přesně tohle v kódu dělají funkce. ☕
+</Zofre>
+
+<Term id="funkce">Funkce</Term> je **recept**: má název, seznam surovin a kroky. Recept sám o sobě nic neuvaří. Musíš podle něj vařit. Tomu se říká <Term id="volani">volání funkce</Term>.
+
+<CodeExplorer
+  id="1"
+  code={recept}
+  notes={{
+    1: 'Tady se recept zapisuje. Jmenuje se uvarKafe a potřebuje jednu surovinu: druh.',
+    2: 'Kroky receptu. Řádek začínající // je jen poznámka pro lidi.',
+    5: 'Volání: uvař podle receptu, surovina je espresso.',
+    6: 'Stejný recept, jiná surovina: cappuccino.',
+  }}
+/>
+
+Recepty psát zatím nebudeš. Hotové recepty ti dává Playwright a ty je jen **voláš**. Volání poznáš podle kulatých závorek:
+
+- `nazev(surovina)`: uvař podle receptu s touto surovinou,
+- `nazev()`: recept bez surovin, závorky ale **musí** zůstat. Jsou to „vař!“.
+
+Surovinám se odborně říká <Term id="parametr">parametr</Term>.
+
+</Section>
+
+<Section n={2} title="Výklad: tečka znamená „umí“">
+
+V testu skoro každý řádek obsahuje tečky. Tečka znamená „tahle věc umí“. Pes umí sednout, takže bys napsala `pes.sedni()`. Funkce, která patří k nějaké věci, se jmenuje <Term id="metoda">metoda</Term>.
+
+<Compare
+  title="Test case vs. volání funkcí"
+  steps={[
+    { text: 'Otevři stránku přihlášení', lines: [1] },
+    { text: 'Do pole Uživatelské jméno napiš poradce', lines: [2] },
+    { text: 'Do pole Heslo napiš Barkleys123!', lines: [3] },
+    { text: 'Klikni na tlačítko Přihlásit se', lines: [4] },
+  ]}
+  code={volani}
+/>
+
+Řádek 2 čti zleva doprava jako větu:
+
+1. `page`: stránko,
+2. `.getByLabel('Uživatelské jméno')`: najdi pole s popiskem Uživatelské jméno,
+3. `.fill('poradce')`: a vyplň do něj poradce.
+
+Takovému zřetězení se nemusíš bát. Je to jako objednávka „jeden burger, bez cibule, s hranolkami“.
+
+Na řádku 4 je ve složených závorkách `{ name: 'Přihlásit se' }`. To je <Term id="objekt">objekt</Term>: lísteček s upřesněním. „Najdi tlačítko, **a to to, které se jmenuje** Přihlásit se.“
+
+</Section>
+
+<Section n={3} title="Zkus si: recepty v testu">
+
+<CodeExplorer
+  id="2"
+  code={hledani}
+  notes={{
+    1: 'Metoda goto dostane jednu surovinu: adresu stránky.',
+    2: 'Dvě volání za sebou: najdi pole Hledat klienta a vyplň do něj Dvořáková.',
+    3: 'getByRole dostane dvě suroviny: druh prvku (button) a lísteček s názvem.',
+    4: 'Klikne na odkaz s příjmením Dvořáková.',
+  }}
+  task={{ prompt: 'Klikni na řádek, kde metoda dostává jako surovinu jen adresu stránky.', answer: 1, hint: 'Adresa stránky začíná lomítkem, třeba /klienti.' }}
+/>
+
+<Sort
+  id="1"
+  categories={['Název funkce (recept)', 'Surovina (parametr)']}
+  items={[
+    { text: 'goto', category: 'Název funkce (recept)' },
+    { text: 'fill', category: 'Název funkce (recept)' },
+    { text: 'click', category: 'Název funkce (recept)' },
+    { text: 'getByLabel', category: 'Název funkce (recept)' },
+    { text: "'/prihlaseni'", category: 'Surovina (parametr)' },
+    { text: "'Barkleys123!'", category: 'Surovina (parametr)' },
+    { text: "{ name: 'Hledat' }", category: 'Surovina (parametr)' },
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Proč má .click() prázdné závorky?"
+  options={[
+    { text: 'Kliknutí nepotřebuje žádnou surovinu, ale závorky říkají „udělej to“', correct: true, why: 'Přesně. Bez závorek by Playwright recept jen držel v ruce a nevařil.' },
+    { text: 'Někdo zapomněl doplnit text', why: 'Nezapomněl. Na co se kliká, už řekl lokátor před tečkou.' },
+    { text: 'Závorky jsou tam jen pro parádu, klidně je smaž', why: 'Pozor, bez závorek se kliknutí vůbec neprovede.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí">
+
+<Summary>
+
+- Funkce je recept, volání je vaření podle receptu: `nazev(surovina)`.
+- Surovinám se říká parametry. Prázdné závorky `()` jsou pořád nutné.
+- Tečka znamená „umí“: `page.goto(…)`, `lokátor.click()`.
+- Složené závorky `{ name: '…' }` jsou lísteček s upřesněním (objekt).
+
+</Summary>
+
+<Zofre mood="slavi">
+Skvělá práce, kuchařko! Teď už víš, proč je v testu tolik závorek. Příště zjistíš, co dělá to tajemné slovíčko `await`. 🐾
+</Zofre>
+
+</Section>

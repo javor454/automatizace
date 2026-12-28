@@ -1,0 +1,142 @@
+export const meta = { sections: 5 }
+
+export const workflow = `
+name: Testy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --grep-invert @vizual
+`
+
+<Section n={1} title="Výklad: robot, který nikdy nezapomene">
+
+<Zofre mood="vysvetluje">
+Testy máš. Ale spouští se jen tehdy, když si vzpomeneš. A přiznejme si, i ta nejlepší testerka občas zapomene. Já zapomínám, kam jsem si dal brýle, každý den. 🤓
+</Zofre>
+
+<Term id="ci">CI</Term> (průběžná integrace) znamená, že se testy spustí **samy po každé změně**. Jako myčka nádobí, která se zapne pokaždé, když do ní něco dáš. Nemusíš na ni myslet.
+
+Na GitHubu to obstarává <Term id="github-actions">GitHub Actions</Term>. GitHub ti půjčí čistý počítač s Linuxem, stáhne na něj tvůj projekt, spustí testy a řekne ti výsledek: zelená fajfka ✅, nebo červený křížek ❌.
+
+Co přesně má udělat, mu napíšeš do souboru, kterému se říká <Term id="workflow">workflow</Term>. Je to recept: seznam kroků, které se provedou jeden po druhém. Recept se píše ve formátu <Term id="yaml">YAML</Term>, kde záleží na **odsazení** mezerami. Podobně jako v osnově dokumentu: co je odsazené, patří pod řádek nad tím.
+
+<Animation name="test-run" />
+
+</Section>
+
+<Section n={2} title="Výklad: recept krok po kroku">
+
+Představ si, že dostaneš úplně nový počítač a máš na něm spustit svoje testy. Co bys dělala? Přesně tyhle kroky píšeš do workflow:
+
+<Compare
+  title="Ruční postup vs. workflow"
+  steps={[
+    { text: 'Kdy: po každém pushi do main, u pull requestu nebo na kliknutí', lines: [3, 4, 5, 6, 7] },
+    { text: 'Vezmi si čistý počítač s Linuxem', lines: [11] },
+    { text: 'Stáhni projekt z GitHubu', lines: [14] },
+    { text: 'Nainstaluj Node.js verze 22', lines: [15, 16, 17, 18] },
+    { text: 'Nainstaluj balíčky projektu', lines: [19] },
+    { text: 'Nainstaluj prohlížeč Chromium', lines: [20] },
+    { text: 'Spusť testy, kromě vizuálních', lines: [21] },
+  ]}
+  code={workflow}
+/>
+
+Pár vysvětlivek:
+
+- `uses:` použije hotový krok, který napsal někdo jiný (třeba GitHub). `run:` spustí příkaz jako v terminálu.
+- `npm ci` je přísnější sourozenec `npm install`. Nainstaluje přesně ty verze, které jsou zapsané v projektu.
+- Barkleys nemusíš spouštět. Konfigurace Playwrightu (`webServer` v `playwright.config.ts`) ho před testy spustí sama přes `npm run app`.
+- `--grep-invert @vizual` vynechá testy se štítkem `@vizual`. Screenshoty z Macu by na Linuxu nesouhlasily (lekce 8.6).
+
+</Section>
+
+<Section n={3} title="Zkus si: přečti workflow">
+
+<CodeExplorer
+  id="1"
+  code={workflow}
+  task={{ prompt: 'Na kterém řádku se instaluje prohlížeč pro testy?', answer: 20, hint: 'Hledej playwright install.' }}
+/>
+
+<Quiz
+  id="1"
+  question="Pushneš novou verzi testů. Co se stane?"
+  options={[
+    { text: 'GitHub sám spustí workflow a za pár minut uvidíš zelenou nebo červenou', correct: true, why: 'Přesně. O nic se nestaráš, robot to hlídá za tebe.' },
+    { text: 'Nic, workflow musíš pokaždé spustit ručně', why: 'Ručně ho spustit jde (workflow_dispatch), ale díky push: běží i samo.' },
+    { text: 'Testy se spustí u tebe na Macu', why: 'Kdepak. Běží na půjčeném počítači GitHubu, tvůj Mac může mezitím spát.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Postup: zapni robota">
+
+<Steps id="1">
+<Step title="Povol Actions ve svém forku">
+
+GitHub ve forcích Actions ze začátku nespouští. Otevři svůj fork na GitHubu, přejdi na záložku **Actions** a klikni na zelené tlačítko, které workflow povolí (**I understand my workflows, go ahead and enable them**).
+
+</Step>
+<Step title="Vytvoř soubor workflow" check="workflow-file">
+
+Ve VS Code vytvoř v kořeni projektu složku `.github/workflows` (už existuje, je v ní workflow kurzu) a v ní nový soubor **`testy.yml`**. Vlož do něj recept z ukázky výš.
+
+Pozor na odsazení. Používej mezery, ne tabulátor.
+
+</Step>
+<Step title="Commitni a pushni">
+
+Commitni soubor (třeba se zprávou `CI: testy na GitHubu`) a pushni ho. Můžeš rovnou zkusit postup z lekce 9.1: větev, pull request a merge do `main`.
+
+</Step>
+<Step title="Počkej na zelenou" check="actions-green">
+
+Na GitHubu otevři záložku **Actions**. Uvidíš běh workflow **Testy**. Žlutá tečka = běží, zelená fajfka = hotovo a v pořádku. Trvá to pár minut.
+
+Uvidíš tam i workflow **Barkleys verify**. Ten patří kurzu a ve tvém forku se přeskočí. Nevšímej si ho.
+
+</Step>
+</Steps>
+
+<Tip title="Pipeline je červená?">
+
+Klikni na běh, pak na úlohu **testy** a rozbal červený krok. Uvidíš stejný výpis jako v terminálu. Čti ho jako v detektivní fázi 6: co se čekalo, co přišlo a kde. Když test na GitHubu padá a u tebe ne, často jde o data, která máš jen ve svém počítači.
+
+</Tip>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- **CI** spouští testy samy po každé změně. Na GitHubu to dělá **GitHub Actions**.
+- **Workflow** je recept v souboru `.github/workflows/testy.yml` ve formátu **YAML** (pozor na odsazení).
+- Kroky: checkout, setup-node 22, `npm ci`, `npx playwright install --with-deps chromium`, `npx playwright test --grep-invert @vizual`.
+- Ve forku musíš Actions nejdřív povolit na záložce Actions.
+
+</Summary>
+
+<Zofre mood="slavi">
+Zelená fajfka! ✅ Teď nad tvými testy bdí robot i ve chvíli, kdy jsi na výletě. Příště ukážeme výsledky celému světu. 🐾
+</Zofre>
+
+</Section>

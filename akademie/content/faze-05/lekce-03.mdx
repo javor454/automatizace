@@ -1,0 +1,166 @@
+export const meta = { sections: 5 }
+
+export const emailTest = `
+import { test, expect } from '@playwright/test';
+
+test('neplatný e-mail ukáže hlášku', async ({ page }) => {
+  // Přihlášení poradce
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+
+  // Formulář se špatným e-mailem
+  await page.goto('/klienti/novy');
+  await page.getByLabel('E-mail').fill('klara.malinova');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+
+  // Očekávám hlášku a že jsem pořád na formuláři
+  await expect(page.getByText('Neplatný e-mail.')).toBeVisible();
+  await expect(page).toHaveURL('/klienti/novy');
+});
+`
+
+export const dalsiTesty = `
+test('prázdný formulář ukáže povinná pole', async ({ page }) => {
+  // … přihlášení poradce …
+  await page.goto('/klienti/novy');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+  // Formulář má 8 polí, všechna jsou povinná
+  await expect(page.getByText('Toto pole je povinné.')).toHaveCount(8);
+});
+
+test('nesmyslné rodné číslo ukáže hlášku', async ({ page }) => {
+  // … přihlášení poradce …
+  await page.goto('/klienti/novy');
+  await page.getByLabel('Rodné číslo').fill('123');
+  await page.getByRole('button', { name: 'Uložit' }).click();
+  await expect(page.getByText('Neplatné rodné číslo.')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: zkus aplikaci nachytat">
+
+<Zofre mood="vita">
+Vyhazovač u klubu je dobrý, jen když **nepustí** dovnitř toho, kdo tam nemá co dělat. Dneska budeš zkoušet, jestli je Barkleys dobrý vyhazovač. 🕶️
+</Zofre>
+
+Zatím jsi psala testy, kde všechno klape: správné heslo, správná data, klient se založí. To je **pozitivní test**.
+
+<Term id="negativni-test">Negativní test</Term> dělá schválně chybu a ověřuje, že ji aplikace pozná a slušně odmítne. Z ručního testování to znáš: prázdné pole, nesmysl, skoro správná hodnota. Kontrole dat ve formuláři se říká <Term id="validace">validace</Term>.
+
+Pravidla pro formulář klienta jsou v **Zadání**. Chyby se ukážou u polí po kliknutí na Uložit a hlášky jsou přesně tyhle:
+
+- prázdné pole: „Toto pole je povinné.“
+- špatné rodné číslo: „Neplatné rodné číslo.“
+- devítimístné rodné číslo: „Podporujeme jen desetimístná rodná čísla.“
+- nezletilý klient: „Klient musí být starší 18 let.“
+- rodné číslo, které už v Barkleys je: „Klient s tímto rodným číslem už existuje.“
+- špatný e-mail: „Neplatný e-mail.“
+- špatný telefon: „Neplatné telefonní číslo.“
+- špatné PSČ: „Neplatné PSČ.“
+
+<Shot src="barkleys-novy-klient-chyby" alt="Formulář nového klienta s chybovými hláškami u polí" caption="Po kliknutí na Uložit se chyby ukážou přímo u polí." />
+
+</Section>
+
+<Section n={2} title="Výklad: recept na negativní test">
+
+1. Otevři formulář.
+2. Vyplň **špatnou hodnotu** do jednoho pole.
+3. Klikni na Uložit.
+4. Ověř **přesnou hlášku** ze Zadání.
+5. Bonus: ověř, že klient nevznikl. Třeba že adresa je pořád `/klienti/novy`.
+
+<CodeExplorer
+  id="1"
+  code={emailTest}
+  notes={{
+    4: 'Přihlášení je zatím v každém testu znovu. Ve fázi 7 se ho naučíš psát jen jednou.',
+    9: 'Počkám na pozdrav. Tak vím, že přihlášení doběhlo, a můžu otevřít jinou stránku.',
+    12: 'Rovnou otevřu formulář přes adresu. Je to rychlejší než klikat přes menu.',
+    13: 'E-mail bez zavináče a domény. Podle Zadání neplatný.',
+    17: 'Hlášku kopíruj ze Zadání přesně, i s tečkou na konci.',
+    18: 'Když se klient neuloží, prohlížeč zůstane na formuláři.',
+  }}
+/>
+
+Všimni si: test vyplní **jen e-mail**. Ostatní pole jsou prázdná, takže u nich bude „Toto pole je povinné.“ To nevadí. Test se dívá jen na hlášku u e-mailu.
+
+<Tip title="Kopíruj, nepřepisuj">
+Hlášky si zkopíruj ze Zadání. Jedno chybějící písmenko nebo tečka a test zčervená, i když aplikace funguje správně.
+</Tip>
+
+</Section>
+
+<Section n={3} title="Výklad: další hlídky">
+
+Stejným receptem napíšeš další testy. Prázdný formulář je ideální na `toHaveCount`:
+
+<CodeExplorer
+  id="2"
+  code={dalsiTesty}
+  notes={{
+    6: 'Osm polí, osm hlášek. toHaveCount ověří, že jich je přesně osm.',
+    12: 'Tři číslice nejsou rodné číslo, ať se díváš z kterékoliv strany.',
+  }}
+/>
+
+Jak vymýšlet další? Projdi pravidla v Zadání jedno po druhém a ke každému si polož otázku: *jakou hodnotu by tohle pravidlo mělo odmítnout?* Každé pravidlo si zaslouží aspoň jeden test.
+
+</Section>
+
+<Section n={4} title="Zkus si: postav hlídku">
+
+<Blocks
+  id="1"
+  task="Přihlášení už proběhlo. Poskládej zbytek testu: otevři formulář, vyplň nesmyslné rodné číslo, ulož a ověř hlášku."
+  lines={[
+    "test('nesmyslné rodné číslo ukáže hlášku', async ({ page }) => {",
+    "  await page.goto('/klienti/novy');",
+    "  await page.getByLabel('Rodné číslo').fill('abc');",
+    "  await page.getByRole('button', { name: 'Uložit' }).click();",
+    "  await expect(page.getByText('Neplatné rodné číslo.')).toBeVisible();",
+    "});",
+  ]}
+/>
+
+<Quiz
+  id="1"
+  question="Do pole Rodné číslo napíšeš 530101/123 a klikneš na Uložit. Jakou hlášku čekáš podle Zadání?"
+  options={[
+    { text: 'Podporujeme jen desetimístná rodná čísla.', correct: true, why: 'Ano. Za lomítkem jsou jen tři číslice, takže číslo je devítimístné.' },
+    { text: 'Neplatné rodné číslo.', why: 'Skoro. Pro devítimístná čísla má ale Zadání vlastní hlášku.' },
+    { text: 'Toto pole je povinné.', why: 'Pole přece není prázdné.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Co dělá z testu negativní test? Vyber všechny správné odpovědi."
+  options={[
+    { text: 'Schválně zadá špatná data', correct: true, why: 'Ano, to je jeho podstata.' },
+    { text: 'Ověří, že aplikace chybu pozná a ukáže správnou hlášku', correct: true, why: 'Ano. Bez ověření hlášky by to nebyl test.' },
+    { text: 'Musí skončit červeně', why: 'Ne! Negativní test je zelený, když aplikace chybu správně odmítne.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={5} title="Shrnutí">
+
+<Summary>
+
+- Negativní test schválně udělá chybu a ověří, že ji aplikace odmítne.
+- Recept: otevři formulář, špatná hodnota, Uložit, ověř přesnou hlášku.
+- Hlášky kopíruj ze Zadání, i s tečkou.
+- Ke každému pravidlu v Zadání aspoň jeden test.
+
+</Summary>
+
+<Zofre mood="slavi">
+Haf, z tebe bude obávaná strážkyně! Příště se naučíš, aby tvoje testy při chybě mluvily srozumitelně. 📣
+</Zofre>
+
+</Section>

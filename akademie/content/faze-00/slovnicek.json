@@ -1,4 +1,8 @@
 [
   { "id": "test-case", "term": "test case", "explain": "Popis kroků, které při testu uděláš, a výsledku, který čekáš.", "analogy": "Jako recept: kroky a jak má jídlo vypadat.", "lesson": "0.1" },
-  { "id": "skript", "term": "skript", "explain": "Test case zapsaný jako kód, který umí spustit počítač.", "analogy": "Recept přeložený pro kuchařského robota.", "lesson": "0.1" }
+  { "id": "skript", "term": "skript", "explain": "Test case zapsaný jako kód, který umí spustit počítač.", "analogy": "Recept přeložený pro kuchařského robota.", "lesson": "0.1" },
+  { "id": "regresni-test", "term": "regresní test", "explain": "Test, který po každé změně aplikace hlídá, že se nerozbilo nic, co už fungovalo.", "analogy": "Jako kontrola, že máš po každém přestupu na letišti pořád všechna zavazadla.", "lesson": "0.2" },
+  { "id": "pruzkumne-testovani", "term": "průzkumné testování", "explain": "Testování bez předem sepsaných kroků. Zkoumáš aplikaci, zkoušíš nečekané věci a sleduješ, co se stane.", "analogy": "Jako procházet nové město bez mapy a objevovat zapadlé uličky.", "lesson": "0.2" },
+  { "id": "testovaci-pyramida", "term": "testovací pyramida", "explain": "Pravidlo, kolik testů jakého druhu mít: hodně malých a rychlých dole, málo velkých a pomalých nahoře.", "analogy": "Jako v kuchyni: ochutnáš každou surovinu, pak omáčku a nakonec jednou celé menu.", "lesson": "0.2" },
+  { "id": "e2e-test", "term": "end-to-end test (E2E)", "explain": "Test, který projde celou cestu uživatele přes prohlížeč, od začátku do konce.", "analogy": "Jako zkušební večeře: host přijde, objedná, sní a zaplatí.", "lesson": "0.2" }
 ]

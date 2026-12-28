@@ -1,0 +1,99 @@
+export const meta = { sections: 4 }
+
+<Section n={1} title="Výklad: robot vyráží">
+
+<Zofre mood="vita">
+Velký den! Spustíš svůj první automatický test. Jeden klik a robot udělá test case za tebe.
+</Zofre>
+
+Robot, který testy proklikává, se jmenuje <Term id="playwright">Playwright</Term>. Testy hledá ve složce `tests` v souborech, jejichž jméno končí na `.spec.ts`. Takovému souboru se říká <Term id="spec-soubor">spec soubor</Term>. Je to sešit s test casy, jen pro robota.
+
+Připravil jsem ti hotový test `tests/faze-01/ukazka.spec.ts`. Je to stejný test case jako v lekci 0.1: přihlásí poradkyni Petru a ověří pozdrav.
+
+<Animation name="test-run" />
+
+Než začneš, mrkni do hlavičky Akademie. Musí tam svítit **Barkleys: běží 🟢**. Robot totiž testuje aplikaci, která musí běžet. Kdyby tam nesvítila zelená, klikni na **Restartovat**.
+
+</Section>
+
+<Section n={2} title="Návod: spusť ukázkový test">
+
+<OpenInVSCode path="tests/faze-01" />
+
+<Steps id="1">
+<Step title="Otevři panel Testing">
+
+Ve VS Code klikni na liště vlevo na ikonu **baňky** (Testing). Uvidíš strom složek s testy.
+
+</Step>
+<Step title="Najdi ukázkový test">
+
+Rozbal složky `tests` → `faze-01` → `ukazka.spec.ts`. Uvnitř je test **poradce se přihlásí a uvidí pozdrav**.
+
+Nevidíš ho? Klikni nahoře v panelu na ikonu kruhové šipky (Refresh Tests).
+
+</Step>
+<Step title="Chceš se dívat? Zapni prohlížeč">
+
+Dole v panelu Testing je sekce **Playwright**. Zaškrtni **Show browser**. Robot pak bude klikat ve viditelném okně a uvidíš ho při práci. Bez zaškrtnutí běží neviditelně a rychleji.
+
+</Step>
+<Step title="Klikni na ▶">
+
+Najeď myší na řádek s testem a klikni na trojúhelník **▶** (Run Test). Robot otevře prohlížeč, přihlásí se a zkontroluje pozdrav. Trvá to pár vteřin.
+
+</Step>
+<Step title="Zkontroluj barvu">
+
+U testu se objeví **zelená fajfka ✓**. Test prošel!
+
+</Step>
+</Steps>
+
+</Section>
+
+<Section n={3} title="Výklad: co znamená zelená">
+
+**Zelená** znamená: robot udělal všechny kroky a **ověření na konci sedělo**. V našem testu to je: po přihlášení se opravdu ukázal pozdrav „Dobrý den, Petra“. Je to jako když u ručního testu zapíšeš „Výsledek: OK“.
+
+**Červená** znamená: něco nesedělo. Buď robot nenašel, na co měl kliknout, nebo ověření dopadlo jinak, než čekal. Červená není prohra. Buď je chyba v testu, nebo v aplikaci. A najít chybu v aplikaci je přesně tvoje práce. Jak červenou luštit, se naučíš ve fázi 6.
+
+<Quiz
+  id="1"
+  question="Co znamená zelená fajfka u testu?"
+  options={[
+    { text: 'Robot prošel všechny kroky a ověření na konci sedělo', correct: true, why: 'Přesně. Jako „Výsledek: OK“ v tvém test casu.' },
+    { text: 'Aplikace nemá žádné bugy', why: 'To bohužel ne. Test ověří jen to, co v něm je.' },
+    { text: 'Test se uložil na GitHub', why: 'Na GitHub se práce dostane až commitem a pushem.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Test zčervenal. Co uděláš jako první?"
+  options={[
+    { text: 'Podívám se, jestli v hlavičce Akademie běží Barkleys 🟢, a přečtu si, co se stalo', correct: true, why: 'Výborně. Nejdřív zkontroluješ to nejjednodušší.' },
+    { text: 'Test smažu', why: 'Kdepak. Červená je informace, ne trest.' },
+    { text: 'Zpanikařím', why: 'Není proč. Klidně se zeptej Žofrého, rád napoví.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={4} title="Shrnutí a mise">
+
+<Summary>
+
+- Testy jsou ve **spec souborech** (`.spec.ts`) ve složce `tests`.
+- Spustíš je v panelu **Testing** (baňka) tlačítkem **▶**.
+- Zelená = všechny kroky i ověření prošly. Červená = něco nesedí, zjisti co.
+
+</Summary>
+
+<Zofre mood="slavi">
+První zelený test! 🎉 Teď tě čeká mise M1: Akademie zkontroluje celou dílnu, tedy GitHub, fork, mě ve VS Code, zelený test a tvůj commit. Mistr dílny je na dosah!
+</Zofre>
+
+**[Na misi M1: Dílna 🎯](/mise/M1)**
+
+</Section>
