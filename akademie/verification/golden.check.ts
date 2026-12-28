@@ -109,6 +109,8 @@ test('AK-VER-02 mise M5 až M7 s referenčními řešeními (a negativní M5, M7
 });
 
 test('AK-CRIT-03 tests-pass: všechny testy projdou, minimální počet a opakování', async () => {
+  clearTests();
+  copyInto(sol('faze-06'), 'faze-06');
   const c = await check('M6');
   const row = c.results.find((r) => r.label.includes('projde třikrát po sobě'))!;
   expect(row.ok).toBe(true);
