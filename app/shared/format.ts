@@ -1,6 +1,6 @@
 // Czech formatting shared by server (PDF, quotes) and web UI.
 // Money uses U+00A0 as thousands separator and before the currency on purpose (AC-TEST-08).
-const NBSP = ' ';
+const NBSP = '\u00a0';
 
 export function formatNumber(value: number): string {
   const sign = value < 0 ? '-' : '';

@@ -25,11 +25,33 @@ _Postup doplníme podle `docs/spec-akademie.md`._ Rámcově:
 
 Další kroky už řeší Akademie ve fázi 1: GitHub účet, fork, Claude Code, první test a první commit.
 
+## Barkleys samostatně
+
+```bash
+npm install
+npm run app        # http://localhost:3000 (podpisový tablet na :3001)
+npm run reset      # data zpět do výchozího stavu
+```
+
+Přihlášení: účty jsou vypsané na přihlašovací stránce, heslo `Barkleys123!`.
+
+Bugy se zapínají v `progress/bugs.json` (změna se projeví do 1 s, bez restartu), například
+`{ "active": ["B01", "B11"], "features": { "notes": true } }`. Katalog bugů je v `docs/spec-app.md`
+v kapitole 13.2.
+
+## Ověření
+
+```bash
+npm run verify     # akceptační kritéria v Chromiu, Firefoxu a WebKitu + všechny bugy a sabotáže
+```
+
+Výstupem je tabulka AC → ✅/❌. Podrobnosti jsou v `.data/verify-*.json`.
+
 ## Dokumentace
 
 | Soubor | K čemu |
 |---|---|
 | `docs/PLAN.md` | osnova kurzu: fáze, lekce, mise, odznaky |
 | `AGENTS.md` | instrukce a pravidla pro AI tutora |
-| `docs/spec-app.md` | specifikace Barkleys (_připravuje se_) |
-| `docs/spec-akademie.md` | specifikace Akademie (_připravuje se_) |
+| `docs/spec-app.md` | specifikace Barkleys |
+| `docs/spec-akademie.md` | specifikace Akademie |

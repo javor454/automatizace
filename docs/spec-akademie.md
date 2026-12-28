@@ -118,7 +118,7 @@ Každý požadavek má ID (`AK-…`). Implementace je hotová, až když jsou ov
 | **M5** Strážkyně | `tests/faze-05` | `tests-pass` ≥ 5 · `static`: každý test má ≥ 1 `expect` · `sabotage` P05 (vypnutá validace e-mailu), P06 (vypnutá kontrola povinných polí), P07 (vypnutá validace RČ úplně). |
 | **M6** Detektivka | `tests/faze-06` | Tlačítko „Připravit případy“ zkopíruje 5 rozbitých testů (špatný lokátor, chybějící `await`, `waitForTimeout` + latence, text s nezlomitelnou mezerou, strict mode violation). `tests-pass` s `--repeat-each=3` · `static`: žádné `waitForTimeout`, počet `expect` v každém souboru ≥ originál · `sabotage` P08–P12 (jedna na případ, aby se test nedal „opravit“ smazáním ověření). |
 | **M7** Architektka | `tests/faze-07`, `tests/pages` | `tests-pass` ≥ 6 · `static`: ≥ 3 exportované třídy v `tests/pages/` a importované v testech, `test.describe`, `beforeEach` · `parametrized` ≥ 3 · `sabotage` P13 (úrok spořicího účtu vždy 0), P14 („Uložit jako koncept“ nic neuloží). |
-| **M8** Elitní trenérka | `tests/faze-08` | Dílčí mise po lekcích. 8.1: `static` storageState · `sabotage` P15 (admin vidí Klienty). 8.2: `static` frameLocator · `sabotage` P16 (Sign nepošle zprávu rodiči). 8.3: `static` page.route · `sabotage` P17 (offline hláška má jiný text). 8.4: `static` waitForEvent('download') · `sabotage` P18 (dokument vrací 404). 8.5: `static` fixture `request` · `sabotage` P19 (API seznam klientů vrací prázdné pole). 8.6: `files` snapshot + `tests-pass` → **aktivuje B21** a ukáže zprávu „Vývojáři nasadili novou verzi. Pusť testy!“. Závěrečná E2E: `tests-pass` · `sabotage` P20 (schválení nezmění stav). |
+| **M8** Elitní trenérka | `tests/faze-08` | Dílčí mise po lekcích. 8.1: `static` storageState · `sabotage` P15 (admin vidí Klienty). 8.2: `static` frameLocator · `sabotage` P16 (Sign nepošle zprávu rodiči). 8.3: `static` page.route · `sabotage` P17 (offline hláška má jiný text). 8.4: `static` waitForEvent('download') · `sabotage` P18 (dokument vrací 404). 8.5: `static` fixture `request` · `sabotage` P19 (API detail klienta vrací prázdný e-mail). 8.6: `files` snapshot + `tests-pass` → **aktivuje B21** a ukáže zprávu „Vývojáři nasadili novou verzi. Pusť testy!“. Závěrečná E2E: `tests-pass` · `sabotage` P20 (schválení nezmění stav). |
 | **M9** Profesionálka | — | `system`: actions-green, pages-report-online · `static`: `.github/workflows/*.yml` existuje · README forku obsahuje odkaz na report a badge workflow. |
 | **M10** Krotitelka AI | `tests/faze-10` | Zapne `features.notes`. 10.2: Akademie dodá „AI-vygenerovaný“ test se 3 chybami (chybí `expect`, `waitForTimeout`, CSS selektor) → `static` všechny opravené + `tests-pass`. 10.3: `tests-pass` ≥ 3 na poznámky · `sabotage` P21 (poznámka se neuloží), P22 (jde smazat cizí poznámku). |
 
@@ -129,6 +129,33 @@ Každý požadavek má ID (`AK-…`). Implementace je hotová, až když jsou ov
 | AK-SAB-01 | Sabotáže `P01`–`P22` fungují jako bugy (spec-app AC-BUG-01, 05, 06), ale zapínají se **jen** přes `PUT /__control/bugs` (`{"active":[], "sabotage":["P05"]}`), nikdy ze souboru. |
 | AK-SAB-02 | Každá sabotáž je hrubá a jednoznačná. Každý rozumný test dané oblasti ji odhalí. |
 | AK-SAB-03 | Studentka o sabotážích neví. V UI se jim říká „zkouška odolnosti tvých testů“ a ✗ zní např. „Tvoje testy si nevšimly, že přestala fungovat validace e-mailu. Přidej ověření hlášky.“ |
+
+Katalog sabotáží (implementace v Barkleys, spec-app AC-BUG-08):
+
+| ID | Mise | Sabotáž |
+|---|---|---|
+| P01 | M2 | Přihlášení selže i se správným heslem. |
+| P02 | M2, M3 | Založení klienta vrací 500. |
+| P03 | M4 | Hledání klientů vrací všechny klienty. |
+| P04 | M4 | „Pokračovat“ v kroku 1 průvodce nic neudělá (ověření klienta vrací 500). |
+| P05 | M5 | Vypnutá validace e-mailu. |
+| P06 | M5 | Vypnutá kontrola povinných polí. |
+| P07 | M5 | Vypnutá validace RČ (formát i kontrolní součet). |
+| P08 | M6 případ 1 | Pozdrav v hlavičce zní „Dobrý den, uživateli“. |
+| P09 | M6 případ 2 | Toast po založení klienta je jen „Uloženo.“ |
+| P10 | M6 případ 3 | Seznam klientů je prázdný. |
+| P11 | M6 případ 4 | Úrok spořicího účtu je o 1 Kč vyšší. |
+| P12 | M6 případ 5 | „Schválit“ schválí nejstarší čekající objednávku místo vybrané. |
+| P13 | M7 | Úrok spořicího účtu je vždy 0. |
+| P14 | M7 | „Uložit jako koncept“ nic neuloží. |
+| P15 | M8.1 | Admin vidí klienty a objednávky. |
+| P16 | M8.2 | Podpisová komponenta nepošle zprávu rodiči. |
+| P17 | M8.3 | Hláška při nedostupném tabletu je jen „Chyba.“ |
+| P18 | M8.4 | Stažení smlouvy vrací 404. |
+| P19 | M8.5 | API detail klienta vrací prázdný e-mail. |
+| P20 | M8 E2E | Schválení nezmění stav objednávky. |
+| P21 | M10 | Poznámka se neuloží. |
+| P22 | M10 | Jde smazat cizí poznámku. |
 
 ## 7. Čmuchání (odhalování bugů)
 

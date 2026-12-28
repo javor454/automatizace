@@ -199,9 +199,13 @@ export default async function orderRoutes(app: FastifyInstance) {
 
   app.post('/api/orders/:id/approve', async (req) => {
     const user = requirePermission(req, 'orders.approve');
-    const row = loadOrder(user, id(req));
+    let row = loadOrder(user, id(req));
     if (row.status !== 'pending_approval') throw new ApiError(400, 'INVALID_STATE', 'Objednávka nečeká na schválení.');
     if (row.created_by === user.id && !isBug('B15')) throw new ApiError(403, 'FOUR_EYES', 'Vlastní objednávku nelze schválit.');
+    if (isSabotage('P12')) {
+      // Approves the oldest pending order of the branch instead of the requested one.
+      row = get(`SELECT * FROM orders WHERE branch = ? AND status = 'pending_approval' ORDER BY created_at, id LIMIT 1`, user.branch) ?? row;
+    }
     if (!isSabotage('P20')) setStatus(row, 'completed', user);
     return { order: orderDetail(get('SELECT * FROM orders WHERE id = ?', row.id)!), message: `Objednávka ${row.number} byla schválena.` };
   });

@@ -3,8 +3,11 @@ import { get } from '../db.ts';
 import { isBug, isSabotage } from '../flags.ts';
 import { verifyPassword } from '../domain/password.ts';
 import {
-  ApiError, SESSION_COOKIE, createSession, destroySession, permissionsFor, requireUser, setSessionCookie, toUser,
+  ApiError, SESSION_COOKIE, createSession, destroySession, permissionsFor, requireUser, setSessionCookie, toUser, type User,
 } from '../auth.ts';
+
+// P08 replaces the first name used in the header greeting.
+const greetingUser = (user: User): User => (isSabotage('P08') ? { ...user, firstName: 'uživateli' } : user);
 
 export default async function authRoutes(app: FastifyInstance) {
   app.post('/api/auth/login', async (req, reply) => {
@@ -26,7 +29,7 @@ export default async function authRoutes(app: FastifyInstance) {
     }
     setSessionCookie(reply, createSession(row.id));
     const user = toUser(row);
-    return { user, permissions: permissionsFor(user) };
+    return { user: greetingUser(user), permissions: permissionsFor(user) };
   });
 
   app.post('/api/auth/logout', async (req, reply) => {
@@ -37,6 +40,6 @@ export default async function authRoutes(app: FastifyInstance) {
 
   app.get('/api/auth/me', async (req) => {
     const user = requireUser(req);
-    return { user, permissions: permissionsFor(user) };
+    return { user: greetingUser(user), permissions: permissionsFor(user) };
   });
 }

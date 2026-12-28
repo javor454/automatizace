@@ -76,6 +76,7 @@ export default async function clientRoutes(app: FastifyInstance) {
     }
     rows.sort((a, b) => collator.compare(a.last_name, b.last_name) || collator.compare(a.first_name, b.first_name));
 
+    if (isSabotage('P10')) rows = [];
     const total = rows.length;
     let offset = (page - 1) * pageSize;
     if (isBug('B05') && page > 1) offset += 1;
@@ -106,13 +107,15 @@ export default async function clientRoutes(app: FastifyInstance) {
     const client = toClient(get('SELECT * FROM clients WHERE id = ?', id)!);
     const shownLast = isBug('B02') ? client.lastName : client.firstName;
     reply.code(201);
-    return { client, message: `Klient ${shownLast} ${client.lastName} byl založen.` };
+    const message = isSabotage('P09') ? 'Uloženo.' : `Klient ${shownLast} ${client.lastName} byl založen.`;
+    return { client, message };
   });
 
   app.get('/api/clients/:id', async (req) => {
     const user = requirePermission(req, 'clients.read');
     const row = loadClient(req, user, Number((req.params as any).id), { crossBranchBug: true });
-    return { client: toClient(row) };
+    const client = toClient(row);
+    return { client: isSabotage('P19') ? { ...client, email: '' } : client };
   });
 
   app.put('/api/clients/:id', async (req) => {

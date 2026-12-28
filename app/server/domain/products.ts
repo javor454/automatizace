@@ -18,7 +18,7 @@ export function savingsInterest(amount: number): number {
   if (isBug('B11')) return Math.round(amount * 0.04);
   const base = Math.min(amount, TIER) * 0.04;
   const above = Math.max(amount - TIER, 0) * 0.02;
-  return Math.round(base + above);
+  return Math.round(base + above) + (isSabotage('P11') ? 1 : 0);
 }
 
 export function requiresApproval(product: string, params: Record<string, any>): boolean {

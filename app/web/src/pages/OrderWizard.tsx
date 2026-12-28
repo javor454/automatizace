@@ -346,8 +346,8 @@ function SavingsParams({ deposit, onChange, error }: { deposit: string; onChange
     <div className="form-grid">
       <Field id="deposit" label="Počáteční vklad (Kč)" inputMode="numeric" value={deposit} onChange={onChange} error={error} hint="0–1 000 000 Kč" />
       <div className="calc" aria-live="polite">
-        <span className="calc-label">Očekávaný roční úrok</span>
-        <output className="calc-value" htmlFor="deposit">{interest || '—'}</output>
+        <span className="calc-label" id="interest-label">Očekávaný roční úrok</span>
+        <span className="calc-value" aria-labelledby="interest-label">{interest || '—'}</span>
       </div>
     </div>
   );
