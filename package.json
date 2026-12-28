@@ -1,0 +1,19 @@
+{
+  "name": "akademie-automatizace",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "workspaces": ["app"],
+  "scripts": {
+    "app": "npm run start -w app",
+    "start": "npm run start -w app",
+    "reset": "npm run reset -w app",
+    "verify": "npm run verify -w app",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.19.0",
+    "typescript": "5.9.3"
+  }
+}

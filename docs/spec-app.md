@@ -123,7 +123,7 @@ Pole: Jméno*, Příjmení*, Rodné číslo*, E-mail*, Telefon*, Ulice a č. p.*
 
 | ID | Požadavek |
 |---|---|
-| AC-CLI-10 | Validace na klientu **i na serveru** se stejnými hláškami. Chyby se zobrazí u polí po kliknutí na „Uložit“. |
+| AC-CLI-10 | Validace probíhá na serveru (jediný zdroj pravdy, stejné hlášky pro UI i API). UI po kliknutí na „Uložit“ odešle data a chyby ze serveru zobrazí u polí. Frontend záměrně nevaliduje nic navíc, jinak by zakryl serverové chování. |
 | AC-CLI-11 | Rodné číslo: formát `RRMMDD/XXXX` nebo bez lomítka. Měsíc 01–12, u žen 51–62. Platné datum. Číslo dělitelné 11 (výjimka podle pravidla „zbytek 10 → kontrolní číslice 0“). Hláška: „Neplatné rodné číslo.“ Devítimístná RČ (před rokem 1954) se nepřijímají: „Podporujeme jen desetimístná rodná čísla.“ |
 | AC-CLI-12 | Klient musí být plnoletý (≥ 18 let k dnešnímu dni podle data narození z RČ): „Klient musí být starší 18 let.“ |
 | AC-CLI-13 | Rodné číslo je unikátní bez ohledu na lomítko: „Klient s tímto rodným číslem už existuje.“ (API `409`). |
@@ -222,8 +222,8 @@ Kódy: `400` validace, `401` nepřihlášen, `403` zakázáno, `404` nenalezeno,
 | ID | Endpoint |
 |---|---|
 | AC-API-01 | `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` |
-| AC-API-02 | `GET /api/clients?q=&page=&pageSize=`, `POST /api/clients`, `GET/PUT /api/clients/:id`, `POST /api/clients/:id/(de)activate` |
-| AC-API-03 | `GET /api/orders?status=`, `POST /api/orders`, `GET/PUT /api/orders/:id`, `POST /api/orders/:id/(submit\|approve\|reject\|cancel)` |
+| AC-API-02 | `GET /api/clients?q=&page=&pageSize=`, `POST /api/clients`, `GET/PUT /api/clients/:id`, `POST /api/clients/:id/(de)activate`, `GET /api/clients/:id/(eligibility\|orders\|documents)` |
+| AC-API-03 | `GET /api/orders?status=`, `POST /api/orders`, `GET/PUT /api/orders/:id`, `POST /api/orders/quote` (validace parametrů + souhrn), `POST /api/orders/:id/(submit\|sign\|approve\|reject\|cancel)`, `GET /api/approvals` |
 | AC-API-04 | `GET /api/products`, `POST /api/products/savings/interest` (`{amount}` → `{interest}`) |
 | AC-API-05 | `GET /api/documents/:id` (PDF ke stažení) |
 | AC-API-06 | `GET/POST /api/users`, `PUT /api/users/:id`, `POST /api/users/:id/(block\|unblock)` |
