@@ -1,0 +1,77 @@
+{
+  "id": "M7",
+  "phase": 7,
+  "title": "Architektka",
+  "folder": "faze-07",
+  "story": "V Archivu v horách dáváme testy do pořádku. Postav Page Objecty pro hlavní stránky a napiš testy, které je používají.",
+  "goal": "Page Objecty pro přihlášení, klienty a objednávku a sada testů s nimi.",
+  "steps": [
+    "Ve složce tests/pages vytvoř aspoň 3 třídy (např. LoginPage, ClientsPage, OrderPage).",
+    "V tests/faze-07 napiš testy, které je importují.",
+    "Použij test.describe a beforeEach.",
+    "Napiš jeden parametrizovaný test, třeba úrok pro několik vkladů."
+  ],
+  "hints": [
+    "Třída musí být exportovaná: export class LoginPage { … }.",
+    "Parametrizovaný test = cyklus for (const x of [...]) { test(`… ${x}`, …) }.",
+    "Úrok: 4 % do 250 000 Kč, nad to 2 %. Spočítej si očekávané hodnoty předem."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Uklizené testy",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-07",
+          "min": 6,
+          "label": "Ve složce tests/faze-07 je aspoň 6 testů a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-07",
+          "rule": "pages-classes",
+          "label": "Aspoň 3 Page Objecty v tests/pages a testy je používají",
+          "fail": "V tests/pages chybí exportované třídy, nebo je testy neimportují.",
+          "min": 3
+        },
+        {
+          "type": "static",
+          "path": "faze-07",
+          "rule": "describe",
+          "label": "Testy jsou seskupené v test.describe",
+          "fail": "Seskup testy pomocí test.describe."
+        },
+        {
+          "type": "static",
+          "path": "faze-07",
+          "rule": "beforeEach",
+          "label": "Společné kroky jsou v beforeEach",
+          "fail": "Přesuň opakované kroky (třeba přihlášení) do test.beforeEach."
+        },
+        {
+          "type": "parametrized",
+          "path": "faze-07",
+          "min": 3,
+          "label": "Aspoň jeden test běží pro 3 a víc případů",
+          "fail": "Chybí parametrizovaný test (cyklus, který vytvoří aspoň 3 testy)."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-07",
+          "id": "P13",
+          "label": "Testy si všimnou, když úrok přestane počítat",
+          "fail": "Testy si nevšimly, že úrok je vždy 0. Ověř vypočtený úrok."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-07",
+          "id": "P14",
+          "label": "Testy si všimnou, když nejde uložit koncept",
+          "fail": "Testy si nevšimly, že koncept se neuložil. Ověř stav Koncept po uložení."
+        }
+      ]
+    }
+  ]
+}

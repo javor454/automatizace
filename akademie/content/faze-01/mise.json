@@ -1,0 +1,58 @@
+{
+  "id": "M1",
+  "phase": 1,
+  "title": "Dílna",
+  "folder": "faze-01",
+  "story": "Dílna je připravená! Teď zkontroluju, že máš všechno nářadí: GitHub, vlastní kopii projektu, mě ve VS Code a první zelený test.",
+  "goal": "Mít fork projektu, Claude Code ve VS Code, zelený ukázkový test a první commit na GitHubu.",
+  "steps": [
+    "Projdi lekce 1.3 až 1.6.",
+    "Spusť ukázkový test ve VS Code v panelu Testing.",
+    "Ulož postup: commit a push.",
+    "Klikni na Zkontrolovat misi."
+  ],
+  "hints": [
+    "Každá kontrola odpovídá jedné lekci této fáze. Podívej se, která je červená.",
+    "Fork a přepnutí projektu jsou v lekci 1.3, commit a push v lekci 1.4.",
+    "Pro push musí být VS Code přihlášený ke GitHubu (lekce 1.4, krok s přihlášením)."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Kontrola dílny",
+      "criteria": [
+        {
+          "type": "system",
+          "check": "github-user-exists",
+          "label": "GitHub účet existuje",
+          "fail": "Účet nevidím. Zadej své uživatelské jméno v lekci 1.3."
+        },
+        {
+          "type": "system",
+          "check": "origin-is-fork",
+          "label": "Projekt míří na tvůj fork",
+          "fail": "Projekt ještě nemíří na tvůj fork. Klikni v lekci 1.3 na Přepnout na můj fork."
+        },
+        {
+          "type": "system",
+          "check": "claude-code-extension",
+          "label": "Žofré (Claude Code) je ve VS Code",
+          "fail": "Rozšíření Claude Code zatím chybí. Návod je v lekci 1.5."
+        },
+        {
+          "type": "tests-pass",
+          "path": "faze-01",
+          "min": 1,
+          "label": "Ukázkový test projde",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "system",
+          "check": "pushed-commit",
+          "label": "Na GitHubu je tvůj první commit",
+          "fail": "Na GitHubu zatím není tvůj commit. Udělej commit a push podle lekce 1.4."
+        }
+      ]
+    }
+  ]
+}

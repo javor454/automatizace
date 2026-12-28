@@ -1,0 +1,81 @@
+export const meta = { sections: 3 }
+
+export const loginTest = `
+import { test, expect } from '@playwright/test';
+
+test('poradce se přihlásí', async ({ page }) => {
+  await page.goto('/prihlaseni');
+  await page.getByLabel('Uživatelské jméno').fill('poradce');
+  await page.getByLabel('Heslo').fill('Barkleys123!');
+  await page.getByRole('button', { name: 'Přihlásit se' }).click();
+  await expect(page.getByText('Dobrý den, Petra')).toBeVisible();
+});
+`
+
+<Section n={1} title="Výklad: test case, který proklikává robot">
+
+<Zofre mood="vita">
+Haf, vítej v první lekci! Dnes zjistíš, že automatický test **není nic záhadného**. Je to tvůj test case, jen ho místo tebe proklikává počítač.
+</Zofre>
+
+Když testuješ ručně, máš <Term id="test-case">test case</Term>: kroky, které uděláš, a výsledek, který čekáš. Automatický test je **ten samý test case**, jen zapsaný tak, aby ho přečetl počítač. Tomu zápisu se říká <Term id="skript">skript</Term>.
+
+<Compare
+  steps={[
+    { text: 'Otevři přihlašovací stránku Barkleys', lines: [4] },
+    { text: 'Do pole Uživatelské jméno napiš „poradce“', lines: [5] },
+    { text: 'Do pole Heslo napiš „Barkleys123!“', lines: [6] },
+    { text: 'Klikni na tlačítko Přihlásit se', lines: [7] },
+    { text: 'Očekávaný výsledek: zobrazí se „Dobrý den, Petra“', lines: [8] },
+  ]}
+  code={loginTest}
+/>
+
+Všimni si: **každý krok** tvého test casu má v kódu **jeden řádek**. Kód zatím nemusíš umět číst. To přijde ve fázi 3. Teď stačí vidět, že jde o stejné kroky.
+
+<Animation name="test-run" />
+
+</Section>
+
+<Section n={2} title="Zkus si: co dělá robot a co ty?">
+
+Robot (Playwright) je rychlý, nikdy se nenudí a dělá kroky pokaždé úplně stejně. Ale nemá tvoje oči ani tvou zvědavost.
+
+<Quiz
+  id="1"
+  question="Co je automatický test?"
+  options={[
+    { text: 'Test case zapsaný tak, aby ho uměl spustit počítač', correct: true, why: 'Přesně tak. Kroky i očekávaný výsledek jsou stejné, jen je provádí počítač.' },
+    { text: 'Program, který sám vymyslí, co testovat', why: 'Kdepak. Co testovat, vymýšlíš pořád ty. Robot jen opakuje kroky, které mu zapíšeš.' },
+    { text: 'Náhrada testera, po které už nebude potřeba testovat ručně', why: 'Ne. Automatizace přebírá nudné opakování, ale průzkumné testování a selský rozum zůstávají na tobě.' },
+  ]}
+/>
+
+<Quiz
+  id="2"
+  question="Proč se automatické testy vyplatí? Vyber všechny správné odpovědi."
+  options={[
+    { text: 'Spustí se za pár vteřin, klidně i ve tři ráno', correct: true, why: 'Ano, počítač nepotřebuje spát ani kafe. ☕' },
+    { text: 'Dělají kroky pokaždé stejně, nic nepřeskočí', correct: true, why: 'Ano, nezapomenou krok ani se nepřeklepnou.' },
+    { text: 'Najdou úplně všechny bugy', why: 'To bohužel ne. Test ověří jen to, co do něj napíšeš.' },
+    { text: 'Hlídají, že se nerozbilo něco, co už fungovalo', correct: true, why: 'Přesně! Tomu se říká regresní testování.' },
+  ]}
+/>
+
+</Section>
+
+<Section n={3} title="Shrnutí">
+
+<Summary>
+
+- Automatický test = **test case + robot**, který ho proklikává.
+- Každý krok test casu má v kódu svůj řádek.
+- Robot je rychlý a přesný, ale co testovat, rozhoduješ ty.
+
+</Summary>
+
+<Zofre mood="slavi">
+Výborně! Právě jsi pochopila to nejdůležitější. Příště se podíváme, **co** má smysl automatizovat a co ne. 🐾
+</Zofre>
+
+</Section>

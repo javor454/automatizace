@@ -44,7 +44,7 @@ export async function createApp() {
   await app.register(noteRoutes);
 
   if (existsSync(resolve(config.webDist, 'index.html'))) {
-    await app.register(fastifyStatic, { root: config.webDist, wildcard: false });
+    await app.register(fastifyStatic, { root: config.webDist });
   }
 
   // SPA fallback: every non-API GET renders the React app.

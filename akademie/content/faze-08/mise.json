@@ -1,0 +1,214 @@
+{
+  "id": "M8",
+  "phase": 8,
+  "title": "Elitní trenérka",
+  "folder": "faze-08",
+  "story": "Raketová základna! Tady se cvičí na skutečné bankovní scénáře: role, podpisový tablet, mockování, smlouvy, API i vizuální kontrola. Každá lekce má svou dílčí misi.",
+  "goal": "Splnit dílčí mise po lekcích 8.1 až 8.7.",
+  "steps": [
+    "Po každé lekci splň její dílčí misi níže.",
+    "Každá dílčí mise má vlastní podsložku v tests/faze-08.",
+    "Na konci tě čeká velká závěrečná mise."
+  ],
+  "hints": [
+    "Podsložky: role, podpis, mock, smlouva, api, vizual, e2e.",
+    "Vrať se do lekce, ke které dílčí mise patří. Je tam ukázka.",
+    "Zeptej se Žofrého a vlož mu, která kontrola je červená."
+  ],
+  "parts": [
+    {
+      "id": "8.1",
+      "title": "Role a oprávnění",
+      "lesson": "8.1",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/role",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/role je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/role",
+          "rule": "storage-state",
+          "label": "Používáš uložené přihlášení (storageState)",
+          "fail": "Zkus uložit přihlášení do souboru a použít ho přes storageState."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/role",
+          "id": "P15",
+          "label": "Testy si všimnou, když admin uvidí klienty",
+          "fail": "Testy si nevšimly, že admin vidí klienty. Ověř menu nebo stránku Přístup odepřen."
+        }
+      ]
+    },
+    {
+      "id": "8.2",
+      "title": "Podpisový tablet",
+      "lesson": "8.2",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/podpis",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/podpis je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/podpis",
+          "rule": "uses",
+          "label": "Pracuješ s iframe přes frameLocator",
+          "fail": "Pro podpisový tablet použij page.frameLocator(…).",
+          "value": "frameLocator"
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/podpis",
+          "id": "P16",
+          "label": "Test si všimne, když tablet nepošle podpis",
+          "fail": "Test si nevšiml, že podpis se nedostal do objednávky. Ověř hlášku Dokument byl podepsán."
+        }
+      ]
+    },
+    {
+      "id": "8.3",
+      "title": "Mockování sítě",
+      "lesson": "8.3",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/mock",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/mock je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/mock",
+          "rule": "uses",
+          "label": "Používáš page.route",
+          "fail": "Nasimuluj nedostupný tablet pomocí page.route(…).",
+          "value": "route"
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/mock",
+          "id": "P17",
+          "label": "Test hlídá text hlášky o nedostupném tabletu",
+          "fail": "Test si nevšiml změněné hlášky. Ověř přesný text ze Zadání."
+        }
+      ]
+    },
+    {
+      "id": "8.4",
+      "title": "Stažení smlouvy",
+      "lesson": "8.4",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/smlouva",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/smlouva je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/smlouva",
+          "rule": "download",
+          "label": "Čekáš na stažení přes waitForEvent('download')",
+          "fail": "Pro stažení použij page.waitForEvent('download')."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/smlouva",
+          "id": "P18",
+          "label": "Test si všimne, když smlouva nejde stáhnout",
+          "fail": "Test si nevšiml, že stažení selhalo. Ověř název staženého souboru."
+        }
+      ]
+    },
+    {
+      "id": "8.5",
+      "title": "API testy",
+      "lesson": "8.5",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/api",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/api je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/api",
+          "rule": "request",
+          "label": "Používáš fixture request",
+          "fail": "Pro API test použij fixture request nebo page.request."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/api",
+          "id": "P19",
+          "label": "API test hlídá údaje klienta",
+          "fail": "API test si nevšiml prázdného e-mailu v detailu klienta. Ověř vrácená data."
+        }
+      ]
+    },
+    {
+      "id": "8.6",
+      "title": "Vizuální porovnání",
+      "lesson": "8.6",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/vizual",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/vizual je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-08/vizual",
+          "rule": "uses",
+          "label": "Používáš toHaveScreenshot",
+          "fail": "Pro vizuální test použij expect(page).toHaveScreenshot().",
+          "value": "toHaveScreenshot"
+        },
+        {
+          "type": "files",
+          "path": "faze-08/vizual",
+          "value": "-snapshots",
+          "min": 1,
+          "label": "Máš uložený referenční screenshot (baseline)",
+          "fail": "Chybí referenční screenshot. Pusť test poprvé s --update-snapshots."
+        }
+      ],
+      "onComplete": "b21"
+    },
+    {
+      "id": "8.7",
+      "title": "Velká závěrečná mise",
+      "lesson": "8.7",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-08/e2e",
+          "min": 1,
+          "label": "Ve složce tests/faze-08/e2e je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-08/e2e",
+          "id": "P20",
+          "label": "Test si všimne, když schválení nezmění stav",
+          "fail": "Test si nevšiml, že schválení nic neudělalo. Ověř stav Dokončeno."
+        }
+      ]
+    }
+  ]
+}

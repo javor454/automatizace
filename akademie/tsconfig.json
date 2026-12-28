@@ -2,8 +2,26 @@
   "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "jsx": "react-jsx",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["node", "mdx"]
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node",
+      "mdx",
+      "vite/client"
+    ],
+    "paths": {
+      "@content/*": [
+        "./content/*"
+      ]
+    }
   },
-  "include": ["server", "web/src", "verification", "web/vite.config.ts"]
+  "include": [
+    "server",
+    "web/src",
+    "verification",
+    "web/vite.config.ts"
+  ]
 }

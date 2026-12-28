@@ -1,0 +1,49 @@
+{
+  "id": "M3",
+  "phase": 3,
+  "title": "Luštitelka",
+  "folder": "faze-03",
+  "story": "Teď už víš, co který řádek kódu dělá. Ukaž mi to! Vezmi test na založení klienta, uprav data a ke každému kroku napiš česky, co dělá.",
+  "goal": "Test na založení klienta s vlastními daty a komentářem u každého kroku.",
+  "steps": [
+    "Zkopíruj svůj test na založení klienta z faze-02 do tests/faze-03.",
+    "Změň jméno, příjmení a další údaje klienta.",
+    "Nad každý řádek s await napiš komentář // co dělá.",
+    "Pusť test a zkontroluj misi."
+  ],
+  "hints": [
+    "Komentář začíná dvěma lomítky: // Vyplním jméno klienta.",
+    "Nové rodné číslo musí být platné a nesmí v Barkleys existovat.",
+    "Komentář patří na řádek nad příkaz, nebo na konec stejného řádku."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Okomentovaný test",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-03",
+          "min": 1,
+          "label": "Ve složce tests/faze-03 je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-03",
+          "rule": "commented-awaits",
+          "label": "Aspoň 80 % kroků s await má komentář",
+          "fail": "Některé kroky ještě nemají komentář. Napiš nad ně // a krátké vysvětlení.",
+          "min": 80
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-03",
+          "id": "P02",
+          "label": "Test si všimne, když klient nejde založit",
+          "fail": "Test si nevšiml, že klient nejde založit. Ověř hlášku po uložení."
+        }
+      ]
+    }
+  ]
+}

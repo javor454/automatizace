@@ -1,0 +1,50 @@
+{
+  "id": "M9",
+  "phase": 9,
+  "title": "Profesionálka",
+  "story": "Galerie! Tady vystavíš svou práci. Testy poběží samy na GitHubu, report bude veřejně vidět a README ukáže zaměstnavateli, co umíš.",
+  "goal": "Zelená pipeline, veřejný report a portfolio README.",
+  "steps": [
+    "Vytvoř workflow pro GitHub Actions (lekce 9.2).",
+    "Zapni GitHub Pages pro report (lekce 9.3).",
+    "Přepiš README na portfolio (lekce 9.4).",
+    "Pushni a počkej na zelenou pipeline."
+  ],
+  "hints": [
+    "Workflow je soubor v .github/workflows, který spouští npx playwright test.",
+    "Pages zapneš v nastavení repa na GitHubu: Settings → Pages.",
+    "Badge pipeline najdeš na GitHubu u workflow: … → Create status badge."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Portfolio",
+      "criteria": [
+        {
+          "type": "system",
+          "check": "workflow-file",
+          "label": "Workflow spouští tvoje testy",
+          "fail": "Chybí workflow v .github/workflows, který spouští npx playwright test."
+        },
+        {
+          "type": "system",
+          "check": "actions-green",
+          "label": "Poslední pipeline na GitHubu je zelená",
+          "fail": "Poslední pipeline není zelená. Otevři ji na GitHubu a podívej se, co selhalo."
+        },
+        {
+          "type": "system",
+          "check": "pages-report-online",
+          "label": "Report je veřejně na GitHub Pages",
+          "fail": "Report na GitHub Pages zatím není vidět."
+        },
+        {
+          "type": "system",
+          "check": "readme-portfolio",
+          "label": "README má badge pipeline a odkaz na report",
+          "fail": "README ještě nemá badge pipeline nebo odkaz na report."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "id": "M6",
+  "phase": 6,
+  "title": "Detektivka",
+  "folder": "faze-06",
+  "prepare": {
+    "from": "faze-06/rozbite",
+    "to": "faze-06",
+    "label": "Připravit případy"
+  },
+  "story": "V detektivní kanceláři na tebe čeká pět rozbitých testů. Každý je rozbitý jinak. Vyšetři je a oprav, ale nemaž ověření, ta jsou důkazy!",
+  "goal": "Opravit všech pět připravených testů tak, aby spolehlivě procházely.",
+  "steps": [
+    "Klikni na Připravit případy. Do tests/faze-06 se zkopíruje pět testů.",
+    "Pusť je a čti chybové hlášky.",
+    "Oprav je, každý je rozbitý jinak.",
+    "Testy musí projít třikrát po sobě."
+  ],
+  "hints": [
+    "Začni chybovou hláškou: co test čekal, co dostal a na kterém řádku.",
+    "Trace viewer ukáže, co bylo na stránce v okamžiku chyby.",
+    "Hledej: chybějící await, pevné čekání, nezlomitelnou mezeru v částce a lokátor, který najde víc prvků."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Pět vyřešených případů",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-06",
+          "min": 5,
+          "repeatEach": 3,
+          "label": "Všech 5 testů projde třikrát po sobě",
+          "fail": "Některý test neprochází nebo je nestabilní."
+        },
+        {
+          "type": "static",
+          "path": "faze-06",
+          "rule": "forbid",
+          "label": "Žádné pevné čekání waitForTimeout",
+          "fail": "V testech zůstal waitForTimeout. Nahraď ho ověřením, na které Playwright počká sám.",
+          "value": "waitForTimeout"
+        },
+        {
+          "type": "static",
+          "path": "faze-06",
+          "rule": "expects-not-fewer",
+          "label": "Žádné ověření nezmizelo",
+          "fail": "Některý test má méně ověření než na začátku. Ověření jsou důkazy, nemaž je.",
+          "value": "faze-06/rozbite"
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-06",
+          "id": "P08",
+          "label": "Případ 1 hlídá pozdrav",
+          "fail": "Případ s pozdravem už nic nehlídá."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-06",
+          "id": "P09",
+          "label": "Případ 2 hlídá hlášku po založení klienta",
+          "fail": "Případ se založením klienta už nehlídá hlášku."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-06",
+          "id": "P10",
+          "label": "Případ 3 hlídá seznam klientů",
+          "fail": "Případ se seznamem klientů už nehlídá počet řádků."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-06",
+          "id": "P11",
+          "label": "Případ 4 hlídá úrok",
+          "fail": "Případ s úrokem už nehlídá částku."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-06",
+          "id": "P12",
+          "label": "Případ 5 hlídá schválení správné objednávky",
+          "fail": "Případ se schvalováním už nehlídá, že se schválila správná objednávka."
+        }
+      ]
+    }
+  ]
+}

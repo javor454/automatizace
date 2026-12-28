@@ -51,6 +51,7 @@ function staticRule(c: Criterion): boolean {
   switch (c.rule) {
     case 'uses': return sumCalls(facts, c.value!) >= (c.min ?? 1);
     case 'forbid': return sumCalls(facts, c.value!) === 0;
+    case 'uses-any': return c.value!.split(',').some((n) => sumCalls(facts, n.trim()) >= 1);
     case 'distinct-getby': return Object.keys(facts.reduce((acc, f) => ({ ...acc, ...f.calls }), {} as Record<string, number>))
       .filter((n) => n.startsWith('getBy')).length >= (c.min ?? 3);
     case 'no-css': return facts.every((f) => f.cssLocators.filter(XPATH_OR_CSS).length === 0);

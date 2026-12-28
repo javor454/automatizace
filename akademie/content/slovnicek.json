@@ -1,0 +1,16 @@
+[
+  {
+    "id": "test-case",
+    "term": "test case",
+    "explain": "Popis kroků, které při testu uděláš, a výsledku, který čekáš.",
+    "analogy": "Jako recept: kroky a jak má jídlo vypadat.",
+    "lesson": "0.1"
+  },
+  {
+    "id": "skript",
+    "term": "skript",
+    "explain": "Test case zapsaný jako kód, který umí spustit počítač.",
+    "analogy": "Recept přeložený pro kuchařského robota.",
+    "lesson": "0.1"
+  }
+]

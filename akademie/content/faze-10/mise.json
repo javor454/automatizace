@@ -1,0 +1,90 @@
+{
+  "id": "M10",
+  "phase": 10,
+  "title": "Krotitelka AI",
+  "folder": "faze-10",
+  "prepare": {
+    "from": "faze-10/ai-test",
+    "to": "faze-10/review",
+    "label": "Připravit test od AI"
+  },
+  "story": "V laboratoři AI zjistíš, že AI je skvělý pomocník, ale potřebuje kontrolu. Nejdřív zreviduješ test, který napsala AI, a pak s její pomocí otestuješ úplně novou funkci Barkleys: poznámky ke klientovi.",
+  "goal": "Opravit test od AI a napsat sadu testů na poznámky ke klientovi.",
+  "steps": [
+    "Klikni na Připravit test od AI a najdi v něm 3 chyby.",
+    "Oprav ho tak, aby projde a nic nehrozilo.",
+    "Nech AI pomoct s testy na poznámky, ale každý zkontroluj.",
+    "Ulož je do tests/faze-10/poznamky."
+  ],
+  "hints": [
+    "Chyby v testu od AI: chybějící ověření, pevné čekání a CSS selektor.",
+    "Poznámky jsou nová záložka v detailu klienta. Zadání pro ně najdeš v sekci Poznámky.",
+    "Testy na poznámky: přidání, pořadí, mazání vlastní a nemožnost smazat cizí."
+  ],
+  "parts": [
+    {
+      "id": "10.2",
+      "title": "Review testu od AI",
+      "lesson": "10.2",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-10/review",
+          "min": 1,
+          "label": "Ve složce tests/faze-10/review je aspoň 1 test a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-10/review",
+          "rule": "forbid",
+          "label": "Žádné pevné čekání",
+          "fail": "V testu od AI zůstal waitForTimeout.",
+          "value": "waitForTimeout"
+        },
+        {
+          "type": "static",
+          "path": "faze-10/review",
+          "rule": "no-css",
+          "label": "Žádný CSS selektor",
+          "fail": "V testu od AI zůstal CSS selektor."
+        },
+        {
+          "type": "static",
+          "path": "faze-10/review",
+          "rule": "expects-per-test",
+          "label": "Každý test něco ověřuje",
+          "fail": "Test od AI pořád nic neověřuje. Přidej expect."
+        }
+      ]
+    },
+    {
+      "id": "10.3",
+      "title": "Testy na poznámky",
+      "lesson": "10.3",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-10/poznamky",
+          "min": 3,
+          "label": "Ve složce tests/faze-10/poznamky je aspoň 3 testy a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-10/poznamky",
+          "id": "P21",
+          "label": "Testy si všimnou, když se poznámka neuloží",
+          "fail": "Testy si nevšimly, že se poznámka neuložila."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-10/poznamky",
+          "id": "P22",
+          "label": "Testy si všimnou, když jde smazat cizí poznámka",
+          "fail": "Testy si nevšimly, že jde smazat cizí poznámku."
+        }
+      ]
+    }
+  ]
+}

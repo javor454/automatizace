@@ -1,0 +1,71 @@
+{
+  "id": "M4",
+  "phase": 4,
+  "title": "Stopařka",
+  "folder": "faze-04",
+  "story": "Ve Stopařském lese se učíš najít cokoliv. Mám pro tebe dvě stopy: najdi klientku podle rodného čísla a projdi první krok průvodce objednávkou.",
+  "goal": "Napsat testy hledání klienta a prvního kroku objednávky se spolehlivými lokátory.",
+  "steps": [
+    "Test 1: vyhledej klienta a ověř, že v tabulce zůstal jen on.",
+    "Test 2: z detailu klienta otevři Nová objednávka, pokračuj na krok Produkt a ověř to.",
+    "Používej getByRole, getByLabel, getByText nebo getByTestId, žádné CSS.",
+    "Použij aspoň jednou filter nebo nth."
+  ],
+  "hints": [
+    "Řádky tabulky klientů mají testid client-row.",
+    "page.getByTestId('client-row').filter({ hasText: 'Dvořáková' }) najde jeden řádek.",
+    "Po kliknutí na Pokračovat ověř nadpis kroku: getByRole('heading', { name: 'Produkt', exact: true })."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Spolehlivé lokátory",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-04",
+          "min": 2,
+          "label": "Ve složce tests/faze-04 je aspoň 2 testy a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-04",
+          "rule": "distinct-getby",
+          "label": "Používáš aspoň 3 různé druhy getBy…",
+          "fail": "Zkus víc druhů lokátorů: getByRole, getByLabel, getByText, getByTestId.",
+          "min": 3
+        },
+        {
+          "type": "static",
+          "path": "faze-04",
+          "rule": "uses-any",
+          "label": "Používáš filter nebo nth",
+          "fail": "Zkus zúžit lokátor pomocí .filter(…) nebo .nth(…).",
+          "value": "filter,nth"
+        },
+        {
+          "type": "static",
+          "path": "faze-04",
+          "rule": "no-css",
+          "label": "Žádné CSS ani XPath selektory",
+          "fail": "V testech je locator('…') s CSS nebo XPath. Nahraď ho getBy… lokátorem."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-04",
+          "id": "P03",
+          "label": "Testy si všimnou, když hledání přestane filtrovat",
+          "fail": "Testy si nevšimly, že hledání vrací všechny klienty. Ověř počet řádků po hledání."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-04",
+          "id": "P04",
+          "label": "Testy si všimnou, když průvodce nepustí dál",
+          "fail": "Testy si nevšimly, že průvodce zůstal na kroku Klient. Ověř, že se objevil krok Produkt."
+        }
+      ]
+    }
+  ]
+}

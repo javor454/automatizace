@@ -1,0 +1,39 @@
+{
+  "id": "M0",
+  "phase": 0,
+  "title": "Ruční průzkum",
+  "story": "První den v Barkleys! Než začneme cokoliv automatizovat, chci vidět, jak testuješ ručně. Projdi přihlášení, sepiš test casy a dej pozor, jestli se všechno chová tak, jak říká Zadání.",
+  "goal": "Napsat aspoň 3 test casy pro přihlášení a nahlásit aspoň jeden nález.",
+  "steps": [
+    "Otevři Barkleys tlačítkem „Otevřít Barkleys“ nahoře.",
+    "Přečti si v Zadání sekci Přihlášení.",
+    "Sepiš aspoň 3 test casy níže a vyzkoušej je ručně.",
+    "Když se něco chová jinak, než říká Zadání, napiš hlášení v Bugdexu."
+  ],
+  "hints": [
+    "Každá věta v Zadání o přihlášení je možný test case.",
+    "Zkus správné údaje, špatné heslo, prázdná pole a různé účty z rámečku Testovací účty.",
+    "Vyzkoušej opravdu všechny účty z rámečku a porovnej, co se stane, se Zadáním."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Test casy a první nález",
+      "criteria": [
+        {
+          "type": "form",
+          "form": "testcases",
+          "min": 3,
+          "label": "Aspoň 3 kompletní test casy (název, 2+ kroky, očekávaný výsledek)",
+          "fail": "Doplň test casy: každý potřebuje název, aspoň dva kroky a očekávaný výsledek. Nezapomeň uložit."
+        },
+        {
+          "type": "reports",
+          "min": 1,
+          "label": "Aspoň jedno hlášení v Bugdexu",
+          "fail": "Zatím jsi nenapsala žádné hlášení. Najdeš formulář v Bugdexu."
+        }
+      ]
+    }
+  ]
+}

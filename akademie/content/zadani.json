@@ -1,0 +1,376 @@
+[
+  {
+    "id": "prihlaseni",
+    "title": "Přihlášení",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-PRI-01",
+        "text": "Přihlašovací stránka má pole „Uživatelské jméno“, „Heslo“ a tlačítko „Přihlásit se“."
+      },
+      {
+        "id": "Z-PRI-02",
+        "text": "Na stránce je rámeček „Testovací účty“ se seznamem účtů a heslem."
+      },
+      {
+        "id": "Z-PRI-03",
+        "text": "Po úspěšném přihlášení se zobrazí Přehled a v hlavičce „Dobrý den, {křestní jméno}“ a role uživatele."
+      },
+      {
+        "id": "Z-PRI-04",
+        "text": "Při špatném jménu nebo hesle se zobrazí „Nesprávné uživatelské jméno nebo heslo.“ Hláška neprozradí, co přesně je špatně."
+      },
+      {
+        "id": "Z-PRI-05",
+        "text": "Prázdné pole zobrazí u pole hlášku „Vyplňte uživatelské jméno.“ nebo „Vyplňte heslo.“"
+      },
+      {
+        "id": "Z-PRI-06",
+        "text": "Zablokovaný uživatel se nesmí přihlásit. Zobrazí se „Účet je zablokovaný. Kontaktujte administrátora.“"
+      },
+      {
+        "id": "Z-PRI-07",
+        "text": "Heslo rozlišuje velká a malá písmena, uživatelské jméno ne."
+      },
+      {
+        "id": "Z-PRI-08",
+        "text": "Tlačítko „Odhlásit se“ uživatele odhlásí a vrátí na přihlašovací stránku."
+      }
+    ]
+  },
+  {
+    "id": "role",
+    "title": "Role a oprávnění",
+    "unlockPhase": 0,
+    "intro": "Banka má pobočky Praha a Brno. Každý uživatel (kromě admina) patří do jedné pobočky.",
+    "items": [
+      {
+        "id": "Z-ROL-01",
+        "text": "Poradce vidí a upravuje jen klienty a objednávky své pobočky."
+      },
+      {
+        "id": "Z-ROL-02",
+        "text": "Manažer může navíc schvalovat a zamítat objednávky své pobočky."
+      },
+      {
+        "id": "Z-ROL-03",
+        "text": "Admin spravuje uživatele a nevidí klienty ani objednávky."
+      },
+      {
+        "id": "Z-ROL-04",
+        "text": "Menu: poradce vidí Přehled, Klienti, Objednávky. Manažer navíc Ke schválení. Admin Přehled a Uživatelé."
+      },
+      {
+        "id": "Z-ROL-05",
+        "text": "Když uživatel zadá adresu stránky, na kterou nemá oprávnění, zobrazí se „Přístup odepřen“."
+      },
+      {
+        "id": "Z-ROL-06",
+        "text": "Klient nebo objednávka jiné pobočky otevřená přes adresu zobrazí „Přístup odepřen“."
+      },
+      {
+        "id": "Z-ROL-07",
+        "text": "Nepřihlášeného uživatele aplikace vždy pošle na přihlášení."
+      }
+    ]
+  },
+  {
+    "id": "prehled",
+    "title": "Přehled",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-PRE-01",
+        "text": "Poradce a manažer vidí dlaždice „Moji klienti“, „Rozpracované objednávky“ a „Dokončené tento měsíc“. Manažer navíc „Ke schválení“."
+      },
+      {
+        "id": "Z-PRE-02",
+        "text": "Admin vidí dlaždice „Aktivní uživatelé“ a „Zablokovaní uživatelé“."
+      },
+      {
+        "id": "Z-PRE-03",
+        "text": "Kliknutí na dlaždici otevře odpovídající seznam."
+      },
+      {
+        "id": "Z-PRE-04",
+        "text": "Na přehledu je dnešní datum."
+      },
+      {
+        "id": "Z-PRE-05",
+        "text": "Vzhled: dlaždice jsou v jedné řadě, zarovnané nahoru, stejně vysoké. Tlačítko „Nový klient“ je zlaté (barva Barkleys)."
+      }
+    ]
+  },
+  {
+    "id": "klienti",
+    "title": "Klienti: seznam a hledání",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-KLI-01",
+        "text": "Tabulka klientů má sloupce Příjmení, Jméno, Rodné číslo, E-mail, Telefon, Stav a je seřazená podle příjmení podle české abecedy (Č po C, Ch po H)."
+      },
+      {
+        "id": "Z-KLI-02",
+        "text": "Seznam se stránkuje po 10 klientech. Je vidět text „Zobrazeno 11–20 z 27“ a tlačítka Předchozí, Další a čísla stránek. Při listování se žádný klient neztratí ani neopakuje."
+      },
+      {
+        "id": "Z-KLI-03",
+        "text": "Hledání najde klienta podle příjmení, jména i rodného čísla. Nezáleží na velikosti písmen ani diakritice a rodné číslo jde zadat s lomítkem i bez něj."
+      },
+      {
+        "id": "Z-KLI-04",
+        "text": "Když hledání nic nenajde, zobrazí se „Žádný klient neodpovídá hledání.“"
+      }
+    ]
+  },
+  {
+    "id": "klient-formular",
+    "title": "Založení a úprava klienta",
+    "unlockPhase": 0,
+    "intro": "Všechna pole jsou povinná: Jméno, Příjmení, Rodné číslo, E-mail, Telefon, Ulice a č. p., Město, PSČ. Chyby se zobrazí u polí po kliknutí na Uložit.",
+    "items": [
+      {
+        "id": "Z-KLF-01",
+        "text": "Prázdné pole: „Toto pole je povinné.“"
+      },
+      {
+        "id": "Z-KLF-02",
+        "text": "Rodné číslo má tvar RRMMDD/XXXX (lomítko je nepovinné), obsahuje platné datum (u žen je měsíc +50) a celé desetimístné číslo musí být dělitelné 11. Jinak: „Neplatné rodné číslo.“"
+      },
+      {
+        "id": "Z-KLF-03",
+        "text": "Devítimístná rodná čísla (lidé narození před rokem 1954) se nepřijímají: „Podporujeme jen desetimístná rodná čísla.“"
+      },
+      {
+        "id": "Z-KLF-04",
+        "text": "Klient musí být plnoletý: „Klient musí být starší 18 let.“"
+      },
+      {
+        "id": "Z-KLF-05",
+        "text": "Jedno rodné číslo smí mít jen jeden klient, ať je zadané s lomítkem nebo bez: „Klient s tímto rodným číslem už existuje.“"
+      },
+      {
+        "id": "Z-KLF-06",
+        "text": "E-mail musí mít tvar něco@domena.cz a nesmí obsahovat mezery: „Neplatný e-mail.“"
+      },
+      {
+        "id": "Z-KLF-07",
+        "text": "Telefon má přesně 9 číslic, volitelně s předvolbou +420 a mezerami: „Neplatné telefonní číslo.“"
+      },
+      {
+        "id": "Z-KLF-08",
+        "text": "PSČ má přesně 5 číslic, volitelně s mezerou (110 00): „Neplatné PSČ.“"
+      },
+      {
+        "id": "Z-KLF-09",
+        "text": "Po uložení se zobrazí hláška „Klient {Jméno} {Příjmení} byl založen.“ a otevře se detail klienta."
+      },
+      {
+        "id": "Z-KLF-10",
+        "text": "Při úpravě nejde změnit rodné číslo. Po uložení se zobrazí „Změny byly uloženy.“ a detail hned ukazuje nové hodnoty."
+      },
+      {
+        "id": "Z-KLF-11",
+        "text": "Klienta jde deaktivovat a znovu aktivovat. Neaktivní klient nemůže dostat novou objednávku."
+      }
+    ]
+  },
+  {
+    "id": "detail",
+    "title": "Detail klienta",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-DET-01",
+        "text": "Detail má záložky Údaje, Objednávky a Dokumenty."
+      },
+      {
+        "id": "Z-DET-02",
+        "text": "V Údajích je datum narození a věk vypočtený z rodného čísla, správně i u žen (měsíc +50) a u lidí narozených po roce 2000."
+      },
+      {
+        "id": "Z-DET-03",
+        "text": "V Dokumentech jsou smlouvy dokončených objednávek ke stažení."
+      }
+    ]
+  },
+  {
+    "id": "produkty",
+    "title": "Produkty",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-PRD-01",
+        "text": "Běžný účet: měna CZK nebo EUR, volitelná debetní karta, poplatek 0. Souhrn ukazuje poplatek v měně účtu (0 Kč nebo 0 EUR)."
+      },
+      {
+        "id": "Z-PRD-02",
+        "text": "Spořicí účet: počáteční vklad 0 až 1 000 000 Kč. Úrok 4,0 % ročně z částky do 250 000 Kč včetně, z částky nad 250 000 Kč jen 2,0 %. Příklad: 300 000 Kč → 10 000 + 1 000 = 11 000 Kč ročně."
+      },
+      {
+        "id": "Z-PRD-03",
+        "text": "Kreditní karta: limit 10 000 až 200 000 Kč po 5 000 Kč, nejvýš trojnásobek čistého měsíčního příjmu. Limit nad 50 000 Kč musí schválit manažer."
+      }
+    ]
+  },
+  {
+    "id": "objednavky",
+    "title": "Objednávky",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-OBJ-01",
+        "text": "Objednávka má 4 kroky: Klient, Produkt, Souhrn, Podpis. Zpět zachová vyplněná data."
+      },
+      {
+        "id": "Z-OBJ-02",
+        "text": "V kroku Souhrn je vidět, jestli objednávka bude potřebovat schválení, a je nutné zaškrtnout souhlas s obchodními podmínkami."
+      },
+      {
+        "id": "Z-OBJ-03",
+        "text": "V krocích Produkt a Souhrn jde objednávku uložit jako koncept."
+      },
+      {
+        "id": "Z-OBJ-04",
+        "text": "Číslo objednávky má tvar OBJ-{rok}-{6 číslic}."
+      },
+      {
+        "id": "Z-OBJ-05",
+        "text": "Po podpisu je objednávka Dokončená, nebo Ke schválení, pokud ji musí schválit manažer."
+      },
+      {
+        "id": "Z-OBJ-06",
+        "text": "Koncept a objednávku čekající na podpis jde zrušit (s potvrzením)."
+      }
+    ]
+  },
+  {
+    "id": "schvalovani",
+    "title": "Schvalování",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-SCH-01",
+        "text": "Manažer vidí na stránce Ke schválení objednávky své pobočky, které čekají na schválení."
+      },
+      {
+        "id": "Z-SCH-02",
+        "text": "Princip čtyř očí: nikdo nesmí schválit ani zamítnout objednávku, kterou sám vytvořil."
+      },
+      {
+        "id": "Z-SCH-03",
+        "text": "Zamítnutí vyžaduje důvod aspoň 10 znaků."
+      },
+      {
+        "id": "Z-SCH-04",
+        "text": "Schválená objednávka je Dokončená a vznikne k ní smlouva. Zobrazí se „Objednávka {číslo} byla schválena.“"
+      }
+    ]
+  },
+  {
+    "id": "podpis",
+    "title": "Podpis na tabletu",
+    "unlockPhase": 0,
+    "intro": "Klient se podepisuje na simulovaném tabletu Barkleys Sign, který je vložený do stránky.",
+    "items": [
+      {
+        "id": "Z-POD-01",
+        "text": "Po kliknutí na „Připojit tablet“ se tablet připojí a zobrazí plochu pro podpis."
+      },
+      {
+        "id": "Z-POD-02",
+        "text": "Když tablet není dostupný, zobrazí se „Tablet není dostupný.“ a tlačítko „Zkusit znovu“. Uživatel nikdy nečeká donekonečna."
+      },
+      {
+        "id": "Z-POD-03",
+        "text": "Krátký nebo prázdný podpis nejde potvrdit: „Podpis je příliš krátký. Podepište se prosím znovu.“"
+      },
+      {
+        "id": "Z-POD-04",
+        "text": "Po potvrzení podpisu se v objednávce zobrazí „Dokument byl podepsán.“ a tlačítko „Dokončit objednávku“."
+      },
+      {
+        "id": "Z-POD-05",
+        "text": "Po 2 minutách bez aktivity relace vyprší: „Relace vypršela.“"
+      }
+    ]
+  },
+  {
+    "id": "smlouvy",
+    "title": "Smlouvy",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-SML-01",
+        "text": "Smlouva je PDF s názvem smlouva-{číslo objednávky}.pdf, například smlouva-OBJ-2026-000005.pdf."
+      },
+      {
+        "id": "Z-SML-02",
+        "text": "Smlouva obsahuje číslo objednávky, klienta, produkt, parametry a podpis klienta."
+      }
+    ]
+  },
+  {
+    "id": "uzivatele",
+    "title": "Uživatelé (admin)",
+    "unlockPhase": 0,
+    "items": [
+      {
+        "id": "Z-UZI-01",
+        "text": "Admin zakládá uživatele. Login smí obsahovat jen malá písmena, číslice a tečku a musí být unikátní."
+      },
+      {
+        "id": "Z-UZI-02",
+        "text": "Admin mění roli a pobočku, blokuje a odblokovává uživatele. Sám sebe zablokovat nemůže."
+      }
+    ]
+  },
+  {
+    "id": "api",
+    "title": "REST API",
+    "unlockPhase": 8,
+    "intro": "Aplikace má REST API na adrese /api. Odpovídá ve formátu JSON.",
+    "items": [
+      {
+        "id": "Z-API-01",
+        "text": "Přihlášení: POST /api/auth/login s { login, password }. Pak platí stejná oprávnění jako v UI."
+      },
+      {
+        "id": "Z-API-02",
+        "text": "Klienti: GET /api/clients, POST /api/clients, GET a PUT /api/clients/{id}."
+      },
+      {
+        "id": "Z-API-03",
+        "text": "Objednávky: GET /api/orders a GET /api/orders/{id}."
+      },
+      {
+        "id": "Z-API-04",
+        "text": "Odpovědi API nikdy neobsahují hesla ani jejich hashe."
+      },
+      {
+        "id": "Z-API-05",
+        "text": "API vynucuje stejná pravidla a oprávnění jako UI."
+      }
+    ]
+  },
+  {
+    "id": "poznamky",
+    "title": "Poznámky ke klientovi (novinka)",
+    "unlockPhase": 10,
+    "items": [
+      {
+        "id": "Z-POZ-01",
+        "text": "V detailu klienta je záložka Poznámky s polem „Nová poznámka“ (1–500 znaků, počítadlo) a tlačítkem „Přidat poznámku“."
+      },
+      {
+        "id": "Z-POZ-02",
+        "text": "Poznámky jsou seřazené od nejnovější. U každé je autor, datum a čas."
+      },
+      {
+        "id": "Z-POZ-03",
+        "text": "Autor smí smazat svou poznámku (s potvrzením). Cizí poznámku smazat nejde."
+      }
+    ]
+  }
+]

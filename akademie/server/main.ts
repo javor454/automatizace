@@ -16,7 +16,7 @@ startTrainingWatchers();
 const app = Fastify({ bodyLimit: 2 * 1024 * 1024 });
 await app.register(api);
 if (existsSync(resolve(env.webDist, 'index.html'))) {
-  await app.register(fastifyStatic, { root: env.webDist, wildcard: false });
+  await app.register(fastifyStatic, { root: env.webDist });
 }
 app.setNotFoundHandler((req, reply) => {
   if (req.method === 'GET' && !req.url.startsWith('/api')) return reply.type('text/html').sendFile('index.html');

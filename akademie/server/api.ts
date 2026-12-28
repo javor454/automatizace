@@ -29,6 +29,7 @@ function fullState() {
     stats: stats(),
     barkleys: barkleysStatus(),
     paths: { root: ROOT, tests: env.testsDir },
+    barkleysUrl: `http://localhost:${env.appPort}`,
     upstream: course.upstream,
     levels: course.levels,
   };

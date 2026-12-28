@@ -1,0 +1,48 @@
+{
+  "id": "M2",
+  "phase": 2,
+  "title": "Režisérka",
+  "folder": "faze-02",
+  "story": "Kamera, klapka, jedem! Natoč mi dva testy: přihlášení poradce a založení nového klienta. Kód psát nemusíš, Playwright ho napíše za tebe.",
+  "goal": "Nahrát dva testy pomocí Record new a uložit je do tests/faze-02.",
+  "steps": [
+    "Ve VS Code otevři panel Testing a klikni na Record new.",
+    "Nahraj přihlášení poradce a přidej ověření pozdravu.",
+    "Nahraj založení klienta a přidej ověření hlášky po uložení.",
+    "Ulož oba soubory do složky tests/faze-02."
+  ],
+  "hints": [
+    "Při nahrávání použij v liště Playwrightu tlačítko pro ověření textu (Assert text).",
+    "Test na klienta musí klienta opravdu uložit. Použij platné rodné číslo, třeba ze Zadání nebo z lekce.",
+    "Soubory se musí jmenovat něco.spec.ts a ležet přímo ve složce tests/faze-02."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Dva natočené testy",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-02",
+          "min": 2,
+          "label": "Ve složce tests/faze-02 je aspoň 2 testy a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-02",
+          "id": "P01",
+          "label": "Tvoje testy si všimnou, když přestane fungovat přihlášení",
+          "fail": "Tvoje testy si nevšimly, že přihlášení přestalo fungovat. Ověř po přihlášení, že se ukázal pozdrav."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-02",
+          "id": "P02",
+          "label": "Tvoje testy si všimnou, když nejde založit klienta",
+          "fail": "Tvoje testy si nevšimly, že klient nejde založit. Ověř hlášku po uložení klienta."
+        }
+      ]
+    }
+  ]
+}

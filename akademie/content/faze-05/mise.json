@@ -1,0 +1,62 @@
+{
+  "id": "M5",
+  "phase": 5,
+  "title": "Strážkyně",
+  "folder": "faze-05",
+  "story": "Ze Strážní věže hlídáš, aby do Barkleys neprošla špatná data. Napiš sadu testů na validace formuláře klienta.",
+  "goal": "Aspoň 5 testů validací při zakládání klienta, každý s ověřením.",
+  "steps": [
+    "Přečti si v Zadání pravidla pro klienta.",
+    "Pro každé pravidlo napiš test, který zadá špatnou hodnotu a ověří hlášku.",
+    "Přidej i test povinných polí.",
+    "Každý test musí obsahovat expect."
+  ],
+  "hints": [
+    "Hlášky najdeš přesně napsané v Zadání. Zkopíruj je do očekávání.",
+    "Prázdný formulář + Uložit = test povinných polí.",
+    "Zkus e-mail bez zavináče, rodné číslo s nesmyslem a prázdné město."
+  ],
+  "parts": [
+    {
+      "id": "main",
+      "title": "Hlídka u formuláře",
+      "criteria": [
+        {
+          "type": "tests-pass",
+          "path": "faze-05",
+          "min": 5,
+          "label": "Ve složce tests/faze-05 je aspoň 5 testů a všechny projdou",
+          "fail": "Testy zatím neprochází nebo jich je málo."
+        },
+        {
+          "type": "static",
+          "path": "faze-05",
+          "rule": "expects-per-test",
+          "label": "Každý test má aspoň jedno ověření expect",
+          "fail": "Některý test nic neověřuje. Přidej expect(…)."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-05",
+          "id": "P05",
+          "label": "Testy si všimnou, když přestane fungovat kontrola e-mailu",
+          "fail": "Testy si nevšimly vypnuté kontroly e-mailu. Přidej test na neplatný e-mail."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-05",
+          "id": "P06",
+          "label": "Testy si všimnou, když přestanou být pole povinná",
+          "fail": "Testy si nevšimly, že pole přestala být povinná. Přidej test prázdného formuláře."
+        },
+        {
+          "type": "sabotage",
+          "path": "faze-05",
+          "id": "P07",
+          "label": "Testy si všimnou, když přestane fungovat kontrola rodného čísla",
+          "fail": "Testy si nevšimly vypnuté kontroly rodného čísla. Přidej test na nesmyslné RČ."
+        }
+      ]
+    }
+  ]
+}
