@@ -56,6 +56,9 @@ export function BugdexPage() {
                 <p className="muted">{b.area}</p>
                 <p>{b.description}</p>
                 <p className="bug-meta">Chycen testem „{b.testTitle}“{b.regression ? ' · 🔁 regrese' : ''}</p>
+                {((state.forms.reports as { area: string; title: string }[]) ?? []).filter((r) => r.area === b.area).slice(0, 1).map((r) => (
+                  <p key={r.title} className="bug-meta">📝 Tvoje hlášení: {r.title}</p>
+                ))}
               </>
             ) : (
               <>

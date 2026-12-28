@@ -132,7 +132,10 @@ export function backupState(): string {
 }
 
 export function resetState() {
-  backupState();
+  const backup = backupState();
+  // Bug reports belong to the old run too; keep them next to the state backup.
+  const reports = resolve(env.progressDir, 'reports');
+  if (existsSync(reports)) renameSync(reports, backup.replace(/\.json$/, '-reports'));
   state = emptyState();
   save();
 }

@@ -17,13 +17,31 @@ Gamifikovaný kurz automatizace testů s Playwrightem pro juniorní manuální Q
 
 ## Rozjetí Akademie (jednorázově, dělá Jirka)
 
-_Postup doplníme podle `docs/spec-akademie.md`._ Rámcově:
+Na jejím Macu:
 
-1. Nainstalovat Node.js LTS a VS Code.
-2. Naklonovat repo a nainstalovat závislosti.
-3. Spustit Akademii a otevřít ji v prohlížeči.
+1. Nainstaluj [Node.js LTS](https://nodejs.org/) (≥ 22) a [VS Code](https://code.visualstudio.com/).
+   Ve VS Code spusť `Shell Command: Install 'code' command in PATH` (⌘⇧P).
+2. Ve VS Code nainstaluj rozšíření **Playwright Test for VSCode** (Microsoft). Claude Code si
+   nainstaluje sama v lekci 1.5.
+3. Naklonuj repo (HTTPS stačí, fork si udělá sama v lekci 1.3):
+   ```bash
+   git clone https://github.com/javor454/automatizace.git ~/automatizace
+   cd ~/automatizace
+   npm install
+   npx playwright install chromium
+   npm run setup:mac        # vytvoří na ploše Akademie.command
+   ```
+4. Dvojklik na **Akademie.command**. Otevře se Terminál (nechat otevřený) a prohlížeč s Akademií
+   na <http://localhost:4000>. Akademie si sama spustí Barkleys na :3000.
 
 Další kroky už řeší Akademie ve fázi 1: GitHub účet, fork, Claude Code, první test a první commit.
+
+**Jirkův panel:** <http://localhost:4000/jirka> (PIN v `akademie/config.json`). Odemykání fází,
+bugy, XP, záloha a reset postupu, self-test.
+
+**Před tím, než kurz pustíš ženě** (pokud jsi ho zkoušel přes její GitHub účet): smaž její fork
+na GitHubu (Settings → Danger Zone → Delete) a v panelu dej *Resetovat postup*. Fork si pak vytvoří
+znovu v lekci 1.3.
 
 ## Barkleys samostatně
 
@@ -42,10 +60,11 @@ v kapitole 13.2.
 ## Ověření
 
 ```bash
-npm run verify     # akceptační kritéria v Chromiu, Firefoxu a WebKitu + všechny bugy a sabotáže
+npm run verify     # Barkleys (AC v Chromiu, Firefoxu, WebKitu + bugy a sabotáže) a Akademie (AK)
 ```
 
-Výstupem je tabulka AC → ✅/❌. Podrobnosti jsou v `.data/verify-*.json`.
+Výstupem jsou tabulky AC/AK → ✅/❌ (Barkleys ~10 min, Akademie ~30 min). Podrobnosti v `.data/verify-*.json`.
+Kontrola obsahu lekcí zvlášť: `node akademie/scripts/lint-content.mjs`.
 
 ## Dokumentace
 

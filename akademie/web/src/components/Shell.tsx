@@ -91,6 +91,7 @@ const CELEBRATION_TEXT: Record<string, (c: any) => { title: string; text: string
   bug: (c) => ({ title: `Chycen bug: ${c.name}! 🐛🫙`, text: 'Vývojáři Barkleys bug opravili díky tvému testu. Při dalším běhu bude test zelený.', mood: 'slavi', sound: 'bug' }),
   mission: () => ({ title: 'Mise splněna! 🎉', text: 'Ulož postup: commit a push přes Source Control ve VS Code, ať to máš i v portfoliu.', mood: 'slavi', sound: 'success' }),
   hours: (c) => ({ title: `${c.hours} h odtrénováno! ⏱️`, text: 'Každá hodina se počítá. Klidně si dej pauzu, zasloužíš si ji.', mood: 'slavi', sound: 'badge' }),
+  finish: () => ({ title: 'Jsi v cíli! 🎓🏁', text: 'Dojela jsi celý výlet až do Barkleys HQ. Žofré ti předává certifikát. Najdeš ho na mapě v cíli.', mood: 'slavi', sound: 'level' }),
   deploy: (c) => ({ title: 'Nová verze Barkleys 🚀', text: c.text, mood: 'varuje', sound: 'click' }),
 };
 
@@ -149,7 +150,7 @@ function Toasts() {
 }
 
 export function Shell() {
-  const { state, setState, celebrations } = useStore();
+  const { state, setState, celebrations, run } = useStore();
   const [idle, setIdle] = useState(false);
   useEffect(() => {
     let timer = setTimeout(() => setIdle(true), 10 * 60_000);
@@ -164,7 +165,9 @@ export function Shell() {
     window.addEventListener('keydown', onActivity);
     return () => { window.removeEventListener('pointerdown', onActivity); window.removeEventListener('keydown', onActivity); clearTimeout(timer); };
   }, []);
-  const mood: Mood = celebrations.length ? 'slavi' : idle ? 'unaveny' : 'vita';
+  const lastEnd = [...run.log].reverse().find((l) => l.phase === 'end');
+  const failedRun = !!lastEnd && (lastEnd.passed ?? 0) < (lastEnd.total ?? 0);
+  const mood: Mood = celebrations.length ? 'slavi' : failedRun ? 'premysli' : idle ? 'unaveny' : 'vita';
 
   return (
     <div className="app">

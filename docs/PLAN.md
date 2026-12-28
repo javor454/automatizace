@@ -111,7 +111,8 @@ Cíl: pokrýt reálné scénáře z bankovní appky.
 - 8.4 Stažení smlouvy a ověření souboru.
 - 8.5 API testy: `request`, příprava dat přes API, rychlejší testy.
 - 8.6 Vizuální porovnání: `toHaveScreenshot`.
-- **Mise:** end-to-end scénář od klienta přes objednávku a podpis po schválení manažerem.
+- 8.7 Velká závěrečná mise: end-to-end scénář od klienta přes objednávku a podpis po schválení manažerem.
+- **Mise:** dílčí mise po každé lekci (podsložky `tests/faze-08/role|podpis|mock|smlouva|api|vizual|e2e`).
 
 ## Fáze 9: Portfolio 🏆 · odznak *Profesionálka* · ~3 h
 

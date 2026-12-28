@@ -217,7 +217,10 @@ export function completePhase(phaseId: number) {
     emit('celebrate', { kind: 'badge', badge: phase.badge, phase: phase.id });
   }
   if (s.unlockedPhase === phaseId && phaseId < phases.length - 1) s.unlockedPhase = phaseId + 1;
-  if (phaseId === phases.length - 1 && !s.finished) s.finished = new Date().toISOString();
+  if (phaseId === phases.length - 1 && !s.finished) {
+    s.finished = new Date().toISOString();
+    emit('celebrate', { kind: 'finish' });
+  }
 }
 
 export { sniffTargets };

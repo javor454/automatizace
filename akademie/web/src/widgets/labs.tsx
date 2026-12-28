@@ -106,7 +106,8 @@ export function Terminal({ id, tasks }: { id: string; tasks: TermTask[] }) {
   const [input, setInput] = useState('');
   const [step, setStep] = useState(0);
   const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView({ block: 'nearest' }), [lines]);
+  // Braces matter: newer Chromium returns a Promise from scrollIntoView, React would treat it as cleanup.
+  useEffect(() => { endRef.current?.scrollIntoView({ block: 'nearest' }); }, [lines]);
 
   const short = (p: string) => (p.startsWith(HOME) ? '~' + p.slice(HOME.length) : p);
 
