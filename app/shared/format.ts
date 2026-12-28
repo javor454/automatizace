@@ -49,3 +49,13 @@ export const PRODUCT_LABELS: Record<string, string> = {
   savings_account: 'Spořicí účet',
   credit_card: 'Kreditní karta',
 };
+
+export function formatPhone(value: string): string {
+  const m = value.replace(/\s/g, '').match(/^\+420(\d{3})(\d{3})(\d{2,3})$/);
+  return m ? `+420 ${m[1]} ${m[2]} ${m[3]}` : value;
+}
+
+export function formatPsc(value: string): string {
+  const compact = value.replace(/\s/g, '');
+  return compact.length === 5 ? `${compact.slice(0, 3)} ${compact.slice(3)}` : value;
+}
