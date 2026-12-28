@@ -78,6 +78,17 @@ export function makeRc(birth: string, female: boolean, seq: number): string {
 
 const ascii = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+// Deterministic hand-like signature so seeded contracts look signed too.
+function seedSignature(seed: number): [number, number][][] {
+  const main: [number, number][] = [];
+  for (let i = 0; i <= 60; i++) {
+    const x = 40 + i * 6;
+    const y = 110 - Math.sin(i / (3 + (seed % 3))) * 35 - Math.cos(i / 7) * 10;
+    main.push([Math.round(x), Math.round(y)]);
+  }
+  return [main, [[60, 140], [300, 135]]];
+}
+
 const daysAgo = (n: number, minutes = 0) => new Date(Date.now() - n * 86_400_000 - minutes * 60_000).toISOString();
 
 export function seed() {
@@ -116,10 +127,11 @@ export function seed() {
     const number = `OBJ-${year}-${String(counter).padStart(6, '0')}`;
     const created = daysAgo(createdDaysAgo, 30);
     const id = run(
-      `INSERT INTO orders (number, client_id, product, params, status, branch, created_by, created_at, updated_at, signature_id)
-       VALUES (?, ?, ?, ?, ?, 'praha', ?, ?, ?, ?)`,
+      `INSERT INTO orders (number, client_id, product, params, status, branch, created_by, created_at, updated_at, signature_id, signature_strokes)
+       VALUES (?, ?, ?, ?, ?, 'praha', ?, ?, ?, ?, ?)`,
       number, clientIds[client], product, JSON.stringify(params), status, userIds[creator], created, created,
       status === 'draft' ? null : `seed-signature-${counter}`,
+      status === 'draft' ? null : JSON.stringify(seedSignature(counter)),
     );
     history.forEach(([st, who], i) => {
       run('INSERT INTO order_history (order_id, status, user_id, at) VALUES (?, ?, ?, ?)', id, st, userIds[who], daysAgo(createdDaysAgo, 30 - i * 5));

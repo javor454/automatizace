@@ -1,11 +1,12 @@
 // In-memory signature store shared by the Sign server and Barkleys (same process).
 import { randomBytes } from 'node:crypto';
 
-type Signature = { id: string; orderId: number; createdAt: string };
+export type Strokes = [number, number][][];
+type Signature = { id: string; orderId: number; strokes: Strokes; createdAt: string };
 const signatures = new Map<string, Signature>();
 
-export function addSignature(orderId: number): Signature {
-  const sig = { id: `sig_${randomBytes(8).toString('hex')}`, orderId, createdAt: new Date().toISOString() };
+export function addSignature(orderId: number, strokes: Strokes = []): Signature {
+  const sig = { id: `sig_${randomBytes(8).toString('hex')}`, orderId, strokes, createdAt: new Date().toISOString() };
   signatures.set(sig.id, sig);
   return sig;
 }

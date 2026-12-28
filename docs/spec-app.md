@@ -173,7 +173,7 @@ Pole: Jméno*, Příjmení*, Rodné číslo*, E-mail*, Telefon*, Ulice a č. p.*
 | ID | Požadavek |
 |---|---|
 | AC-ORD-10 | Po podpisu: pokud produkt vyžaduje schválení → **Ke schválení**, jinak → **Dokončeno**. |
-| AC-ORD-11 | Při přechodu do Dokončeno se vygeneruje smlouva PDF do Dokumentů klienta. Název souboru `smlouva-{číslo objednávky}.pdf`. Obsahuje číslo objednávky, jméno klienta, produkt a parametry. |
+| AC-ORD-11 | Při přechodu do Dokončeno se vygeneruje smlouva PDF do Dokumentů klienta. Název souboru `smlouva-{číslo objednávky}.pdf`. Obsahuje číslo objednávky, jméno klienta, produkt, parametry a **obrázek podpisu klienta** z tabletu (vykreslený z tahů, viz AC-SIGN-07). |
 | AC-ORD-12 | **Princip čtyř očí:** nikdo nesmí schválit objednávku, kterou sám vytvořil. Tlačítka nejsou vidět, API vrací `403`. |
 | AC-ORD-13 | Koncept a Čeká na podpis jde zrušit („Zrušit objednávku“ + potvrzovací dialog) → Zrušeno. |
 
@@ -200,7 +200,7 @@ Samostatná malá aplikace na `localhost:3001` simuluje podpisový tablet. Podpi
 | AC-SIGN-04 | Pokud `/api/tablet/status` vrátí `{"online":false}`, chybu 5xx nebo neodpoví do 5 s → hláška „Tablet není dostupný.“ a tlačítko „Zkusit znovu“. Endpoint jde v testu mockovat přes `page.route`. |
 | AC-SIGN-05 | Potvrzení vyžaduje dostatečný podpis (součet délek tahů ≥ 150 px), jinak „Podpis je příliš krátký. Podepište se prosím znovu.“ |
 | AC-SIGN-06 | „Smazat“ vyčistí plátno. |
-| AC-SIGN-07 | Po potvrzení `POST /api/signatures` → stav **Podepsáno ✓** a `postMessage({type:'signed', orderId, signatureId})` rodiči (s kontrolou originu). |
+| AC-SIGN-07 | Po potvrzení `POST /api/signatures` (`{orderId, strokes}`, tahy jako pole bodů `[[x,y],…]` v souřadnicích plátna, max. 5 000 bodů) → stav **Podepsáno ✓** a `postMessage({type:'signed', orderId, signatureId})` rodiči (s kontrolou originu). |
 | AC-SIGN-08 | Po 120 s nečinnosti ve stavu Připojeno → „Relace vypršela.“ a tlačítko „Začít znovu“. Testovat jde přes `page.clock`. |
 | AC-SIGN-09 | Rodičovská stránka po přijetí zprávy zobrazí „Dokument byl podepsán.“ a tlačítko „Dokončit objednávku“. |
 

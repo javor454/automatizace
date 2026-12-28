@@ -42,6 +42,7 @@ test('AC-TEST-04 chyby mají role alert, toasty role status', async ({ page }) =
   await loginUi(page, 'poradce', 'spatne');
   await expect(page.getByRole('alert')).toBeVisible();
   await loginUi(page, 'poradce');
+  await expect(page).toHaveURL(/\/prehled$/); // navigating away earlier would abort the login request
   await page.goto('/klienti/novy');
   await page.getByRole('button', { name: 'Uložit' }).click();
   await expect(page.getByRole('alert')).toHaveText('Formulář obsahuje chyby.');
@@ -164,6 +165,7 @@ test('AC-TECH-06 žádné požadavky mimo localhost', async ({ page }) => {
     if (!['localhost', '127.0.0.1'].includes(host) && !r.url().startsWith('data:')) external.push(r.url());
   });
   await loginUi(page, 'poradce');
+  await expect(page).toHaveURL(/\/prehled$/);
   for (const url of PAGES) {
     await page.goto(url);
     await page.waitForLoadState('networkidle');

@@ -2,6 +2,7 @@
 // off and flags taken from VERIFY_FLAGS (set by the bug runner) or cleared.
 import { test as base, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -127,11 +128,29 @@ export async function createOrderApi(page: Page, clientId: number, product: stri
 
 export async function submitAndSignApi(page: Page, orderId: number) {
   expect((await page.request.post(`${APP}/api/orders/${orderId}/submit`, { data: { termsAccepted: true } })).ok()).toBeTruthy();
-  const sig = await page.request.post(`${SIGN}/api/signatures`, { data: { orderId } });
+  const strokes = [[[10, 50], [60, 20], [110, 60], [160, 25]]];
+  const sig = await page.request.post(`${SIGN}/api/signatures`, { data: { orderId, strokes } });
   const { signatureId } = await sig.json();
   const res = await page.request.post(`${APP}/api/orders/${orderId}/sign`, { data: { signatureId } });
   expect(res.ok(), await res.text()).toBeTruthy();
   return (await res.json()).order as { id: number; number: string; status: string; documentId: number | null };
+}
+
+/** Number of stroked line segments drawn in a PDF (inflates all content streams). */
+export function pdfLineSegments(pdf: Buffer): number {
+  let count = 0;
+  const raw = pdf.toString('latin1');
+  const re = /stream\r?\n/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(raw))) {
+    const start = m.index + m[0].length;
+    const end = raw.indexOf('endstream', start);
+    try {
+      const text = inflateSync(pdf.subarray(start, end)).toString('latin1');
+      count += (text.match(/ l\n/g) ?? []).length;
+    } catch { /* not a flate stream */ }
+  }
+  return count;
 }
 
 /** Draws a wavy signature on the tablet canvas inside the iframe. */

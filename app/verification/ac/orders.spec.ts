@@ -1,6 +1,6 @@
 import {
   test, expect, loginApi, createClientApi, createOrderApi, submitAndSignApi, wizardToSignature, signInIframe,
-  fillSavings, fillCard, APP, NBSP,
+  fillSavings, fillCard, pdfLineSegments, APP, NBSP,
 } from '../fixtures';
 
 test.beforeEach(async ({ page }) => {
@@ -156,6 +156,19 @@ test.describe('Stavy a schvalování', () => {
     const body = await res.body();
     expect(body.subarray(0, 5).toString()).toBe('%PDF-');
     expect(res.headers()['content-type']).toBe('application/pdf');
+    expect(pdfLineSegments(body), 'podpis v PDF').toBeGreaterThanOrEqual(3);
+  });
+
+  test('AC-ORD-11 smlouva obsahuje podpis nakreslený na tabletu', async ({ page }) => {
+    const c = await createClientApi(page);
+    await wizardToSignature(page, c.id, (p) => fillSavings(p));
+    await signInIframe(page);
+    await page.getByRole('button', { name: 'Dokončit objednávku' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Stáhnout smlouvu' }).click();
+    const { readFileSync } = await import('node:fs');
+    const pdf = readFileSync((await (await download).path())!);
+    expect(pdfLineSegments(pdf)).toBeGreaterThanOrEqual(15);
   });
 
   test('AC-ORD-12 princip čtyř očí', async ({ page }) => {

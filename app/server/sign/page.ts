@@ -60,6 +60,7 @@ const show = (name, statusText) => {
 };
 
 let ink = 0;
+let strokes = [];
 let idleTimer = null;
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d');
@@ -93,17 +94,19 @@ async function connect() {
 function clearPad() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ink = 0;
+  strokes = [];
   $('pad-error').textContent = '';
 }
 
 let last = null;
-canvas.addEventListener('pointerdown', (e) => { last = [e.offsetX, e.offsetY]; canvas.setPointerCapture(e.pointerId); resetIdle(); });
+canvas.addEventListener('pointerdown', (e) => { last = [e.offsetX, e.offsetY]; strokes.push([last]); canvas.setPointerCapture(e.pointerId); resetIdle(); });
 canvas.addEventListener('pointermove', (e) => {
   if (!last) return;
   const [x, y] = [e.offsetX, e.offsetY];
   ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(x, y); ctx.stroke();
   ink += Math.hypot(x - last[0], y - last[1]);
   last = [x, y];
+  strokes[strokes.length - 1].push(last);
   resetIdle();
 });
 const endStroke = () => { last = null; };
@@ -117,7 +120,7 @@ async function confirmSignature() {
     return;
   }
   const res = await fetch('/api/signatures', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: S.orderId }),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: S.orderId, strokes }),
   });
   if (!res.ok) { $('pad-error').textContent = 'Podpis se nepodařilo uložit.'; return; }
   const { signatureId } = await res.json();

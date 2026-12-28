@@ -6,7 +6,7 @@ import { CATALOG, PRODUCTS, quoteLines, requiresApproval, savingsInterest, valid
 import { contractPdf } from '../domain/pdf.ts';
 import { findSignature } from '../sign/store.ts';
 import { formatRc } from '../domain/rc.ts';
-import { PRODUCT_LABELS } from '../../shared/format.ts';
+import { PRODUCT_LABELS, formatPsc } from '../../shared/format.ts';
 
 const userName = (id: number) => {
   const u = get('SELECT first_name, last_name FROM users WHERE id = ?', id);
@@ -179,7 +179,7 @@ export default async function orderRoutes(app: FastifyInstance) {
     const signatureId = String((req.body as any)?.signatureId ?? '');
     const sig = findSignature(signatureId);
     if (!sig || sig.orderId !== row.id) throw new ApiError(400, 'INVALID_SIGNATURE', 'Podpis nebyl nalezen.');
-    run('UPDATE orders SET signature_id = ? WHERE id = ?', signatureId, row.id);
+    run('UPDATE orders SET signature_id = ?, signature_strokes = ? WHERE id = ?', signatureId, JSON.stringify(sig.strokes), row.id);
     const needsApproval = requiresApproval(row.product, JSON.parse(row.params));
     setStatus(row, needsApproval ? 'pending_approval' : 'completed', user);
     return { order: orderDetail(get('SELECT * FROM orders WHERE id = ?', row.id)!) };
@@ -240,9 +240,10 @@ export default async function orderRoutes(app: FastifyInstance) {
       number: order.number,
       clientName: `${client.first_name} ${client.last_name}`,
       clientRc: formatRc(client.rc),
-      clientAddress: `${client.street}, ${client.psc} ${client.city}`,
+      clientAddress: `${client.street}, ${formatPsc(client.psc)} ${client.city}`,
       lines: quoteLines(order.product, JSON.parse(order.params)),
       completedAt: doc.created_at,
+      signature: order.signature_strokes ? JSON.parse(order.signature_strokes) : [],
     });
     const filename = isBug('B19') ? 'smlouva-undefined.pdf' : doc.filename;
     reply.header('Content-Type', 'application/pdf');

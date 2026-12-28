@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   signature_id TEXT,
+  signature_strokes TEXT,
   reject_reason TEXT
 );
 CREATE TABLE IF NOT EXISTS order_history (
@@ -89,6 +90,9 @@ export function openDb() {
   db = new DatabaseSync(config.dbPath);
   db.exec('PRAGMA journal_mode = WAL;');
   db.exec(SCHEMA);
+  // Migration for DBs created before signatures were stored with the order.
+  const cols = all('PRAGMA table_info(orders)').map((c) => c.name);
+  if (!cols.includes('signature_strokes')) db.exec('ALTER TABLE orders ADD COLUMN signature_strokes TEXT');
   const users = get('SELECT COUNT(*) AS n FROM users');
   if (!users || users.n === 0) resetDb();
 }
