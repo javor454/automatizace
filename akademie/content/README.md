@@ -55,7 +55,7 @@ import { test, expect } from '@playwright/test';
 | `<Zofre mood="…">text</Zofre>` | `vita`, `vysvetluje`, `premysli`, `varuje`, `slavi`, `unaveny` | bublina se Žofrým, max. jedna psí poznámka |
 | `<Term id="lokator">lokátor</Term>` | id ze slovníčku | tooltip; každé nové id přidej do `faze-XX/slovnicek.json` |
 | `<Compare steps={[{ text, lines: [4] }]} code={x} />` | | test case vlevo, kód vpravo, propojené zvýraznění |
-| `<Animation name="…" />` | `auto-waiting`, `git-push`, `test-run`, `pyramid` | |
+| `<Animation name="…" />` | `auto-waiting`, `git-push`, `test-run`, `pyramid`, `dilna` | |
 | `<Shot src="barkleys-login" alt="…" caption="…" />` | screenshoty v `img/` | |
 | `<Quiz id="1" question="…" options={[{ text, correct: true, why }]} />` | | víc správných = vybrat všechny |
 | `<Blocks id="1" task="…" lines={['řádek 1', 'řádek 2']} />` | řádky ve **správném** pořadí, zamíchá se samo | |
@@ -75,6 +75,8 @@ Id cvičení musí být v rámci lekce unikátní.
 ## Tón
 
 - Česky, tykání, studentka (ženský rod: „zvládla jsi“). Krátké věty a krátké odstavce.
+- S macOS nemá zkušenosti: žádné přirovnání k Finderu a jiným aplikacím Macu, klávesové zkratky piš jako **⌘ + S** a odkazuj na tip „Klávesy na Macu“ v lekci 1.1.
+- GitHub účet a fork jí připravil Jirka (přihlášení přes Google). V lekcích je nezakládej.
 - Žádný nevysvětlený žargon. Nový pojem = `<Term>` + přirovnání z jejího světa (hry, Pokémoni, psi, cestování, gastro). Žádné chráněné postavy ani loga.
 - Navazuj na manuální testování („tohle je jako krok 3 ve tvém test casu“).
 - Nepředbíhej osnovu (`docs/PLAN.md`).

@@ -156,6 +156,19 @@ export function GithubSetup({ id }: { id: string }) {
   );
 }
 
+/** Link to the student's fork (GitHub user is detected from the origin remote). */
+export function MyFork() {
+  const { state } = useStore();
+  const user = state?.student.githubUser;
+  if (!state || !user) {
+    return <p className="callout callout-warning">Tvůj fork zatím nevidím. Řekni Jirkovi, ať ho propojí s projektem (README, krok Rozjetí Akademie).</p>;
+  }
+  const url = `https://github.com/${user}/${state.upstream.repo}`;
+  return (
+    <p className="my-fork">🐙 Tvůj fork: <a href={url} target="_blank" rel="noreferrer">{url.replace('https://', '')}</a></p>
+  );
+}
+
 export function OpenInVSCode({ path, label }: { path: string; label?: string }) {
   const { state } = useStore();
   const abs = state ? `${state.paths.root}/${path}`.replace(/\/+/g, '/') : '';

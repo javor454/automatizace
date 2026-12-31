@@ -23,14 +23,18 @@ Na jejím Macu:
    Ve VS Code spusť `Shell Command: Install 'code' command in PATH` (⌘⇧P).
 2. Ve VS Code nainstaluj rozšíření **Playwright Test for VSCode** (Microsoft). Claude Code si
    nainstaluje sama v lekci 1.5.
-3. Naklonuj repo (HTTPS stačí, fork si udělá sama v lekci 1.3):
+3. Na GitHubu jí připrav účet (přihlášení přes Google) a fork tohoto repa. Pak naklonuj **její fork**:
    ```bash
-   git clone https://github.com/javor454/automatizace.git ~/automatizace
+   git clone https://github.com/<její-účet>/automatizace.git ~/automatizace
    cd ~/automatizace
+   git remote add upstream https://github.com/javor454/automatizace.git
+   git config user.name "Její Jméno"
+   git config user.email "<id>+<její-účet>@users.noreply.github.com"   # GitHub → Settings → Emails
    npm install
    npx playwright install chromium
    npm run setup:mac        # vytvoří na ploše Akademie.command
    ```
+   Akademie si její GitHub účet zjistí z `origin`. VS Code ke GitHubu přihlásí sama v lekci 1.4.
 4. Dvojklik na **Akademie.command**. Otevře se Terminál (nechat otevřený) a prohlížeč s Akademií
    na <http://localhost:4000>. Akademie si sama spustí Barkleys na :3000.
 
@@ -39,9 +43,9 @@ Další kroky už řeší Akademie ve fázi 1: GitHub účet, fork, Claude Code,
 **Jirkův panel:** <http://localhost:4000/jirka> (PIN v `akademie/config.json`). Odemykání fází,
 bugy, XP, záloha a reset postupu, self-test.
 
-**Před tím, než kurz pustíš ženě** (pokud jsi ho zkoušel přes její GitHub účet): smaž její fork
-na GitHubu (Settings → Danger Zone → Delete) a v panelu dej *Resetovat postup*. Fork si pak vytvoří
-znovu v lekci 1.3.
+**Před tím, než kurz pustíš ženě** (pokud jsi ho zkoušel na jejím forku): v panelu dej *Resetovat
+postup* a ve forku vrať historii na stav upstreamu (nebo fork smaž, vytvoř znovu a naklonuj podle kroku 3).
+Smaž i svoje zkušební testy v `tests/` (kromě `tests/faze-01/ukazka.spec.ts`).
 
 ## Barkleys samostatně
 

@@ -64,6 +64,25 @@ test('AK-UI-04 lekce: postupné sekce, dokončení až po cvičeních', async ({
   await expect(page.getByText(/Zbývá dokončit cvičení: 2/)).toBeVisible();
 });
 
+test('AK-UI-04 přechod na další lekci nepřenese cvičení ani stav widgetů', async ({ page }) => {
+  await api('/api/jirka/unlock', { phase: 1 }, true);
+  for (const l of ['1.1']) await api(`/api/lessons/${l}/complete`, {});
+  await page.goto('/lekce/1.1');
+  await reveal(page);
+  await page.getByRole('link', { name: 'Pokračovat →' }).click();
+  await expect(page).toHaveURL(/\/lekce\/1\.2$/);
+  await expect(page.getByRole('heading', { name: '1.2 Terminál bez strachu' })).toBeVisible();
+  await reveal(page);
+  const input = page.getByLabel('Příkaz');
+  for (const cmd of ['pwd', 'ls', 'cd automatizace', 'ls', 'cd tests', 'cd ..', 'node -v']) { await input.fill(cmd); await input.press('Enter'); }
+  for (const q of await page.locator('.quiz').all()) {
+    for (const o of await q.locator('.quiz-option').all()) { if (await q.locator('.ex-done').count()) break; await o.click(); }
+  }
+  await expect(page.getByRole('button', { name: /Dokončit lekci/ })).toBeEnabled();
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorX)).toBe('none');
+  await api('/api/jirka/unlock', { phase: 0 }, true);
+});
+
 test('AK-W-02 kvíz: vysvětlení odpovědí a +10 XP za první pokus bez chyby', async ({ page }) => {
   await page.goto('/lekce/0.1');
   await reveal(page);
@@ -109,8 +128,14 @@ test('AK-W-01 Žofré má 6 nálad jako SVG', async ({ page }) => {
 test('AK-W-11 animace s ovládáním přehrát/pauza/znovu', async ({ page }) => {
   await page.goto('/lekce/0.1');
   const anim = page.locator('.animation').first();
-  await anim.getByRole('button', { name: 'Pozastavit' }).click();
-  await expect(anim.getByRole('button', { name: 'Přehrát', exact: true })).toBeVisible();
+  // starts paused on the first frame
+  await expect(anim.locator('.anim-dots span').first()).toHaveClass(/on/);
+  await expect(anim.getByRole('button', { name: 'Přehrát', exact: true })).toHaveCSS('background-color', 'rgb(255, 122, 89)');
+  await anim.getByRole('button', { name: 'Přehrát', exact: true }).click();
+  await expect(anim.getByRole('button', { name: 'Pozastavit' })).toBeVisible();
+  const play = await anim.getByRole('button', { name: 'Pozastavit' }).boundingBox();
+  const replay = await anim.getByRole('button', { name: 'Přehrát znovu' }).boundingBox();
+  expect(Math.round(play!.width)).toBe(Math.round(replay!.width));
   await anim.getByRole('button', { name: 'Přehrát znovu' }).click();
   await expect(anim.locator('.anim-dots .on')).toHaveCount(1);
 });
@@ -248,25 +273,18 @@ test('AK-W-12 tlačítko pro otevření ve VS Code', async ({ page }) => {
   await expect(link).toHaveAttribute('href', `vscode://file${ROOT}/tests/faze-01`);
 });
 
-test('AK-SET-02 účet a fork se ověří přes GitHub (simulace)', async ({ page }) => {
+test('AK-SET-02 lekce 1.3 ukáže připravený fork bez zakládání účtu', async ({ page }) => {
+  await api('/api/student', { githubUser: 'studentka' });
   await page.goto('/lekce/1.3');
   await reveal(page);
-  await page.getByLabel('Uživatelské jméno na GitHubu').fill('studentka');
-  await page.getByRole('button', { name: 'Ověřit účet' }).click();
-  await expect(page.getByText(/Účet nalezen/)).toBeVisible();
-  await expect(page.getByRole('link', { name: 'vytvořit fork projektu' })).toHaveAttribute('href', 'https://github.com/javor454/automatizace/fork');
+  await expect(page.getByRole('link', { name: 'github.com/studentka/automatizace' })).toHaveAttribute('href', 'https://github.com/studentka/automatizace');
+  await expect(page.getByRole('button', { name: 'Přepnout na můj fork' })).toHaveCount(0);
 });
 
-test('AK-SET-03 přepnutí na fork nastaví remote a identitu', async ({ page }) => {
-  await page.goto('/lekce/1.3');
-  await reveal(page);
-  await page.getByLabel('Uživatelské jméno na GitHubu').fill('studentka');
-  await page.getByLabel('Tvoje jméno (pro podpis commitů)').fill('Jana Testerová');
-  await page.getByLabel(/E-mail/).fill('1+studentka@users.noreply.github.com');
-  await page.getByRole('button', { name: 'Přepnout na můj fork' }).click();
-  await expect(page.getByText(/GitHub potvrzuje fork/)).toBeVisible();
-  const sys = readFileSync(resolve(ROOT, 'akademie/server/system.ts'), 'utf8');
-  for (const cmd of ["'remote', 'set-url', 'origin'", "'remote', 'add', 'upstream'", "'config', 'user.email'"]) expect(sys).toContain(cmd);
+test('AK-SET-03 GitHub uživatel se zjistí z remote origin', () => {
+  const main = readFileSync(resolve(ROOT, 'akademie/server/main.ts'), 'utf8');
+  expect(main).toContain('originRepo().then');
+  expect(main).toContain('s.student.githubUser = origin.owner');
 });
 
 test('AK-SET-04 lekce 1.4 vede commitem a pushem přes Source Control', () => {

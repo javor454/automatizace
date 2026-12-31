@@ -4,7 +4,9 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { execFile } from 'node:child_process';
 import { env } from './config.ts';
-import { loadState } from './progress.ts';
+import { getState, loadState, save } from './progress.ts';
+import { originRepo } from './system.ts';
+import { course } from './config.ts';
 import { shutdown, startMain } from './processes.ts';
 import { startTrainingWatchers } from './training.ts';
 import { closeLab } from './locatorLab.ts';
@@ -12,6 +14,15 @@ import api from './api.ts';
 
 loadState();
 startTrainingWatchers();
+
+// Jirka prepares the fork; learn the student's GitHub user from the origin remote.
+originRepo().then((origin) => {
+  const s = getState();
+  if (origin && origin.owner.toLowerCase() !== course.upstream.owner.toLowerCase() && s.student.githubUser !== origin.owner) {
+    s.student.githubUser = origin.owner;
+    save();
+  }
+}).catch(() => {});
 
 const app = Fastify({ bodyLimit: 2 * 1024 * 1024 });
 await app.register(api);

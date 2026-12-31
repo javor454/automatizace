@@ -107,7 +107,7 @@ function PartCard({ mission, part, unlocked }: { mission: Mission; part: Mission
         <button type="button" className="btn btn-primary btn-big" disabled={busy} onClick={check}>{done ? 'Zkontrolovat znovu' : 'Zkontrolovat misi'}</button>
       )}
       {error && <p className="lab-error" role="alert">{error}</p>}
-      {result?.ok && <ZofreSays mood="slavi">Výborně! {result.missionDone ? 'Celá mise je splněná. 🏅' : 'Tahle část je hotová.'} Nezapomeň uložit postup: commit a push.</ZofreSays>}
+      {result?.ok && <ZofreSays mood="slavi">Výborně! {result.missionDone ? 'Celá mise je splněná. 🏅' : 'Tahle část je hotová.'}{mission.phase >= 1 ? ' Nezapomeň uložit postup: commit a push.' : ''}</ZofreSays>}
       {result && !result.ok && (
         <>
           <ZofreSays mood="premysli">Ještě něco chybí. Podívej se na červené body výše. Pomůže nápověda nebo otázka na mě.</ZofreSays>

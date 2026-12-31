@@ -123,7 +123,9 @@ export function LessonPage() {
     const loader = lessonLoader(id);
     if (!loader) { setMod('missing'); return; }
     loader().then(setMod);
-    setRevealed(lessonDone(state, id) ? 99 : 1);
+    // Remember opened sections, so an accidental navigation away does not lose the place.
+    const saved = Number(localStorage.getItem(`akademie:revealed:${id}`) ?? 0);
+    setRevealed(lessonDone(state, id) ? 99 : Math.max(1, saved));
     window.scrollTo(0, 0);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -140,7 +142,8 @@ export function LessonPage() {
   const progress = Math.min(100, (Math.min(revealed, total) / total) * 100);
 
   return (
-    <LessonProvider lessonId={id}>
+    // key: every lesson gets fresh exercise registrations and widget state.
+    <LessonProvider key={id} lessonId={id}>
       <article className="lesson">
         <header className="lesson-head">
           <Link to={`/faze/${phase.id}`} className="muted">← {phase.emoji} {phase.title}</Link>
@@ -151,7 +154,7 @@ export function LessonPage() {
             <AskZofre where={`Lekce ${meta.id} ${meta.title}`} label="🐶 Nerozumím, zeptám se Žofrého" />
           </div>
         </header>
-        <SectionCtx.Provider value={{ revealed, total, reveal: setRevealed }}>
+        <SectionCtx.Provider value={{ revealed, total, reveal: (n: number) => { setRevealed(n); localStorage.setItem(`akademie:revealed:${id}`, String(n)); } }}>
           <Content components={{ ...mdxComponents, Section }} />
         </SectionCtx.Provider>
         <LessonFooter id={id} allRevealed={revealed >= total} nextHref={nextHref} />

@@ -89,7 +89,7 @@ const CELEBRATION_TEXT: Record<string, (c: any) => { title: string; text: string
   badge: (c) => ({ title: `Nový odznak: ${c.badge.name}! 🏅`, text: c.badge.id === 'regrese' ? 'Tvůj starší test chytil nový bug. Přesně proto se staré testy nechávají běžet!' : 'Destinace splněná. Na mapě se odemkla další.', mood: 'slavi', sound: 'badge' }),
   level: (c) => ({ title: `Level ${c.level}: ${c.title}! ⭐`, text: 'Postupuješ jako raketa. Haf!', mood: 'slavi', sound: 'level' }),
   bug: (c) => ({ title: `Chycen bug: ${c.name}! 🐛🫙`, text: 'Vývojáři Barkleys bug opravili díky tvému testu. Při dalším běhu bude test zelený.', mood: 'slavi', sound: 'bug' }),
-  mission: () => ({ title: 'Mise splněna! 🎉', text: 'Ulož postup: commit a push přes Source Control ve VS Code, ať to máš i v portfoliu.', mood: 'slavi', sound: 'success' }),
+  mission: (c) => ({ title: 'Mise splněna! 🎉', text: c.missionId === 'M0' ? 'Skvělý start! Na mapě se odemkla další destinace.' : 'Ulož postup: commit a push přes Source Control ve VS Code, ať to máš i v portfoliu.', mood: 'slavi', sound: 'success' }),
   hours: (c) => ({ title: `${c.hours} h odtrénováno! ⏱️`, text: 'Každá hodina se počítá. Klidně si dej pauzu, zasloužíš si ji.', mood: 'slavi', sound: 'badge' }),
   finish: () => ({ title: 'Jsi v cíli! 🎓🏁', text: 'Dojela jsi celý výlet až do Barkleys HQ. Žofré ti předává certifikát. Najdeš ho na mapě v cíli.', mood: 'slavi', sound: 'level' }),
   deploy: (c) => ({ title: 'Nová verze Barkleys 🚀', text: c.text, mood: 'varuje', sound: 'click' }),

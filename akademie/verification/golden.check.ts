@@ -35,7 +35,7 @@ test('AK-CRIT-02 systémové kontroly fáze 1 (mise M1, GitHub simulovaný)', as
   await completeLessons(1);
   copyInto(resolve(ROOT, 'tests/faze-01'), 'faze-01');
   const c = await check('M1');
-  expect(c.results.filter((r) => r.label.includes('GitHub') || r.label.includes('fork') || r.label.includes('Claude')).every((r) => r.ok)).toBe(true);
+  expect(c.results.filter((r) => r.label.includes('GitHub') || r.label.includes('Claude')).every((r) => r.ok)).toBe(true);
   expect(c.ok).toBe(true);
 });
 

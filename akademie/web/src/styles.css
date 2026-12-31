@@ -19,6 +19,8 @@
   line-height: 1.55;
 }
 * { box-sizing: border-box; }
+/* Trackpad swipe would trigger browser Back and lose work in a lesson. */
+html, body { overscroll-behavior-x: none; }
 body { margin: 0; }
 a { color: var(--purple); }
 h1 { font-size: 32px; margin: 8px 0 12px; }
@@ -92,6 +94,10 @@ code { background: #f4eefc; padding: 1px 6px; border-radius: 6px; font-size: 0.9
 /* Map */
 .map-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .map-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+.first-steps { display: flex; align-items: center; gap: 16px; background: #fff4d6; border: 3px dashed var(--sun); border-radius: 18px; padding: 14px 20px; margin: 14px 0; font-size: 18px; }
+.first-steps-arrow { font-size: 40px; }
+.first-steps .btn { white-space: nowrap; }
+.next-hint { font-size: 17px; }
 .welcome-back { background: #fff1e0; padding: 8px 14px; border-radius: 12px; display: inline-block; }
 .travel-map { width: 100%; height: auto; border-radius: 24px; border: 3px solid var(--line); background: #fdf3e1; margin-top: 12px; }
 .stop { cursor: pointer; }
@@ -183,7 +189,11 @@ code { background: #f4eefc; padding: 1px 6px; border-radius: 6px; font-size: 0.9
 .anim-move { transition: transform 1.2s ease; }
 .anim-fade { transition: opacity .8s; }
 .anim-text { font-size: 17px; min-height: 52px; }
-.anim-controls { display: flex; gap: 8px; align-items: center; }
+.anim-controls { display: flex; gap: 10px; align-items: center; }
+.anim-btn { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 26px; line-height: 1; border-radius: 50%; }
+.anim-play { background: var(--coral); border-color: var(--coral); color: #fff; }
+.anim-play.pulse-hint { box-shadow: 0 0 0 0 rgba(255,122,89,.6); animation: hint 1.6s infinite; }
+@keyframes hint { 70% { box-shadow: 0 0 0 12px rgba(255,122,89,0); } 100% { box-shadow: 0 0 0 0 rgba(255,122,89,0); } }
 .anim-dots span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e6dccd; margin: 0 3px; }
 .anim-dots span.on { background: var(--coral); }
 .step-list { list-style: none; padding: 0; }

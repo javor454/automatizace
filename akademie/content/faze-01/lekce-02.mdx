@@ -1,6 +1,6 @@
 export const meta = { sections: 4 }
 
-export const finder = `
+export const slozky = `
 pwd
 ls
 cd automatizace
@@ -8,15 +8,15 @@ cd tests
 cd ..
 `
 
-<Section n={1} title="Výklad: Finder, kterému píšeš vzkazy">
+<Section n={1} title="Výklad: složky, kterým píšeš vzkazy">
 
 <Zofre mood="vysvetluje">
-Terminál vypadá jako z filmu o hackerech. Ve skutečnosti je to jen Finder, kterému místo klikání píšeš, co má udělat.
+Terminál vypadá jako z filmu o hackerech. Ve skutečnosti jen procházíš složky a soubory, stejně jako myší. Jen místo klikání píšeš, co má počítač udělat.
 </Zofre>
 
 <Term id="terminal">Terminál</Term> je okno, kde počítač ovládáš psaním. Napíšeš <Term id="prikaz">příkaz</Term>, stiskneš **Enter** a počítač odpoví. Je to jako povel pro psa: „Sedni!“ a pes sedne. Ne vždycky na první pokus, ale počítač poslouchá líp než já.
 
-Terminál je vždycky „v nějaké složce“, stejně jako otevřené okno Finderu. Adrese složky se říká <Term id="cesta">cesta</Term>. Třeba `~/automatizace/tests` znamená: ve tvé domovské složce (to je ta vlnovka `~`) je složka `automatizace` a v ní `tests`.
+Terminál je vždycky „v nějaké složce“. Je to jako když máš otevřenou jednu složku a díváš se, co v ní je. Adrese složky se říká <Term id="cesta">cesta</Term>. Třeba `~/automatizace/tests` znamená: ve tvé domovské složce (to je ta vlnovka `~`) je složka `automatizace` a v ní `tests`.
 
 Na začátek ti stačí tři příkazy:
 
@@ -24,18 +24,18 @@ Na začátek ti stačí tři příkazy:
 - `ls`: Co tu je? Vypíše obsah složky.
 - `cd nazev`: Jdi do složky. `cd ..` tě vrátí o patro výš.
 
-Porovnej to s klikáním ve Finderu:
+Porovnej to s klikáním v Průzkumníku ve VS Code (panel se soubory vlevo, znáš ho z lekce 1.1):
 
 <Compare
-  title="Finder vs. terminál"
+  title="Klikání myší vs. terminál"
   steps={[
-    { text: 'Podívám se do horní lišty okna, ve které složce jsem', lines: [1] },
-    { text: 'Prohlédnu si soubory v okně', lines: [2] },
-    { text: 'Dvojklik na složku automatizace', lines: [3] },
-    { text: 'Dvojklik na složku tests', lines: [4] },
-    { text: 'Šipka zpět o složku výš', lines: [5] },
+    { text: 'Podívám se, ve které složce právě jsem', lines: [1] },
+    { text: 'Prohlédnu si, co v ní je', lines: [2] },
+    { text: 'Rozkliknu složku automatizace', lines: [3] },
+    { text: 'Rozkliknu složku tests', lines: [4] },
+    { text: 'Vrátím se o složku výš', lines: [5] },
   ]}
-  code={finder}
+  code={slozky}
 />
 
 </Section>
@@ -89,7 +89,7 @@ Terminál nemá koš. Příkazy, které mažou soubory, ti v kurzu nikdy nedáme
   options={[
     { text: 'Kliknu do terminálu a stisknu Ctrl + C', correct: true, why: 'Přesně, to je záchranná brzda.' },
     { text: 'Vypnu počítač', why: 'To je jako zastavit auto vyskočením. Stačí Ctrl + C.' },
-    { text: 'Stisknu ⌘ + C', why: 'To na Macu kopíruje text. Zastavení je Ctrl + C.' },
+    { text: 'Stisknu ⌘ + C (Command + C)', why: 'To na Macu kopíruje text. Zastavení je Ctrl + C.' },
   ]}
 />
 
@@ -109,7 +109,7 @@ Terminál nemá koš. Příkazy, které mažou soubory, ti v kurzu nikdy nedáme
 
 <Summary>
 
-- Terminál je Finder ovládaný psaním: příkaz napíšeš a potvrdíš Enterem.
+- V terminálu procházíš složky psaním: příkaz napíšeš a potvrdíš Enterem.
 - `pwd` = kde jsem, `ls` = co tu je, `cd` = jdi do složky, `cd ..` = o patro výš.
 - Ve VS Code ho otevřeš přes **Terminal → New Terminal**, běžící příkaz zastavíš **Ctrl + C**.
 

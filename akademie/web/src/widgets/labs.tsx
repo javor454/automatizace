@@ -200,6 +200,15 @@ const ANIMS: Record<string, { title: string; frames: { text: string; scene: stri
       { text: '…a ověří výsledek. Zelená = prošlo, červená = něco nesedí.', scene: 'verify' },
     ],
   },
+  dilna: {
+    title: 'Výbava dílny: co je k čemu',
+    frames: [
+      { text: 'VS Code je batoh: máš v něm všechno nářadí. Tady testy píšeš a spouštíš.', scene: 'vscode' },
+      { text: 'Node.js je doprava a motor zároveň. Bez něj se testy nerozjedou, jako hra bez konzole.', scene: 'node' },
+      { text: 'npm je obchod s doplňky. Odtud se do projektu nainstaloval třeba Playwright.', scene: 'npm' },
+      { text: 'Playwright je robot, který podle tvého testu kliká v prohlížeči.', scene: 'playwright' },
+    ],
+  },
   pyramid: {
     title: 'Testovací pyramida',
     frames: [
@@ -213,7 +222,9 @@ const ANIMS: Record<string, { title: string; frames: { text: string; scene: stri
 export function Animation({ name }: { name: keyof typeof ANIMS }) {
   const anim = ANIMS[name];
   const [frame, setFrame] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  // Starts paused on the first frame; the student presses play herself.
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
   useEffect(() => {
     if (!playing) return;
     const t = setTimeout(() => setFrame((f) => (f + 1 < anim.frames.length ? f + 1 : f)), 3200);
@@ -229,8 +240,10 @@ export function Animation({ name }: { name: keyof typeof ANIMS }) {
       </div>
       <p className="anim-text" aria-live="polite">{f.text}</p>
       <div className="anim-controls">
-        <button type="button" className="btn btn-small" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pozastavit' : 'Přehrát'}>{playing ? '⏸' : '▶'}</button>
-        <button type="button" className="btn btn-small" onClick={() => { setFrame(0); setPlaying(true); }} aria-label="Přehrát znovu">⟲</button>
+        <button type="button" className={`btn anim-btn anim-play ${started ? '' : 'pulse-hint'}`}
+          onClick={() => { setStarted(true); if (!playing && frame + 1 >= anim.frames.length) setFrame(0); setPlaying((p) => !p); }}
+          aria-label={playing ? 'Pozastavit' : 'Přehrát'}>{playing ? '⏸' : '▶'}</button>
+        <button type="button" className="btn anim-btn" onClick={() => { setStarted(true); setFrame(0); setPlaying(true); }} aria-label="Přehrát znovu">↺</button>
         <span className="anim-dots">{anim.frames.map((_, i) => <span key={i} className={i === frame ? 'on' : ''} />)}</span>
       </div>
     </figure>
@@ -238,11 +251,28 @@ export function Animation({ name }: { name: keyof typeof ANIMS }) {
 }
 
 function AnimScene({ name, scene }: { name: string; scene: string }) {
+  if (name === 'dilna') {
+    const items: [string, string, string][] = [['vscode', '🧑‍💻', 'VS Code'], ['node', '⚙️', 'Node.js'], ['npm', '🛒', 'npm'], ['playwright', '🤖', 'Playwright']];
+    return (
+      <svg viewBox="0 0 320 130">
+        {items.map(([key, icon, label], i) => {
+          const on = key === scene;
+          return (
+            <g key={key} transform={`translate(${20 + i * 75} 20)`} opacity={on ? 1 : 0.35} className="anim-fade">
+              <rect width="60" height="60" rx="14" fill={on ? '#fff4d6' : '#f3eee6'} stroke={on ? '#ff7a59' : '#e2d8c9'} strokeWidth="3" />
+              <text x="30" y="41" textAnchor="middle" fontSize="28">{icon}</text>
+              <text x="30" y="82" textAnchor="middle" fontSize="11" fontWeight={on ? 700 : 400}>{label}</text>
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
   if (name === 'pyramid') {
     const lit = { unit: 0, api: 1, e2e: 2 }[scene] ?? 0;
     return (
       <svg viewBox="0 0 300 160">
-        {[['E2E (prohlížeč)', 110, 20, 80], ['API / integrace', 70, 65, 160], ['Unit testy', 30, 110, 240]].map(([label, x, y, w], i) => (
+        {[['E2E (prohlížeč)', 95, 20, 110], ['API / integrace', 62, 65, 176], ['Unit testy', 30, 110, 240]].map(([label, x, y, w], i) => (
           <g key={i} opacity={2 - i <= lit ? 1 : 0.25} className="anim-fade">
             <rect x={Number(x)} y={Number(y)} width={Number(w)} height="40" rx="6" fill={['#ff7a59', '#7b5cff', '#2bb3a3'][i]} />
             <text x="150" y={Number(y) + 25} textAnchor="middle" fill="#fff" fontWeight="700" fontSize="13">{label}</text>

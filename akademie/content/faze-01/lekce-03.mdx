@@ -1,74 +1,56 @@
-export const meta = { sections: 5 }
+export const meta = { sections: 4 }
 
 <Section n={1} title="Výklad: GitHub, repo a fork">
 
 <Zofre mood="vita">
-Dnes si založíš místo, kde bude tvoje portfolio. Až se tě jednou někdo zeptá „co umíš?“, pošleš mu odkaz. Haf, to bude pohled!
+Dnes se podíváš na místo, kde bude tvoje portfolio. Až se tě jednou někdo zeptá „co umíš?“, pošleš mu odkaz. Haf, to bude pohled!
 </Zofre>
 
 <Term id="github">GitHub</Term> je web, kde lidé ukládají a sdílejí své projekty. Je to jako cloud pro uložené pozice ze hry, jen pro kód.
 
 Projekt na GitHubu se jmenuje <Term id="repozitar">repozitář</Term>, zkráceně **repo**. Je to složka s projektem, která si pamatuje celou historii změn. Jako kuchařka, ve které vidíš i všechny starší verze receptů.
 
-Celý kurz (Akademie, Barkleys i tvoje testy) je jedno repo. Jeho originál patří Jirkovi. Ty si uděláš <Term id="fork">fork</Term>: **vlastní kopii hry** na svém GitHubu. Můžeš si v ní ukládat postup, jak chceš, a originál se nezmění. A protože je veřejná, bude to zároveň tvoje portfolio.
+Celý kurz (Akademie, Barkleys i tvoje testy) je jedno repo. Jeho originál patří Jirkovi. Ty máš <Term id="fork">fork</Term>: **vlastní kopii hry** na svém GitHubu. Ukládáš si do ní postup a originál se nezmění. A protože je veřejná, je to zároveň tvoje portfolio.
+
+Jirka ti už všechno připravil: účet na GitHubu (přihlašuješ se přes svůj Google účet, žádné nové heslo), fork i projekt v tomhle počítači, který posílá práci rovnou do tvého forku.
 
 <Animation name="git-push" />
 
-Tvůj počítač pak bude posílat uloženou práci do **tvého forku**, ne Jirkovi. Jak se práce ukládá a posílá, si ukážeme v příští lekci.
+Jak se práce ukládá a posílá, si ukážeme v příští lekci.
 
 </Section>
 
-<Section n={2} title="Návod: tvůj účet na GitHubu">
+<Section n={2} title="Prohlídka: tvůj fork na GitHubu">
 
-Nejdřív potřebuješ účet. Možná ti ho už založil Jirka. Vyber si cestu, která platí pro tebe.
+<MyFork />
 
-<Tip title="Účet už máš (založil ti ho Jirka)">
+<Steps id="1">
+<Step title="Otevři svůj fork">
 
-1. Otevři [github.com](https://github.com) a klikni na **Sign in**. Přihlas se údaji od Jirky.
-2. Změň si heslo na vlastní: vpravo nahoře klikni na svůj obrázek → **Settings** → **Password and authentication**.
-3. GitHub tě může požádat o dvoufázové ověření (kód z aplikace v telefonu). Postupuj podle průvodce, je to jako druhý zámek na kufru.
-4. Nastav si profil: obrázek → **Settings** → **Public profile**. Vyplň **Name** (celé jméno) a do **Bio** třeba „Junior QA, učím se automatizaci s Playwrightem“.
+Klikni na odkaz výše. Otevře se stránka tvého repa. Kdyby GitHub chtěl přihlásit, vyber **Continue with Google**.
 
-</Tip>
+</Step>
+<Step title="Rozhlédni se">
 
-<Tip title="Účet ještě nemáš">
+Uprostřed je seznam složek: `app` (Barkleys), `akademie`, `tests` (tady budou tvoje testy). Nahoře vidíš tvoje jméno, lomítko a `automatizace`. Pod názvem je drobně „forked from javor454/automatizace“: originál, ze kterého je tvoje kopie.
 
-1. Otevři [github.com](https://github.com) a klikni na **Sign up**.
-2. Zadej e-mail, heslo a **uživatelské jméno**. Vyber profesionální, bude vidět v portfoliu. Třeba `jana-novakova` nebo `jananovakova-qa`. Přezdívka z her sem nepatří.
-3. Potvrď e-mail a projdi krátký průvodce (klidně všechno přeskoč).
-4. Nastav si profil: obrázek vpravo nahoře → **Settings** → **Public profile**. Vyplň **Name** a **Bio**.
+</Step>
+<Step title="Nastav si profil">
 
-</Tip>
+Vpravo nahoře klikni na svůj obrázek → **Settings** → **Public profile**. Vyplň **Name** (celé jméno) a do **Bio** třeba „Junior QA, učím se automatizaci s Playwrightem“. Dole klikni na **Update profile**. Tohle uvidí každý, komu pošleš odkaz na portfolio.
+
+</Step>
+</Steps>
 
 <Warning>
 
-Heslo ke GitHubu nikomu nepiš, ani do chatu s AI. Akademie ho nikdy potřebovat nebude.
+Do chatu s AI ani nikam jinam nevkládej přihlašovací údaje. Akademie ani Žofré je nikdy potřebovat nebudou.
 
 </Warning>
 
 </Section>
 
-<Section n={3} title="Výklad: e-mail, který neprozradí tvou adresu">
-
-Každá uložená změna v projektu nese podpis: jméno a e-mail. Tvůj fork je veřejný, takže by tvůj e-mail viděl kdokoli na internetu. A roboti, kteří sbírají adresy pro spam, taky.
-
-Proto GitHub nabízí <Term id="noreply-email">noreply e-mail</Term>. Je to zástupná adresa, jako P. O. Box místo adresy bytu. Změny jsou pořád tvoje, ale skutečný e-mail zůstane schovaný.
-
-Kde ho najdeš:
-
-1. Na GitHubu klikni vpravo nahoře na svůj obrázek → **Settings** → vlevo **Emails**.
-2. Zaškrtni **Keep my email addresses private**.
-3. Pod tím se objeví adresa ve tvaru `12345678+tvoje-jmeno@users.noreply.github.com`. Tu si zkopíruj, za chvíli ji budeš potřebovat.
-
-<Quiz
-  id="1"
-  question="Proč použiješ noreply e-mail z GitHubu?"
-  options={[
-    { text: 'Aby můj skutečný e-mail nebyl veřejně vidět u každé změny', correct: true, why: 'Přesně. Podpis zůstane tvůj, adresa zůstane schovaná.' },
-    { text: 'Protože bez něj se nedá přihlásit', why: 'Přihlašuješ se normálním e-mailem nebo jménem. Noreply adresa slouží jen jako podpis změn.' },
-    { text: 'Aby mi GitHub neposílal žádné e-maily', why: 'Noreply adresa nic neodhlašuje. Jen schová tvůj e-mail před ostatními.' },
-  ]}
-/>
+<Section n={3} title="Zkus si: co je co">
 
 <Quiz
   id="2"
@@ -80,39 +62,30 @@ Kde ho najdeš:
   ]}
 />
 
-</Section>
-
-<Section n={4} title="Zkus si: fork a přepnutí projektu">
-
-Teď to spojíme. Postupuj shora dolů:
-
-1. Napiš své uživatelské jméno na GitHubu a klikni na **Ověřit účet**.
-2. Objeví se odkaz na vytvoření forku. Klikni na něj, na GitHubu nic neměň a potvrď tlačítkem **Create fork**.
-3. Vrať se sem, vyplň své jméno (celé, uvidí se u tvých změn) a noreply e-mail.
-4. Klikni na **Přepnout na můj fork**. Akademie nastaví projekt ve tvém počítači tak, aby posílal práci do tvého forku.
-
-<GithubSetup id="1" />
-
-<Tip>
-
-Když přepnutí hlásí, že fork nevidí, počkej půl minuty a zkus to znovu. GitHub někdy chvíli kopíruje.
-
-</Tip>
+<Quiz
+  id="3"
+  question="Proč je dobře, že je tvůj fork veřejný?"
+  options={[
+    { text: 'Můžu ho ukázat zaměstnavateli jako portfolio', correct: true, why: 'Přesně. Odkaz na fork ukáže tvoje testy, jejich historii i výsledky.' },
+    { text: 'Kdokoli mi do něj může zapisovat', why: 'Ne. Číst ho může každý, ale zapisovat jen ty.' },
+    { text: 'Testy pak běží rychleji', why: 'Rychlost s tím nesouvisí. Veřejný znamená, že ho kdokoli může vidět.' },
+  ]}
+/>
 
 </Section>
 
-<Section n={5} title="Shrnutí">
+<Section n={4} title="Shrnutí">
 
 <Summary>
 
 - **GitHub** je cloud pro projekty, **repo** je projekt s historií změn.
 - **Fork** je tvoje vlastní kopie repa a zároveň tvoje portfolio.
-- Změny podepisuješ **noreply e-mailem** z GitHubu (Settings → Emails), aby tvoje adresa nebyla veřejná.
+- Tvůj fork je veřejný, takže ho můžeš poslat jako portfolio. Číst ho může každý, zapisovat jen ty.
 
 </Summary>
 
 <Zofre mood="slavi">
-Máš vlastní kopii hry! Příště v ní uložíš první pozici a pošleš ji na GitHub. 🐾
+Znáš svou kopii hry! Příště v ní uložíš první pozici a pošleš ji na GitHub. 🐾
 </Zofre>
 
 </Section>

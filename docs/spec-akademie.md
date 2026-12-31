@@ -111,7 +111,7 @@ Každý požadavek má ID (`AK-…`). Implementace je hotová, až když jsou ov
 | Mise | Složka | Kritéria |
 |---|---|---|
 | **M0** Ruční průzkum | — | `form`: ≥ 3 test casy pro přihlášení (název, ≥ 2 kroky, očekávaný výsledek) + ≥ 1 hlášení bugu (kap. 8.3). |
-| **M1** Dílna | `tests/faze-01` | `system`: github-user-exists, origin-is-fork, claude-code-extension, pushed-commit · `tests-pass`: ukázkový test (dodává Akademie) projde. |
+| **M1** Dílna | `tests/faze-01` | `system`: claude-code-extension, pushed-commit · `tests-pass`: ukázkový test (dodává Akademie) projde. |
 | **M2** Režisérka | `tests/faze-02` | `tests-pass` ≥ 2 · `sabotage` P01 (login nefunguje), P02 (založení klienta vrací 500). |
 | **M3** Luštitelka | `tests/faze-03` | `tests-pass` ≥ 1 · `static`: ≥ 80 % řádků s `await` má komentář · `sabotage` P02. |
 | **M4** Stopařka | `tests/faze-04` | `tests-pass` ≥ 2 · `static`: ≥ 3 různé `getBy*`, použité `filter` nebo `nth`, žádné CSS/XPath · `sabotage` P03 (hledání vrací všechny klienty), P04 („Pokračovat“ v kroku 1 průvodce nic neudělá). |
@@ -215,9 +215,9 @@ Tlačítko **„Pustit Žofrého čmuchat 🐾“** na mapě a v Bugdexu, automa
 
 | ID | Požadavek |
 |---|---|
-| AK-SET-01 | Výchozí stav (zajistí Jirka): Node, VS Code s příkazem `code` v PATH, klon upstream repa, `npm install`, `npm run setup:mac`. |
-| AK-SET-02 | Lekce 1.3 provede založením GitHub účtu (screenshoty, tipy na profesionální jméno) a forkem (odkaz přímo na fork upstream repa). Po zadání uživatelského jména Akademie ověří účet a fork přes GitHub API. |
-| AK-SET-03 | Tlačítko „Přepnout na můj fork“: nastaví `origin` na fork, `upstream` na Jirkovo repo, `user.name` a `user.email` (z formuláře, s vysvětlením noreply e-mailu GitHubu). Výsledek ukáže vizuálně (počítač ↔ GitHub). |
+| AK-SET-01 | Výchozí stav (zajistí Jirka): GitHub účet studentky (přihlášení přes Google), její fork, Node, VS Code s příkazem `code` v PATH a rozšířením Playwright, klon **jejího forku** s remote `upstream` na Jirkovo repo, git identita (`user.name`, noreply `user.email`), `npm install`, `npm run setup:mac`. |
+| AK-SET-02 | Lekce 1.3 vysvětlí GitHub, repo a fork na jejím již připraveném forku: odkaz na fork, prohlídka a nastavení profilu. Žádné zakládání účtu ani forku v Akademii. |
+| AK-SET-03 | Akademie zjistí GitHub uživatele studentky z remote `origin` (vlastník forku) a použije ho pro odkaz na fork, certifikát a kontroly fáze 9. |
 | AK-SET-04 | Lekce 1.4 provede prvním commitem a pushem **přes panel Source Control ve VS Code** (screenshoty) včetně přihlášení VS Code ke GitHubu. |
 | AK-SET-05 | Lekce 1.5 provede instalací rozšíření Claude Code a přihlášením. Obsahuje ukázkový rozhovor se Žofrým a vysvětlení, proč Žofré neřekne řešení hned. |
 | AK-SET-06 | Akademie dodá `tests/faze-01/ukazka.spec.ts` (přihlášení poradce + ověření pozdravu) a v lekci 1.6 provede spuštěním přes panel Testing ve VS Code. |

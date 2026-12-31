@@ -14,8 +14,8 @@ export function WelcomePage() {
   const [name, setName] = useState(state?.student.name ?? '');
   const bubbles = [
     <>Haf! Já jsem <strong>Žofré</strong>. Jsem stará, ale moudrá čivava a už spoustu let dělám senior QA v bance <strong>Barkleys</strong>. 🐾</>,
-    <>Manuální testování umíš. To je skvělý základ. Já tě naučím, jak testy proklikávat <strong>automaticky</strong>, s nástrojem Playwright.</>,
-    <>Půjdeme spolu na výlet. Každá destinace na mapě je jedna dovednost. Za každou dostaneš <strong>odznak</strong> a za každý chycený bug zápis do <strong>Bugdexu</strong>. Chyť je všechny!</>,
+    <>Manuální testování umíš. To je skvělý základ. Já tě naučím psát <strong>automatické testy</strong>: krátké návody, podle kterých za tebe <strong>počítač sám</strong> otevře aplikaci, klikne, vyplní formulář a zkontroluje výsledek. Nástroji se říká Playwright.</>,
+    <>Půjdeme spolu na výlet po <strong>mapě</strong>. Každá destinace je jedna dovednost: pár krátkých lekcí a na konci mise. Za každou destinaci dostaneš <strong>odznak</strong> a za každý chycený bug zápis do <strong>Bugdexu</strong>. Začneš na první destinaci <strong>Pelíšek</strong>, ostatní se postupně odemknou.</>,
     <>Žádný spěch a žádné termíny. Trénuj, kdy chceš. Já hlídám, kolik už máš odtrénováno. Jak ti mám říkat?</>,
   ];
   const finish = async () => {
@@ -47,6 +47,8 @@ export function MapPage() {
   if (!state || !phases.length) return null;
   const current = phases.find((p) => p.id === state.unlockedPhase) ?? phases[phases.length - 1];
   const doneAll = phases.every((p) => phaseDone(state, p));
+  const firstVisit = Object.keys(state.lessons).length === 0;
+  const nextLesson = current.lessons.find((l) => !state.lessons[l.id]);
 
   return (
     <section>
@@ -66,6 +68,17 @@ export function MapPage() {
           <button type="button" className="btn btn-sniff" disabled={busy} onClick={() => wrap(async () => setSniff(await api<Sniff>('/api/sniff', {})))}>🐾 Pustit Žofrého čmuchat</button>
         </div>
       </div>
+      {firstVisit && (
+        <div className="first-steps" role="note">
+          <span className="first-steps-arrow" aria-hidden="true">👇</span>
+          <div>
+            <strong>Tady začíná tvůj výlet.</strong> Klikni na blikající destinaci <strong>🧭 Pelíšek</strong> vlevo dole na mapě,
+            nebo rovnou spusť první lekci. Každá lekce trvá asi půl hodiny.
+          </div>
+          <Link className="btn btn-primary btn-big" to="/lekce/0.1">▶ Začít první lekci</Link>
+        </div>
+      )}
+      {!firstVisit && nextLesson && <p className="next-hint">Další na řadě: <Link to={`/lekce/${nextLesson.id}`}>{nextLesson.id} {nextLesson.title}</Link></p>}
       <TravelMap phases={phases} state={state} />
       {sniff && <SniffResult result={sniff} />}
     </section>

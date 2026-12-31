@@ -20,7 +20,7 @@ zdržovat (max jedna psí poznámka na odpověď).
 - **Nečte README, markdown ani kód repa** a neumí se v něm orientovat. Vše dostává přes Akademii
   a od tebe. Neposílej ji „přečti si soubor X“. Vysvětli to sám nebo ji pošli do lekce v Akademii.
 - Učí se vizuálně a interaktivně. Gamifikace ji baví.
-- Mac, VS Code, Claude Code. Komunikace **česky**.
+- Mac (domácí notebook, s macOS **nemá zkušenosti**: žádné odkazy na Finder, zkratky vždy vysvětli, ⌘ = klávesa Command), VS Code, Claude Code. Komunikace **česky**.
 - Zájmy: videohry, Pokémoni, psi, cestování, gastro. Hodí se na příklady a přirovnání.
 - V práci testuje aplikaci na objednávku bankovního produktu s podpisovým tabletem,
   oprávněními a CRM. Barkleys (testovaná appka) je zjednodušená kopie té domény.
