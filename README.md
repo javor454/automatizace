@@ -47,6 +47,19 @@ bugy, XP, záloha a reset postupu, self-test.
 postup* a ve forku vrať historii na stav upstreamu (nebo fork smaž, vytvoř znovu a naklonuj podle kroku 3).
 Smaž i svoje zkušební testy v `tests/` (kromě `tests/faze-01/ukazka.spec.ts`).
 
+## Aktualizace kurzu
+
+Opravy kurzu přibývají v tomhle repu (`upstream`), fork studentky se s ním sám nesynchronizuje.
+V jejím klonu:
+
+```bash
+git pull upstream main   # nové verze Akademie, lekcí a Barkleys
+git push                 # aktualizuje i její fork
+```
+
+Pak znovu spustit Akademie.command (přebuildí se sama). Alternativa: na GitHubu u forku tlačítko
+**Sync fork** a potom `git pull`.
+
 ## Barkleys samostatně
 
 ```bash
