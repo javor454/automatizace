@@ -61,6 +61,7 @@ export const emptyState = (): State => ({
 
 const stateFile = () => resolve(env.progressDir, 'state.json');
 let state: State;
+let revision = Date.now();
 
 function atomicWrite(file: string, content: string) {
   mkdirSync(resolve(file, '..'), { recursive: true });
@@ -84,6 +85,8 @@ export function loadState(): State {
 export const getState = () => state;
 
 export function save() {
+  // Monotonic revision: the UI drops snapshots older than what it already shows.
+  revision += 1;
   atomicWrite(stateFile(), `${JSON.stringify(state, null, 2)}\n`);
   writeBugState();
   emit('state', publicState());
@@ -146,6 +149,7 @@ export function publicState() {
   const visible = bugdex.filter((b) => b.phase <= s.unlockedPhase);
   return {
     ...s,
+    rev: revision,
     level: levelFor(s.xp),
     bugdex: visible.map((b) => {
       const caught = s.bugs[b.id];

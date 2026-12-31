@@ -21,14 +21,18 @@ type Store = {
 const Ctx = createContext<Store>(null as unknown as Store);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AppState | null>(null);
+  const [state, setRawState] = useState<AppState | null>(null);
+  // Responses can arrive out of order; never replace a newer snapshot with an older one.
+  const setState = useCallback((next: AppState) => {
+    setRawState((cur) => (cur && next.rev < cur.rev ? cur : next));
+  }, []);
   const [phases, setPhases] = useState<Phase[]>([]);
   const [missions, setMissions] = useState<Mission[]>([]);
   const [celebrations, setCelebrations] = useState<Celebration[]>([]);
   const [run, setRun] = useState<Store['run']>({ active: false, label: '', log: [] });
   const [toasts, setToasts] = useState<Store['toasts']>([]);
 
-  const refresh = useCallback(async () => setState(await api<AppState>('/api/state')), []);
+  const refresh = useCallback(async () => setState(await api<AppState>('/api/state')), [setState]);
   const toast = useCallback((text: string, kind = 'info') => {
     const id = Date.now() + Math.random();
     setToasts((t) => [...t, { id, text, kind }]);

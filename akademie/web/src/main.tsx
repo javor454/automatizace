@@ -1,6 +1,6 @@
-import { StrictMode, type ReactNode } from 'react';
+import { StrictMode, useEffect, useRef, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router';
 import './styles.css';
 import { StoreProvider, useStore } from './lib/store';
 import { Shell } from './components/Shell';
@@ -19,9 +19,39 @@ function Gate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+// Logs every page change to the console (diagnostics) and guards lessons and missions against
+// a browser Back that the student did not trigger by clicking inside Akademie.
+let lastInteraction = 0;
+if (typeof window !== 'undefined') {
+  for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { lastInteraction = Date.now(); }, true);
+}
+
+function NavigationGuard() {
+  const location = useLocation();
+  const type = useNavigationType();
+  const navigate = useNavigate();
+  const prev = useRef(location.pathname);
+  useEffect(() => {
+    const from = prev.current;
+    const to = location.pathname;
+    if (from === to) return;
+    const sinceInteraction = Date.now() - lastInteraction;
+    const cause = type === 'POP' ? (sinceInteraction < 1500 ? 'Zpět/Vpřed po interakci' : 'Zpět/Vpřed bez interakce v Akademii') : 'klik v aplikaci';
+    console.info(`[Akademie] ${new Date().toLocaleTimeString('cs-CZ')} navigace ${from} → ${to} (${type}, ${cause}, ${Math.round(sinceInteraction / 1000)} s od poslední interakce)`);
+    const leavingWork = /^\/(lekce|mise)\//.test(from);
+    if (type === 'POP' && leavingWork && sinceInteraction >= 1500 && !window.confirm('Prohlížeč chce přejít zpět. Opravdu chceš odejít z téhle stránky?')) {
+      navigate(from, { replace: true });
+      return;
+    }
+    prev.current = to;
+  }, [location.pathname, type, navigate]);
+  return null;
+}
+
 function App() {
   return (
     <Gate>
+      <NavigationGuard />
       <Routes>
         <Route path="/vitej" element={<WelcomePage />} />
         <Route element={<Shell />}>

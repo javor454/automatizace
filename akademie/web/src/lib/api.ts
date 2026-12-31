@@ -29,6 +29,7 @@ export type Mission = {
 };
 
 export type AppState = {
+  rev: number;
   student: { name: string; githubUser: string; email: string };
   welcomed: boolean;
   unlockedPhase: number;

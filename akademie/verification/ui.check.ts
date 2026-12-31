@@ -83,6 +83,21 @@ test('AK-UI-04 přechod na další lekci nepřenese cvičení ani stav widgetů'
   await api('/api/jirka/unlock', { phase: 0 }, true);
 });
 
+test('AK-UI-04 nechtěné Zpět prohlížeče z lekce se nejdřív zeptá', async ({ page }) => {
+  await page.goto('/faze/0');
+  await page.getByRole('link', { name: '0.1 Co je automatický test' }).click();
+  await expect(page).toHaveURL(/\/lekce\/0\.1$/);
+  await page.waitForTimeout(1700);
+  page.once('dialog', (d) => d.dismiss());
+  await page.goBack();
+  await expect(page).toHaveURL(/\/lekce\/0\.1$/);
+  await expect(page.getByRole('heading', { name: '0.1 Co je automatický test' })).toBeVisible();
+  await page.waitForTimeout(1700);
+  page.once('dialog', (d) => d.accept());
+  await page.goBack();
+  await expect(page).not.toHaveURL(/\/lekce\/0\.1$/);
+});
+
 test('AK-W-02 kvíz: vysvětlení odpovědí a +10 XP za první pokus bez chyby', async ({ page }) => {
   await page.goto('/lekce/0.1');
   await reveal(page);
